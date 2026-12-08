@@ -193,6 +193,7 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:0 auto;paddin
 .top nav{display:flex;gap:22px;font-weight:700;font-size:15px;color:var(--muted)}.top nav a:hover{color:var(--ink)}
 .search{margin-left:auto;flex:0 1 300px;display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 16px;height:40px}
 .search input{border:0;background:none;outline:0;width:100%;font:inherit;font-size:14px}
+.search button{flex:0 0 auto;border:0;border-radius:99px;background:var(--navy);color:#fff;font:inherit;font-size:12px;font-weight:800;height:30px;padding:0 12px;cursor:pointer}
 .kk{background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:99px}
 /* hero */
 .hero{background:radial-gradient(900px 420px at 85% 10%,#23367A 0%,transparent 60%),var(--navy);color:#fff;overflow:hidden}
@@ -274,14 +275,14 @@ footer .links{display:flex;gap:18px;margin:14px 0}.note{font-size:12.5px;opacity
 .more{display:inline-block;margin-top:16px;font-weight:800;color:var(--cobalt)}
 .kakao-float{position:fixed;right:14px;bottom:14px;z-index:30;width:52px;height:52px;border-radius:50%;background:#FEE500;color:#2b2b2b;font-weight:800;font-size:11.5px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 14px rgba(16,27,51,.3)}
 @media(max-width:960px){.glist{grid-template-columns:1fr}}
-.search-status{margin:12px 0;color:var(--muted);font-size:14px;font-weight:700}
+.search-status{margin:12px 0;color:var(--muted);font-size:14px;font-weight:700;scroll-margin-top:124px}
 .store-note{margin:-6px 0 16px;padding:12px 16px;border-left:4px solid var(--cobalt);border-radius:8px;background:#fff;color:var(--muted);font-size:14px}
 @media(max-width:960px){html{scroll-padding-top:124px}.anc{scroll-margin-top:124px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs></svg><div class="ann">결제 즉시 발송 · 구매 전 <b>내용 미리보기</b> · 자료 기준일은 상품별 표기</div>
 <header class="top"><div class="wrap"><a class="logo" href="#"><i></i>펀라이프</a>
 <nav aria-label="주요 메뉴"><a href="#store">전자책</a><a href="#guide">무료 가이드</a><a href="#faq">질문</a><a href="/author.html">저자 유승한</a></nav>
-<label class="search"><input id="q" placeholder="책 제목으로 찾기 (예: 스마트스토어)" aria-label="검색"></label>
+<form class="search" id="searchForm" role="search"><input id="q" type="search" enterkeyhint="search" placeholder="책 제목으로 찾기 (예: 스마트스토어)" aria-label="책 제목 검색"><button type="submit" aria-label="검색 실행">검색</button></form>
 <a class="kk" href="https://pf.kakao.com/_xaKuSX/chat" target="_blank" rel="noopener">카톡 문의</a></div></header>
 <main>
 <section class="hero"><div class="wrap"><div>
@@ -372,7 +373,9 @@ const cards=[...document.querySelectorAll('.card')],chips=[...document.querySele
 function ap(){const input=document.getElementById('q'),q=input.value.trim().toLocaleLowerCase('ko-KR'),status=document.getElementById('searchStatus');let count=0;cards.forEach(c=>{const ok=(f==='all'||c.dataset.cat===f)&&(!q||c.textContent.toLocaleLowerCase('ko-KR').includes(q));c.hidden=!ok;if(ok)count++});descs.forEach(d=>d.hidden=d.dataset.cat!==f);status.hidden=!q;status.textContent=q?(count?`검색 결과 ${count}권`:'검색 결과가 없습니다. 검색어를 바꿔 보세요.') : ''}
 function setf(x){f=x;chips.forEach(b=>b.classList.toggle('on',b.dataset.f===f));ap()}
 chips.forEach(b=>b.onclick=()=>setf(b.dataset.f));
-document.getElementById('q').oninput=()=>{ap();if(document.getElementById('q').value)document.getElementById('store').scrollIntoView()};
+const searchForm=document.getElementById('searchForm'),searchInput=document.getElementById('q');
+searchInput.addEventListener('input',ap);
+searchForm.addEventListener('submit',event=>{event.preventDefault();ap();const target=searchInput.value.trim()?document.getElementById('searchStatus'):document.getElementById('store');target.scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('.cat').forEach(a=>a.onclick=()=>setf(a.dataset.go));
 function route(){const h=location.hash.slice(1);if(chips.some(b=>b.dataset.f===h)&&h!=='all'){setf(h);const e=document.getElementById(h);if(e)e.scrollIntoView()}}
 addEventListener('hashchange',route);route();
