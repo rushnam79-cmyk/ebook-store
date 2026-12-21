@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>날짜 계산기 (두 날짜 사이·D-day·며칠 뒤) | 펀라이프</title><meta name="description" content="두 날짜 사이 일수, D-day, 며칠 뒤 날짜와 요일을 한 번에 계산하는 무료 날짜 계산기.">
+<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://funlifebooks.com/tools/date.html">
+<meta property="og:type" content="website"><meta property="og:title" content="날짜 계산기 (두 날짜 사이·D-day·며칠 뒤)"><meta property="og:description" content="두 날짜 사이 일수, D-day, 며칠 뒤 날짜와 요일을 한 번에 계산하는 무료 날짜 계산기."><meta property="og:url" content="https://funlifebooks.com/tools/date.html"><meta property="og:image" content="https://funlifebooks.com/og-image.png">
+<style>:root{--paper:#EEF1F6;--white:#fff;--ink:#101B33;--muted:#4D5870;--line:#CBD3E2;--marker:#FFD83D;--cobalt:#2F5BFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px;word-break:keep-all}
+a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{border-bottom:1px solid var(--line);background:#fff}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:21px;text-decoration:none}.top nav a{font-size:15px;color:var(--muted);margin-left:14px;text-decoration:none}
+h1{font-size:30px;line-height:1.3;margin-top:30px;letter-spacing:-1px}h2{font-size:21px;margin-bottom:10px}h3{font-size:17px;margin-top:14px}
+.lede{color:var(--muted);margin-top:10px}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:22px}
+label{display:block;font-weight:700;margin-top:14px;font-size:15.5px}label small{font-weight:400;color:var(--muted)}
+input,select{width:100%;margin-top:6px;padding:13px 12px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;font-weight:800;padding:16px;border-radius:12px;text-decoration:none;margin-top:16px;border:0;font-size:17px;cursor:pointer}
+.btn.y{background:var(--marker);color:var(--ink)}
+.result{margin-top:18px;padding:18px;border-radius:12px;background:#F4F6FB;border:1px solid var(--line)}
+.result .big{font-size:28px;font-weight:900;letter-spacing:-1px}.result p{margin-top:6px;color:var(--muted);font-size:15.5px}
+.small{font-size:14.5px;color:var(--muted);margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1;min-width:120px;padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+ul.links{list-style:none}ul.links a{display:block;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.tool-card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}.tool-card b{font-size:19px}.tool-card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.chk label{display:flex;gap:12px;align-items:flex-start;font-weight:500;padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.chk input{width:22px;height:22px;margin-top:3px;flex:none}
+.book{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}.book img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+footer{margin-top:44px;background:var(--ink);color:#C3CBE0;padding:30px 0;font-size:14.5px}footer a{color:#fff;margin-right:14px}
+@media(max-width:480px){.row{grid-template-columns:1fr}h1{font-size:25px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100일 뒤는 며칠인가요?","acceptedAnswer":{"@type":"Answer","text":"'며칠 뒤 날짜' 탭에서 기준일과 100을 넣으면 됩니다. 기준일 당일은 0일로 셉니다."}},{"@type":"Question","name":"두 날짜 사이 일수에 시작일도 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"시작일은 빼고 종료일은 넣어 셉니다. 숙박일수처럼 시작일도 하루로 세려면 결과에 1을 더하세요."}}]}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">펀라이프</a><nav><a href="/tools/">무료 도구</a><a href="/free/">무료 자료</a><a href="/blog/">블로그</a><a href="/#store">전자책</a></nav></div></header>
+<main class="wrap"><h1>날짜 계산기</h1><p class="lede">기념일, 계약 만료일, 시험일까지 남은 날을 바로 확인하세요.</p>
+<section class="card"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" id="d1">두 날짜 사이</button><button role="tab" aria-selected="false" id="d2">D-day</button><button role="tab" aria-selected="false" id="d3">며칠 뒤 날짜</button></div>
+<div id="p1"><div class="row"><div><label for="s">시작일</label><input type="date" id="s"></div><div><label for="e">종료일</label><input type="date" id="e"></div></div></div>
+<div id="p2" hidden><label for="t">목표 날짜</label><input type="date" id="t"></div>
+<div id="p3" hidden><div class="row"><div><label for="b">기준일</label><input type="date" id="b"></div><div><label for="n">며칠 뒤(음수는 이전)</label><input id="n" inputmode="numeric" value="100"></div></div></div>
+<button class="btn y" id="go">계산하기</button>
+<div class="result" aria-live="polite"><div class="big" id="r1"></div><p id="r2"></p></div>
+<p class="small">두 날짜 사이는 시작일을 빼고 종료일을 넣어 셉니다(같은 날은 0일).</p></section>
+<section class="card"><h2>자주 묻는 질문</h2><h3>100일 뒤는 며칠인가요?</h3><p>'며칠 뒤 날짜' 탭에서 기준일과 100을 넣으면 됩니다. 기준일 당일은 0일로 셉니다.</p><h3>두 날짜 사이 일수에 시작일도 포함되나요?</h3><p>시작일은 빼고 종료일은 넣어 셉니다. 숙박일수처럼 시작일도 하루로 세려면 결과에 1을 더하세요.</p></section>
+<section class="card"><h2>더 알아보고 싶다면</h2><ul class="links"><li><a href="/books/life-habits.html">생활 습관 전자책</a></li><li><a href="/tools/">다른 무료 도구 보기</a></li><li><a href="/free/">무료 자료(PDF) 받기</a></li></ul></section>
+<section class="card"><h2>혼자 하기 어려우시면</h2><p>AI·스마트폰·유튜브·스마트스토어를 한 분씩 천천히 알려 드립니다.</p><a class="btn" href="https://pf.kakao.com/_xaKuSX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a></section>
+</main>
+<footer><div class="wrap">펀라이프 아카데미 · 전화 010-9857-3003<br>입력한 값은 이 기기에서만 계산되며 서버로 보내지 않습니다.<br><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a></div></footer>
+<script>const fmt=n=>new Intl.NumberFormat('ko-KR').format(Math.round(n));const $=s=>document.querySelector(s);const num=s=>{const v=parseFloat(String($(s).value).replace(/,/g,''));return isNaN(v)?null:v};const DAY=86400000;const p=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;const[y,m,d]=v.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const iso=ms=>new Date(ms).toISOString().slice(0,10);const WD='일월화수목금토';const wd=ms=>WD[new Date(ms).getUTCDay()]+'요일';
+const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+$('#s').value=iso(today);$('#e').value=iso(today+30*DAY);$('#t').value=iso(today+100*DAY);$('#b').value=iso(today);
+let k=1;function setK(x){k=x;for(let i=1;i<=3;i++){$('#d'+i).setAttribute('aria-selected',i==x);$('#p'+i).hidden=i!=x}calc()}
+function calc(){let a,b;
+if(k==1){a=p($('#s').value);b=p($('#e').value);if(a===null||b===null){$('#r1').textContent='날짜를 확인해 주세요';$('#r2').textContent='';return}const d=Math.round((b-a)/DAY);$('#r1').textContent=fmt(Math.abs(d))+'일';$('#r2').textContent=d<0?'종료일이 시작일보다 앞섭니다.':'약 '+(Math.abs(d)/7).toFixed(1)+'주 · '+wd(a)+' → '+wd(b)}
+else if(k==2){a=p($('#t').value);if(a===null){$('#r1').textContent='날짜를 확인해 주세요';$('#r2').textContent='';return}const d=Math.round((a-today)/DAY);$('#r1').textContent=d==0?'D-day':d>0?'D-'+fmt(d):'D+'+fmt(-d);$('#r2').textContent=iso(a)+' ('+wd(a)+') · 오늘 기준'}
+else{a=p($('#b').value);const n=num('#n');if(a===null||n===null){$('#r1').textContent='값을 확인해 주세요';$('#r2').textContent='';return}const r=a+Math.round(n)*DAY;$('#r1').textContent=iso(r);$('#r2').textContent=wd(r)+' · 기준일 '+iso(a)+' '+(n>=0?'+':'')+Math.round(n)+'일'}}
+$('#go').onclick=calc;['s','e','t','b','n'].forEach(i=>$('#'+i).oninput=calc);for(let i=1;i<=3;i++)$('#d'+i).onclick=()=>setK(i);calc();</script></body></html>
