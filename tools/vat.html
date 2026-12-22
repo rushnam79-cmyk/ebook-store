@@ -8,7 +8,7 @@
 body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px;word-break:keep-all}
 a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 18px}
 .top{border-bottom:1px solid var(--line);background:#fff}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:21px;text-decoration:none}.top nav a{font-size:17px;font-weight:900;color:var(--ink);margin-left:6px;padding:7px 12px;border-radius:99px;text-decoration:none;white-space:nowrap}.top nav a.g{background:#E3F8EC;color:#0B6B49}.top nav a.b{background:#2F5BFF;color:#fff}
+.logo{font-weight:900;font-size:21px;text-decoration:none}.top nav{display:flex;flex-wrap:wrap;gap:4px 0}.top nav a{font-size:17px;font-weight:900;color:var(--ink);margin-left:6px;padding:7px 12px;border-radius:99px;text-decoration:none;white-space:nowrap}.top nav a.g{background:#E3F8EC;color:#0B6B49}.top nav a.b{background:#2F5BFF;color:#fff}.top nav a.d{background:#0A1128;color:#fff}
 h1{font-size:30px;line-height:1.3;margin-top:30px;letter-spacing:-1px}h2{font-size:21px;margin-bottom:10px}h3{font-size:17px;margin-top:14px}
 .lede{color:var(--muted);margin-top:10px}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:22px}
 label{display:block;font-weight:700;margin-top:14px;font-size:15.5px}label small{font-weight:400;color:var(--muted)}
@@ -29,7 +29,7 @@ ul.links{list-style:none}ul.links a{display:block;padding:13px 0;border-bottom:1
 .book{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}.book img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 footer{margin-top:44px;background:var(--ink);color:#C3CBE0;padding:30px 0;font-size:14.5px}footer a{color:#fff;margin-right:14px}
 @media(max-width:480px){.row{grid-template-columns:1fr}h1{font-size:25px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"부가세는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로 공급가액의 10%입니다. 합계금액에서 거꾸로 구할 때는 합계를 1.1로 나누면 공급가액이 됩니다."}},{"@type":"Question","name":"계산 결과를 세금계산서에 그대로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 계산입니다. 실제 신고와 발행은 홈택스 등 공식 화면의 금액을 기준으로 하세요."}}]}</script></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/">펀라이프</a><nav><a class="b" href="/#store">전자책 구매</a><a href="/lectures/">강의</a><a class="g" href="/tools/">무료 도구</a><a class="g" href="/free/">무료 자료</a><a href="/blog/">블로그</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">펀라이프</a><nav><a class="b" href="/#store">전자책 구매</a><a class="d" href="/lectures/">강의 신청</a><a class="g" href="/tools/">무료 도구</a><a class="g" href="/free/">무료 자료</a><a href="/blog/">블로그</a></nav></div></header>
 <main class="wrap"><h1>부가세 계산기</h1><p class="lede">견적서·거래명세서 금액을 맞출 때 바로 쓰세요. 가입 없이 무료입니다.</p>
 <section class="card"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" id="m1">공급가액 → 합계</button><button role="tab" aria-selected="false" id="m2">합계 → 공급가액</button></div>
 <label for="amt" id="amt-l">공급가액(원) <small>부가세 제외 금액</small></label><input id="amt" inputmode="numeric" placeholder="예: 100000">
