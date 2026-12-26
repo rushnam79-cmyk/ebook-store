@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당근 판매글 도우미 | 펀라이프 무료 프로그램</title>
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://funlifebooks.com/tools/danggeun-helper.html">
+<meta name="description" content="사진과 요청문을 ChatGPT에 보내 당근 판매글과 시세 정보를 만들고, 대표 이미지와 상세페이지를 제작하는 휴대폰 도구입니다.">
+<link rel="stylesheet" href="/apps/lib/pico.min.css">
+<style>
+:root[data-theme=dark]{--pico-background-color:#0b1530;--pico-card-background-color:#142247;--pico-card-sectioning-background-color:#142247;--pico-form-element-background-color:#0b1530;--pico-form-element-border-color:#33467a;--pico-primary:#c6ff3d;--pico-primary-hover:#d8ff7a;--pico-primary-background:#c6ff3d;--pico-primary-border:#c6ff3d;--pico-primary-hover-background:#d8ff7a;--pico-primary-hover-border:#d8ff7a;--pico-primary-inverse:#0b1530;--pico-primary-focus:rgba(198,255,61,.35);--pico-font-size:100%}
+body{word-break:keep-all}
+main{max-width:520px;margin:auto;padding:14px 14px 60px}
+h1{font-size:1.45rem;margin:4px 0}h2{font-size:1.1rem;margin:0 0 .7rem;color:#c6ff3d}
+article{padding:14px;margin:14px 0 0;border-radius:16px}
+p,label{font-size:.9rem}p{margin:0 0 .6rem;color:#b7c2e0}
+textarea{min-height:190px}
+button,.btn{width:100%;margin:0 0 .6rem;font-weight:700}
+.btn{display:block;text-align:center}
+nav.steps{position:sticky;top:0;z-index:5;background:#0b1530;display:flex;gap:6px;padding:8px 0}
+nav.steps a{flex:1;white-space:nowrap;text-align:center;padding:7px 2px;border-radius:99px;background:#142247;color:#fff;font-size:.8rem;text-decoration:none}
+article{scroll-margin-top:56px}
+img{width:100%;border-radius:10px;margin-bottom:.6rem;display:block}
+summary{font-size:.9rem;margin-bottom:.6rem}li{font-size:.85rem}input.pick{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;padding:0!important;overflow:hidden;opacity:0;margin:0!important}label.btn{position:relative;padding:.9rem;font-size:1rem}.thumbs{display:flex;gap:6px;overflow-x:auto}.thumbs img{width:78px;height:78px;object-fit:cover;flex:none}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+[hidden]{display:none!important}
+#covers{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pages{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pages button{font-size:.85rem;padding:.5rem}#covers button{font-size:.85rem;padding:.5rem}
+#msg{position:fixed;z-index:9;left:14px;right:14px;bottom:14px;max-width:492px;margin:auto;background:#fff;color:#0b1530;border-radius:10px;padding:12px;font-weight:700;text-align:center}
+</style></head><body><div style="background:#0A1128;color:#fff;font:700 15px/1.4 'Malgun Gothic',sans-serif;padding:9px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><a href="/tools/" style="color:#C6FF3D;text-decoration:none">← 펀라이프 무료 프로그램</a><a href="/tools/danggeun-helper.html" style="color:#fff;text-decoration:underline">사용법 보기</a></div><main>
+<h1>당근 판매글 도우미</h1>
+<nav class="steps"><a href="#s1">만들기</a><a href="#out">① 상품명</a><a href="#price">② 가격</a><a href="#desc-box">③ 설명</a><a href="#pics">④ 사진</a></nav>
+
+<article id="s1"><h2>사진을 찍거나 골라 주세요</h2>
+<p>중고품도, 새 상품도 됩니다. 한 장씩 여러 번 찍으면 5장까지 모입니다. 첫 장은 정면으로, 흠집·라벨이 있으면 따로 찍어 주세요.</p>
+<label role="button" class="btn">📷 사진 찍기<input id="camera" type="file" accept="image/*" capture="environment" class="pick"></label>
+<label role="button" class="btn secondary">🖼 앨범에서 고르기<input id="files" type="file" accept="image/*" multiple class="pick"></label>
+<p>📌 <b>'사진 찍기'를 눌렀는데 앨범만 열리면</b> 휴대폰 카메라로 먼저 찍은 뒤 '앨범에서 고르기'를 누르세요.</p>
+<p id="count"></p>
+<div class="thumbs" id="thumbs"></div>
+<button id="clear" class="outline" hidden>사진 모두 지우기</button>
+<label>상태<select id="cond"><option value="거의 새것">중고 · 거의 새것</option><option value="사용감 적음" selected>중고 · 사용감 적음</option><option value="사용감 있음">중고 · 사용감 있음</option><option value="새 상품">새 상품</option></select></label>
+<details><summary>더 적기 (안 적어도 됩니다)</summary>
+<label>무슨 물건인지<input id="hint" placeholder="예: 여성 기모 맨투맨"></label>
+<label>색상<input id="color"></label>
+<label>거래 방법<select id="deal"><option>직거래</option><option>택배 가능</option><option>직거래·택배 모두 가능</option></select></label>
+<label>더 알릴 점 (흠집, 구입 시기 등)<input id="memo"></label></details>
+<button id="make">ChatGPT용 요청문 만들기</button>
+<p>사진과 요청문을 ChatGPT에 보내면 상품명·설명·시세를 받을 수 있어요. 사진은 아래 버튼을 눌러 ChatGPT 대화에 직접 첨부해야 합니다.</p>
+<button id="open-chatgpt" class="secondary">ChatGPT 열기</button>
+<button id="copy-request" class="outline">ChatGPT 요청문 복사</button>
+<label>ChatGPT 답변 붙여넣기<textarea id="chatgpt-result" placeholder="ChatGPT 답변을 여기에 붙여 넣으세요. JSON 형식으로 요청하면 자동으로 읽습니다."></textarea></label>
+<button id="apply-result">답변 적용하고 이미지 만들기</button></article>
+
+<article id="out" hidden><h2>① 상품명</h2>
+<p id="how"></p>
+<div id="names"></div>
+<label>고른 상품명 (고쳐 쓸 수 있어요)<input id="title"></label><button data-copy="title">상품명 복사</button></article>
+
+<article id="price" hidden><h2>② 시세와 내 가격</h2>
+<p id="pstate" role="status"></p>
+<div id="pbox"></div>
+<label>내 판매가 (원)<input id="mine" inputmode="numeric" placeholder="예: 12000"></label>
+<p id="cmp"></p>
+<button data-copy="mine">가격 복사</button>
+<button id="again" class="secondary">이 상품명으로 가격 검색 요청문 복사</button>
+<p>직접 확인: <a id="l1" target="_blank" rel="noopener">네이버 쇼핑</a> · <a id="l2" target="_blank" rel="noopener">번개장터</a></p></article>
+
+<article id="desc-box" hidden><h2>③ 설명과 사이즈</h2>
+<label>사이즈<input id="size" placeholder="모르면 비워 두세요"></label>
+<p id="sizenote"></p>
+<p id="wear"></p><button id="addwear" class="outline" hidden>이 흔적을 설명에 넣기</button>
+<label>설명<textarea id="desc"></textarea></label><button data-copy="desc">설명 복사</button></article>
+
+<article id="pics" hidden><h2>④ 대표 이미지와 상세페이지</h2>
+<p>마음에 드는 것을 저장한 뒤, 당근에서 '사진'을 눌러 고르세요. 실물 사진도 함께 올리세요. 저장이 안 되면 그림을 길게 누르세요.</p>
+<button class="regen">🔄 마음에 안 들면 새로 만들기</button>
+<p class="regenmsg" role="status"></p>
+<a role="button" class="btn secondary" id="toscene" href="#scene-box">🧑 사람이 나오는 장면 넣기</a>
+<div id="covers"></div>
+<h2>상세페이지</h2>
+<p>당근에는 1번부터 순서대로 사진에 추가하면 됩니다. 글자를 바꾸면 그림도 바뀝니다.</p>
+<label>첫 장 큰 문구<input id="hook" placeholder="비우면 상품명이 들어갑니다"></label>
+<div id="pages"></div>
+<img id="detail" alt="긴 한 장 상세페이지" hidden>
+<button class="regen">🔄 마음에 안 들면 새로 만들기</button>
+<p class="regenmsg" role="status"></p><button data-save="detail" class="outline">긴 한 장으로 저장 (블로그·크몽용)</button></article>
+
+<article id="scene-box"><h2>사람이 나오는 장면 만들기 (ChatGPT)</h2>
+<p>ChatGPT에 물건 사진을 첨부하고 장면을 요청하세요. 만든 이미지를 휴대폰에 저장한 뒤 가져오면 대표 이미지와 상세페이지에 들어갑니다.</p>
+<label>어떤 장면?<select id="scene"><option value="w">여성 모델이 사용하는 장면</option><option value="m">남성 모델이 사용하는 장면</option><option value="s">대학생들이 함께 사용하는 장면</option><option value="p">사람 없이 광고 사진처럼</option></select></label>
+<button id="prompt">① 장면 요청문 복사</button>
+<a role="button" class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">② ChatGPT 열기 — 사진 첨부 + 요청문 붙여넣기</a>
+<label role="button" class="btn">③ ChatGPT 그림 가져오기 (여러 장 가능)<input id="model" type="file" accept="image/*" multiple class="pick"></label>
+<p>가져온 그림에는 'AI 연출 이미지' 표시가 붙습니다. 당근에는 실물 사진도 꼭 함께 올리세요.</p></article>
+
+<article><p>당근 중고거래는 전문 판매업자의 반복 판매를 제한합니다. 새 상품을 계속 파는 경우에는 비즈프로필 등 정식 방법을 확인하세요.</p><p>이 도구는 당근·ChatGPT와 제휴하지 않은 개인 제작 무료 도구입니다.</p></article>
+</main><div id="msg" role="status" hidden></div>
+<script>
+document.documentElement.dataset.theme="dark";
+const $=id=>document.getElementById(id), F=["cond","deal"];
+let photos=[], models=[], downloads=null, timer;
+const say=t=>{$("msg").textContent=t;$("msg").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("msg").hidden=true,3500)};
+try{const s=JSON.parse(localStorage.getItem("dg")||"{}");F.forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
+F.forEach(k=>$(k).addEventListener("input",()=>{try{localStorage.setItem("dg",JSON.stringify(Object.fromEntries(F.map(f=>[f,$(f).value]))))}catch(e){}}));
+// ChatGPT edition: AI requests are handled in the user's ChatGPT mobile conversation.
+
+const load=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
+const canvas=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);return[c,x]};
+function fit(x,im,dx,dy,w,h){const s=Math.min(w/im.width,h/im.height),a=im.width*s,b=im.height*s;x.drawImage(im,dx+(w-a)/2,dy+(h-b)/2,a,b)}
+function wrap(x,text,w){const out=[];for(const para of text.split("\n")){let line="";for(const ch of para){if(x.measureText(line+ch).width>w&&line){out.push(line);line=ch.trim()}else line+=ch}out.push(line)}return out}
+function tag(x,text,px,py,bg,fg,size){x.font=`bold ${size}px sans-serif`;const w=x.measureText(text).width+size;x.fillStyle=bg;x.fillRect(px,py,w,size*1.7);x.fillStyle=fg;x.textBaseline="middle";x.fillText(text,px+size/2,py+size*.88)}
+
+const N=["기본","글자 없음","이름 띠","액자","정보 카드","확대"];
+function drawCovers(){const im=models.length?models[variant%models.length]:ordered()[0],v=k=>$(k).value.trim();
+  const txt=(x,t,y,size,color,bold)=>{x.font=`${bold?"bold ":""}${size}px sans-serif`;x.textBaseline="middle";x.textAlign="center";x.fillStyle=color;while(t.length>1&&x.measureText(t).width>980)t=t.slice(0,-2)+"…";x.fillText(t,540,y);x.textAlign="left"};
+  const paint=[
+    x=>{fit(x,im,0,0,1080,1080);tag(x,v("cond"),30,30,NAVY,LIME,46)},
+    x=>{fit(x,im,0,0,1080,1080)},
+    x=>{fit(x,im,0,0,1080,900);x.fillStyle=NAVY;x.fillRect(0,900,1080,180);txt(x,v("title"),962,56,"#fff",true);txt(x,[v("color"),v("size"),v("cond")].filter(Boolean).join(" · "),1032,38,LIME)},
+    x=>{x.fillStyle=NAVY;x.fillRect(0,0,1080,1080);x.fillStyle="#fff";x.fillRect(40,40,1000,1000);fit(x,im,80,80,920,820);txt(x,v("title"),975,56,NAVY,true)},
+    x=>{fit(x,im,0,0,680,1080);x.fillStyle=NAVY;x.fillRect(680,0,400,1080);let y=150;for(const[k,t]of[["상태",v("cond")],["색상",v("color")],["사이즈",v("size")],["거래",v("deal")]]){if(!t)continue;x.textBaseline="middle";x.font="42px sans-serif";x.fillStyle=LIME;x.fillText(k,715,y);x.font="bold 52px sans-serif";x.fillStyle="#fff";wrap(x,t,330).forEach(l=>{y+=66;x.fillText(l,715,y)});y+=110}},
+    x=>{const d=Math.min(im.width,im.height)*.6;x.drawImage(im,(im.width-d)/2,(im.height-d)/2,d,d,0,0,1080,1080)}];
+  $("covers").replaceChildren(...paint.map((f,i)=>{const[c,x]=canvas(1080,1080);f(x);
+    if(models.length){x.font="bold 34px sans-serif";tag(x,"AI 연출 이미지",1080-x.measureText("AI 연출 이미지").width-64,30,"#000","#fff",34)}
+    const box=document.createElement("div"),img=new Image(),b=document.createElement("button");
+    img.src=c.toDataURL("image/jpeg",.9);img.alt=N[i];b.textContent=`${i+1}. ${N[i]} 저장`;b.onclick=()=>save(img,`당근_대표${i+1}.jpg`);box.append(img,b);return box}))}
+const CARD="#f2f4f8",GRAY="#4d5875";
+const THEMES=[["남색·라임","#0b1530","#c6ff3d"],["검정·노랑","#151515","#ffd400"],["초록·크림","#12362b","#ffe08a"],["자주·분홍","#4a1426","#ffc2cf"],["갈색·살구","#3b2a1a","#ffcf99"]];
+let NAVY=THEMES[0][1],LIME=THEMES[0][2],variant=0;
+const ordered=()=>{const k=photos.length?variant%photos.length:0;return photos.slice(k).concat(photos.slice(0,k))};
+let info={hook:"",points:[],captions:[],whom:[]};
+function lines(x,text,w,max){const out=[];let line="";
+  for(const word of String(text).split(/\s+/).filter(Boolean)){const next=line?line+" "+word:word;
+    if(x.measureText(next).width<=w){line=next;continue}
+    if(line){out.push(line);line=""}
+    for(const ch of word){if(x.measureText(line+ch).width>w&&line){out.push(line);line=""}line+=ch}}
+  if(line)out.push(line);
+  if(out.length>max){out.length=max;let l=out[max-1];while(l&&x.measureText(l+"…").width>w)l=l.slice(0,-1);out[max-1]=l+"…"}
+  return out}
+function say2(x,text,px,py,w,size,color,o={}){const{bold=true,max=2,gap=1.3,center=false}=o;
+  x.font=`${bold?"bold ":""}${size}px sans-serif`;x.fillStyle=color;x.textBaseline="top";x.textAlign=center?"center":"left";
+  const l=lines(x,text,w,max);l.forEach((t,k)=>x.fillText(t,px,py+k*size*gap));x.textAlign="left";return py+l.length*size*gap}
+function box(x,px,py,w,h,r,color){x.fillStyle=color;x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();x.fill()}
+function photo(x,im,px,py,w,h){x.save();box(x,px,py,w,h,32,"#e6e9f0");x.clip();
+  const[bg,b]=canvas(48,48),k=Math.max(48/im.width,48/im.height);b.drawImage(im,(48-im.width*k)/2,(48-im.height*k)/2,im.width*k,im.height*k);
+  const m=Math.max(w,h);x.imageSmoothingQuality="high";x.drawImage(bg,px+(w-m)/2,py+(h-m)/2,m,m);x.fillStyle="rgba(255,255,255,.45)";x.fillRect(px,py,w,h);
+  fit(x,im,px,py,w,h);x.restore();
+  if(models.includes(im)){x.save();tag(x,"AI 연출 이미지",px+24,py+24,"#000","#fff",34);x.restore()}}
+function band(x,title,sub){x.fillStyle=NAVY;x.fillRect(0,0,1080,230);say2(x,title,70,sub?48:80,940,64,LIME,{max:1});if(sub)say2(x,sub,70,146,940,38,"#fff",{bold:false,max:1})}
+function makePages(){const v=k=>$(k).value.trim(),all=models.concat(ordered()),out=[];
+  const page=f=>{const[c,x]=canvas(1080,1080);f(x);out.push(c)};
+  const used=v("cond")!=="새 상품",state=used?"중고 · "+v("cond"):"새 상품";
+  page(x=>{x.fillStyle=NAVY;x.fillRect(0,0,1080,1080);
+    say2(x,`${state}  |  ${v("deal")}`,60,52,960,36,LIME,{max:1});
+    let size=88;x.font=`bold ${size}px sans-serif`;const head=v("hook")||v("title");while(size>60&&lines(x,head,960,9).length>2){size-=4;x.font=`bold ${size}px sans-serif`}
+    const y=say2(x,head,60,120,960,size,"#fff",{gap:1.22});
+    const top=Math.max(y+36,340);photo(x,all[0],40,top,1000,1040-top)});
+  const pts=info.points;
+  if(pts.length)page(x=>{band(x,"이래서 좋아요",v("title"));let y=290;
+    pts.forEach((p,k)=>{x.fillStyle=k%2?NAVY:LIME;x.beginPath();x.arc(120,y+46,46,0,7);x.fill();
+      x.font="bold 46px sans-serif";x.fillStyle=k%2?"#fff":NAVY;x.textAlign="center";x.textBaseline="middle";x.fillText(k+1,120,y+48);x.textAlign="left";
+      const ny=say2(x,p.t,200,y,820,52,NAVY,{max:1});say2(x,p.d,200,ny+4,820,36,GRAY,{bold:false,max:2});y+=170});
+    if(info.whom.length){const h=1040-y-10;if(h>150){box(x,60,y+10,960,h,28,CARD);let yy=say2(x,"이런 분께 맞아요",100,y+36,880,40,NAVY,{max:1})+6;
+      info.whom.slice(0,Math.floor((h-90)/52)).forEach(t=>{yy=say2(x,"✓ "+t,100,yy,880,36,GRAY,{bold:false,max:1})+4})}}});
+  const rest=all.slice(1);
+  rest.forEach((im,k)=>page(x=>{const n=photos.indexOf(im);band(x,n<0?"이렇게 써 보세요":info.captions[n]||"자세히 보기",`${v("title")}  (${k+1}/${rest.length})`);photo(x,im,40,270,1000,770)}));
+  page(x=>{band(x,"상품 정보","사기 전에 확인해 주세요");
+    const rows=[["상품",v("title")],["상태",state],["색상",v("color")],["사이즈",v("size")],["거래",v("deal")],["참고",v("memo")]].filter(r=>r[1]);
+    let y=270;rows.forEach(([k,t])=>{x.font="bold 36px sans-serif";const n=lines(x,t,700,2).length,h=36+n*48;
+      x.fillStyle=CARD;x.fillRect(60,y,230,h-4);say2(x,k,90,y+18,190,36,NAVY,{max:1});say2(x,t,320,y+18,700,36,NAVY,{bold:false,gap:1.33});
+      x.fillStyle="#d9deea";x.fillRect(60,y+h-4,960,2);y+=h});
+    const mark=$("desc").value.split("\n").find(l=>l.startsWith("• 사용 흔적:"));
+    const note=mark?mark.slice(2):used?"중고품입니다. 사진으로 상태를 확인해 주세요.":"";
+    if(note&&y<780){box(x,60,y+24,960,130,20,"#eefbd0");say2(x,note,96,y+46,890,34,NAVY,{max:2})}
+    x.fillStyle=NAVY;x.fillRect(0,920,1080,160);say2(x,"궁금한 점은 당근 채팅 주세요",540,975,1000,48,LIME,{center:true,max:1})});
+  return out}
+function drawDetail(){const out=makePages();
+  $("pages").replaceChildren(...out.map((c,i)=>{const d=document.createElement("div"),img=new Image(),b=document.createElement("button");
+    img.src=c.toDataURL("image/jpeg",.9);img.alt=`상세 ${i+1}장`;b.textContent=`상세 ${i+1} 저장`;b.onclick=()=>save(img,`당근_상세${i+1}.jpg`);d.append(img,b);return d}));
+  const[c,x]=canvas(1080,1080*out.length);out.forEach((p,i)=>x.drawImage(p,0,i*1080));$("detail").src=c.toDataURL("image/jpeg",.88)}
+const draw=()=>{if(!photos.length&&!models.length)return;drawCovers();drawDetail();$("pics").hidden=false};
+
+let regenRun=0;
+function resetResults(){regenRun++;busy(false);tell("");info={hook:"",points:[],captions:[],whom:[]};$("hook").value="";models=[];$("model").value="";["pics","out","price","desc-box"].forEach(k=>$(k).hidden=true);priceRun++;query=queryFor=wear="";typical=0;$("mine").value="";$("size").value="";$("wear").textContent="";$("addwear").hidden=true;$("again").disabled=false}
+function showPhotos(){$("thumbs").replaceChildren(...photos.map(p=>{const i=new Image();const[c,x]=canvas(160,160);fit(x,p,0,0,160,160);i.src=c.toDataURL("image/jpeg",.8);i.alt="";return i}));
+  $("count").textContent=photos.length?`사진 ${photos.length}장 (최대 5장)`:"";$("clear").hidden=!photos.length}
+async function addPhotos(e){const files=[...e.target.files];e.target.value="";if(!files.length)return;
+  if(!$("out").hidden){photos=[];resetResults()}
+  const room=5-photos.length;
+  for(const f of files.slice(0,room)){try{photos.push(await load(f))}catch(x){say("열 수 없는 사진이 있어요. JPG나 PNG로 골라 주세요.")}}
+  showPhotos();if(files.length>room)say("사진은 5장까지만 사용합니다.")}
+$("camera").onchange=$("files").onchange=addPhotos;
+$("clear").onclick=()=>{photos=[];resetResults();showPhotos()};
+$("addwear").onclick=()=>{const line=`• 사용 흔적: ${wear}`;if($("desc").value.includes(line))return;
+  const a=$("desc").value.split("\n");let i=a.length-1;while(i>=0&&!a[i].startsWith("•"))i--;a.splice(i<0?a.length:i+1,0,line);$("desc").value=a.join("\n");draw();say("설명에 넣었어요.")};
+$("model").onchange=async e=>{const files=[...e.target.files].slice(0,4);e.target.value="";if(!files.length)return;const got=[];
+  for(const f of files){try{got.push(await load(f))}catch(x){}}
+  if(!got.length)return say("이 그림은 열 수 없어요.");models=models.concat(got).slice(-4);variant=0;draw();say(`AI 연출 그림 ${models.length}장을 대표 이미지와 상세페이지에 넣었어요.`)};
+
+const DESC_HEAD="• 사이즈:";
+function composeDesc(body){const size=$("size").value.trim();
+  const rest=body.split("\n").filter(l=>!l.startsWith(DESC_HEAD));
+  if(size){let i=rest.findIndex(l=>l.startsWith("•"));if(i<0)i=rest.length;rest.splice(i,0,`${DESC_HEAD} ${size}`)}
+  return rest.join("\n")}
+function basic(){const v=k=>$(k).value.trim(),n=v("hint")||"상품";
+  $("title").value=[n,v("color"),v("cond")].filter(Boolean).join(" ").slice(0,40);
+  const items=[v("color")&&`• 색상: ${v("color")}`,`• 상태: ${v("cond")}`,v("memo")&&`• 참고: ${v("memo")}`,`• 거래: ${v("deal")}`].filter(Boolean);
+  $("desc").value=composeDesc(`${n} 판매합니다.\n\n${items.join("\n")}\n\n궁금한 점은 채팅 주세요.`)}
+function showNames(list){$("names").replaceChildren(...list.map(n=>{const b=document.createElement("button");b.className="outline";b.textContent=n;
+  b.onclick=()=>{$("title").value=n;draw();findPrice()};return b}))}
+function setInfo(r){const list=a=>Array.isArray(a)?a:[];
+  info={hook:"",points:list(r.points).filter(p=>p&&p.t).slice(0,3).map(p=>({t:String(p.t),d:String(p.d||"")})),captions:list(r.captions).map(String),whom:list(r.whom).map(String).filter(Boolean).slice(0,3)};
+  $("hook").value=String(r.hook||"").slice(0,30)}
+const tell=t=>document.querySelectorAll(".regenmsg").forEach(e=>e.textContent=t);
+const busy=b=>document.querySelectorAll(".regen").forEach(e=>e.disabled=b);
+async function regen(){variant++;const[name,dark,accent]=THEMES[variant%THEMES.length];NAVY=dark;LIME=accent;draw();tell(`${name} 디자인으로 바꿨어요. 문구를 바꾸려면 ChatGPT에서 새 문구를 받아 아래 답변 칸에 적용하세요.`)}
+document.querySelectorAll(".regen").forEach(b=>b.onclick=regen);
+let query="",queryFor="",priceRun=0,typical=0,wear="";
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const num=v=>{const n=Math.round(Number(String(v??"").replace(/[^0-9.]/g,"")));return n>0?n:0};
+function compare(){const m=num($("mine").value);let t="";
+  if(m&&typical){const d=Math.round((typical-m)/typical*100);t=d>0?`찾은 중간 가격보다 ${d}% 쌉니다.`:d<0?`찾은 중간 가격보다 ${-d}% 비쌉니다.`:"찾은 중간 가격과 같습니다."}
+  $("cmp").textContent=t}
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+async function findPrice(){const title=$("title").value.trim();
+  const q=(title===queryFor&&query)||title;
+  $("l1").href="https://search.shopping.naver.com/search/all?query="+encodeURIComponent(q);
+  $("l2").href="https://m.bunjang.co.kr/search/products?q="+encodeURIComponent(q);
+  compare();$("price").hidden=false;
+  if(!$ ("pbox").childElementCount)$("pstate").textContent="가격은 ChatGPT 답변의 출처를 확인한 뒤 입력하세요. 출처가 없으면 가격을 추정하지 마세요."}
+
+function buildRequest(){const v=k=>$(k).value.trim();return `당근 중고거래 판매글을 작성해 주세요. 첨부 사진을 직접 확인하고 사진에 보이는 사실과 판매자 메모만 사용하세요. 사진별로 물건의 앞·뒤·라벨·흠집을 살펴보되, 라벨에 명확히 적힌 경우에만 사이즈를 쓰세요. 소재, 브랜드, 정품 여부, 치수, 효능은 추측하지 마세요. 술·의약품이면 판매 가능 여부를 먼저 알려 주세요.\n판매자 메모: 종류=${v("hint")||"사진으로 확인"}; 색상=${v("color")||"미입력"}; 상태=${v("cond")}; 거래=${v("deal")}; 추가=${v("memo")||"없음"}.\n웹 검색으로 한국 내 동일·유사 상품의 실제 중고 판매 가격과 새 상품 가격을 찾아 주세요. 검색 출처 링크와 해당 가격이 보이는 페이지를 구분해 제시하고, 근거가 없으면 빈 배열로 두세요. 시세를 추측하지 마세요.\n아래 JSON만 출력하세요(마크다운 코드블록 없이): {"names":["상품명1","상품명2","상품명3"],"description":"당근용 설명 8줄 이내","size":"라벨에서 확인된 사이즈 또는 빈 문자열","wear":"사진에 선명히 보이는 흠집·사용감 또는 빈 문자열","hook":"상세 첫 장 문구 18자 이내","points":[{"t":"좋은 점","d":"사진에서 확인되는 설명"}],"captions":["사진별 제목"],"whom":["맞는 사용자"],"query":"시세 검색어","items":[{"title":"출처에 표시된 상품명","price":12000,"type":"중고 또는 새상품","url":"https://출처주소"}]}.\n상품명은 3개, points는 최대 3개, captions는 첨부 사진 순서대로 작성하세요. description에는 가격과 사이즈를 쓰지 마세요.`}
+function openChatGPT(){window.open("https://chatgpt.com/","_blank","noopener")}
+$("make").onclick=()=>{if(!photos.length)return say("사진을 먼저 찍거나 골라 주세요.");$("out").hidden=false;$("price").hidden=false;$("desc-box").hidden=false;$("how").textContent="요청문을 복사한 뒤 ChatGPT 대화에 사진을 첨부하고 붙여 넣으세요. 답변 JSON을 아래 칸에 넣으면 화면과 이미지에 적용됩니다.";$("chatgpt-result").value="";copy(buildRequest(),$("chatgpt-result"));findPrice();$("out").scrollIntoView({behavior:"smooth"})};
+$("copy-request").onclick=()=>copy(buildRequest(),$("chatgpt-result"));$("open-chatgpt").onclick=openChatGPT;
+function parseAnswer(raw){let s=raw.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/ ,"");const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a<0||b<a)throw Error("JSON");return JSON.parse(s.slice(a,b+1))}
+function applyAnswer(){try{const r=parseAnswer($("chatgpt-result").value),names=Array.isArray(r.names)?r.names.map(String).filter(Boolean).slice(0,3):[];if(!names.length)throw Error("상품명");showNames(names);$("title").value=names[0];query=String(r.query||"");queryFor=names[0];$("desc").value=composeDesc(String(r.description||""));$("size").value=String(r.size||"");$("sizenote").textContent=r.size?"ChatGPT가 사진 라벨에서 읽은 값입니다. 실물과 대조해 주세요.":"사이즈 정보가 없습니다.";wear=String(r.wear||"");$("wear").textContent=wear?`사진에서 보이는 흔적: ${wear} — 실제로 맞는지 확인하세요.`:"흠집이나 얼룩은 직접 확인해 설명에 적어 주세요.";$("addwear").hidden=!wear;setInfo(r);$("how").textContent="답변을 적용했습니다. 상품 정보와 출처 링크를 확인한 뒤 이미지를 저장하세요.";renderItems(Array.isArray(r.items)?r.items:[]);["out","price","desc-box"].forEach(k=>$(k).hidden=false);draw();$("pics").scrollIntoView({behavior:"smooth"});say("ChatGPT 답변을 적용했어요.")}catch(e){say("답변 JSON을 읽지 못했어요. ChatGPT에 ‘요청한 JSON 형식만 다시 출력해 줘’라고 해 보세요.")}}
+function renderItems(items){typical=0;const valid=items.filter(i=>num(i.price)&&/^https?:\/\//i.test(String(i.url||""))).slice(0,8),nodes=[];for(const kind of["중고","새상품"]){const p=valid.filter(i=>String(i.type).includes("새")===(kind==="새상품")).map(i=>num(i.price)).sort((a,b)=>a-b);if(!p.length)continue;const mid=p.length%2?p[(p.length-1)/2]:Math.round((p[p.length/2-1]+p[p.length/2])/2);nodes.push(el("p",`${kind}: ${won(p[0])} ~ ${won(p.at(-1))} · 중간 ${won(mid)} (${p.length}건)`));if(!typical)typical=mid}if(valid.length){const ul=document.createElement("ul");valid.forEach(i=>{const li=document.createElement("li"),a=el("a",String(i.title||"가격 출처").slice(0,60));a.href=i.url;a.target="_blank";a.rel="noopener";li.append(a,` — ${won(num(i.price))} (${String(i.type).includes("새")?"새상품":"중고"})`);ul.append(li)});nodes.push(ul);const low=Math.floor(typical*.9/500)*500;if(low){const b=el("button",`중간 가격보다 10% 낮은 값 ${won(low)} 입력`);b.className="outline";b.onclick=()=>{$("mine").value=low;compare()};nodes.push(b)}$("pstate").textContent="ChatGPT가 정리한 검색 결과입니다. 링크를 열어 상품과 가격을 확인하세요."}else $("pstate").textContent="검증 가능한 가격 출처가 없습니다. 가격을 표시하지 않습니다.";$("pbox").replaceChildren(...nodes);findPrice()}
+$("apply-result").onclick=applyAnswer;
+$("again").onclick=()=>{const title=$("title").value.trim();if(!title)return say("상품명을 적어 주세요.");copy(`웹 검색으로 ‘${title}’의 한국 중고 거래 가격과 새 상품 가격을 각각 찾아 주세요. 동일·유사 상품만 비교하고, 검색 결과에서 가격을 직접 확인할 수 있는 출처 링크를 붙여 주세요. 출처가 불확실하거나 가격을 확인할 수 없으면 가격을 추정하지 말고 그렇게 알려 주세요.`,$("chatgpt-result"));openChatGPT()};
+$("mine").oninput=compare;
+let redraw;const later=()=>{clearTimeout(redraw);redraw=setTimeout(draw,500)};
+$("size").oninput=()=>{$("desc").value=composeDesc($("desc").value);later()};
+$("title").oninput=$("hook").oninput=$("desc").oninput=later;
+
+async function copy(text,el){try{await navigator.clipboard.writeText(text);say("복사했어요. ChatGPT나 당근에 붙여 넣으세요.")}catch(e){if(el){el.focus();el.select()}say("자동 복사가 안 돼요. 글을 길게 눌러 복사해 주세요.")}}
+$("toscene").onclick=e=>{e.preventDefault();$("scene-box").scrollIntoView({behavior:"smooth"})};
+document.querySelectorAll("nav.steps a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute("href"));t.hidden?say("먼저 'ChatGPT용 요청문 만들기'를 눌러 주세요."):t.scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const k=b.dataset.copy;copy($(k).value,$(k))});
+const SCENES={w:"한국인 성인 여성 모델이 이 물건을 자연스럽게 사용하는 모습",m:"한국인 성인 남성 모델이 이 물건을 자연스럽게 사용하는 모습",s:"한국인 대학생(성인) 두세 명이 이 물건을 함께 사용하는 밝은 모습",p:"사람 없이, 이 물건을 주인공으로 한 고급스러운 광고 사진"};
+$("prompt").onclick=()=>{const what=$("title").value||$("hint").value;copy(`첨부한 사진 속 물건${what?`(${what})`:""}으로 새 사진을 만들어 주세요. 장면: ${SCENES[$("scene").value]}. 물건의 종류에 맞게 쓰세요(마시는 것은 마시고, 입는 것은 입습니다). 술이면 학생은 넣지 마세요. 물건의 모양, 색, 상표와 글자, 크기 비율은 첨부 사진과 똑같이 유지하고 바꾸지 마세요. 효능을 암시하는 연출과 새로운 글자는 넣지 마세요. 자연광, 사실적인 사진, 정사각형 1:1.`)};
+async function save(img,filename){
+  const[h,d]=img.src.split(",");const blob=new Blob([Uint8Array.from(atob(d),c=>c.charCodeAt(0))],{type:"image/jpeg"});
+  try{if(!downloads){const f=new File([blob],filename,{type:"image/jpeg"});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}const u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return say("저장했어요. 다운로드 폴더(내 파일)를 확인해 주세요.")}await downloads.save({filename,data:blob});say("저장했어요.")}catch(e){if(e.name==="AbortError")return;say("저장하지 못했어요. 그림을 길게 눌러 저장해 주세요.")}}
+document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>save($("detail"),"당근_상세.jpg"));
+</script></body></html>

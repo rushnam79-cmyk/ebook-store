@@ -1,0 +1,2 @@
+xlsx.bundle.js: xlsx-js-style 1.2.0 (Apache-2.0), https://github.com/gitbrent/xlsx-js-style
+pico.min.css: Pico CSS 2.1.1 (MIT), https://picocss.com

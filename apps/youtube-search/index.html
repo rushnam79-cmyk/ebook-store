@@ -1,0 +1,3462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유튜브 키워드 검색기 | 펀라이프 무료 프로그램</title>
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://funlifebooks.com/tools/youtube-search.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="/apps/lib/xlsx.bundle.js"></script>
+<style>
+:root{
+  --bg:#f0f2f5;--sur:#fff;--sur2:#f8f9fa;--bdr:#e2e5ea;
+  --tx:#111827;--mu:#6b7280;--lt:#9ca3af;
+  --ac:#00c49a;--acl:#e6faf6;--acd:#009e7d;
+  --red:#ef4444;--blue:#3b82f6;--purple:#8b5cf6;--orange:#f97316;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);font-size:13px;min-height:100vh;}
+
+/* ── SETUP ── */
+#setup{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0e1a,#0d1f2d,#0a1628);}
+.card{background:#fff;border-radius:20px;padding:40px 48px;width:510px;max-width:95vw;box-shadow:0 40px 100px rgba(0,0,0,.4);}
+.logo-big{text-align:center;margin-bottom:26px;}
+.logo-big .t{font-size:28px;font-weight:800;color:var(--ac);letter-spacing:-1px;}
+.logo-big .s{font-size:12px;color:var(--mu);margin-top:4px;}
+.how-box{background:#fff9e6;border:1.5px solid #f59e0b;border-radius:12px;padding:14px 16px;margin-bottom:18px;}
+.how-box .hw-t{font-size:12.5px;font-weight:700;color:#92400e;margin-bottom:8px;}
+.how-box ol{padding-left:16px;font-size:12px;color:#78350f;line-height:2.1;}
+.how-box a{color:var(--ac);font-weight:700;text-decoration:none;}
+.fl{font-size:12.5px;font-weight:700;color:var(--tx);margin-bottom:7px;}
+.irow{display:flex;gap:8px;margin-bottom:6px;}
+.ainp{flex:1;padding:11px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s;}
+.ainp:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(0,196,154,.13);}
+.sbtn0{padding:11px 20px;background:var(--ac);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .15s;}
+.sbtn0:hover{background:var(--acd);}
+.ebox{background:#fee2e2;color:#991b1b;border-radius:8px;padding:9px 13px;font-size:12px;margin-bottom:10px;display:none;}
+.hint{font-size:11.5px;color:var(--mu);margin-top:8px;line-height:1.7;}
+.dvd{text-align:center;color:var(--lt);font-size:11px;margin:16px 0;position:relative;}
+.dvd::before,.dvd::after{content:'';position:absolute;top:50%;width:44%;height:1px;background:var(--bdr);}
+.dvd::before{left:0;}.dvd::after{right:0;}
+.dbtn{width:100%;padding:11px;background:var(--sur2);color:var(--mu);border:1.5px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;}
+.dbtn:hover{border-color:var(--ac);color:var(--ac);background:var(--acl);}
+
+/* ── HEADER ── */
+#app{display:none;}
+.hdr{background:#fff;border-bottom:2px solid var(--bdr);height:50px;padding:0 18px;display:flex;align-items:center;gap:2px;position:sticky;top:0;z-index:200;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.logo{font-weight:800;font-size:15px;color:var(--ac);margin-right:12px;white-space:nowrap;}
+.logo small{font-size:9px;color:var(--mu);font-weight:400;display:block;}
+.nav{display:flex;gap:1px;flex:1;}
+.ni{padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--mu);white-space:nowrap;transition:all .15s;font-weight:500;display:flex;align-items:center;gap:4px;}
+.ni:hover{background:var(--bg);}
+.ni.on{background:var(--acl);color:var(--acd);font-weight:700;}
+.ni .badge{background:var(--ac);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:700;min-width:18px;text-align:center;}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:7px;}
+
+/* ── 알림 시스템 ── */
+.alert-wrap{position:relative;}
+.alert-bell{position:relative;background:none;border:none;font-size:18px;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .15s;}
+.alert-bell:hover{background:var(--bg);}
+.alert-badge{position:absolute;top:1px;right:1px;background:var(--red);color:#fff;font-size:9px;font-weight:800;border-radius:10px;min-width:15px;height:15px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+.alert-panel{position:absolute;top:calc(100% + 8px);right:0;width:340px;background:#fff;border:1px solid var(--bdr);border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,.18);z-index:600;overflow:hidden;}
+.alert-panel-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--bdr);font-size:13px;font-weight:700;}
+.alert-clear{font-size:11px;color:var(--mu);cursor:pointer;font-weight:500;}
+.alert-clear:hover{color:var(--red);}
+.alert-panel-body{max-height:320px;overflow-y:auto;}
+.alert-empty{text-align:center;padding:36px 20px;color:var(--lt);font-size:12.5px;}
+.alert-item{display:flex;gap:10px;padding:11px 16px;border-bottom:1px solid var(--bg);cursor:pointer;transition:background .12s;}
+.alert-item:hover{background:var(--bg);}
+.alert-item:last-child{border-bottom:none;}
+.alert-item-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.alert-item-txt{flex:1;min-width:0;}
+.alert-item-title{font-size:12px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.alert-item-desc{font-size:11px;color:var(--mu);margin-top:2px;}
+.alert-item-time{font-size:10px;color:var(--lt);margin-top:3px;}
+.alert-panel-footer{padding:11px 16px;border-top:1px solid var(--bdr);background:var(--bg);}
+.alert-toggle-label{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mu);cursor:pointer;}
+
+.pill{background:var(--acl);color:var(--acd);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;white-space:nowrap;}
+.pill.demo{background:#fef3c7;color:#92400e;}
+.lbtn{padding:5px 10px;border:1px solid var(--bdr);border-radius:6px;background:#fff;cursor:pointer;font-size:11.5px;color:var(--mu);transition:all .15s;font-family:inherit;}
+.lbtn:hover{border-color:var(--red);color:var(--red);}
+
+/* ── PAGE PANELS ── */
+.page{display:none;}.page.on{display:block;}
+
+/* ── ACTIVE FILTER BAR ── */
+.active-filter-bar{display:flex;align-items:center;gap:8px;padding:7px 18px;background:linear-gradient(90deg,#fff7ed,#fffbf0);border-bottom:1.5px solid #fed7aa;flex-wrap:wrap;}
+.afb-icon{font-size:14px;flex-shrink:0;}
+.afb-msg{font-size:12.5px;font-weight:700;color:#c2410c;white-space:nowrap;flex-shrink:0;}
+.afb-tags{display:flex;gap:5px;flex-wrap:wrap;flex:1;}
+.afb-tag{padding:2px 9px;background:#fff;border:1.5px solid #fdba74;border-radius:20px;font-size:11.5px;color:#c2410c;font-weight:600;white-space:nowrap;}
+.afb-right{display:flex;gap:6px;margin-left:auto;flex-shrink:0;}
+.afb-edit-btn{padding:4px 12px;border:1.5px solid #fdba74;border-radius:7px;background:#fff;cursor:pointer;font-size:12px;color:#c2410c;font-family:inherit;font-weight:600;transition:all .15s;}
+.afb-edit-btn:hover{background:#fff7ed;}
+.afb-clear-btn{padding:4px 14px;border:none;border-radius:7px;background:#f97316;cursor:pointer;font-size:12px;color:#fff;font-family:inherit;font-weight:700;transition:background .15s;}
+.afb-clear-btn:hover{background:#ea580c;}
+
+/* ── ADVANCED FILTER BUTTON ── */
+.adv-filter-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border:1.5px solid var(--bdr);border-radius:8px;background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mu);font-family:inherit;transition:all .15s;white-space:nowrap;}
+.adv-filter-btn:hover{border-color:var(--ac);color:var(--ac);}
+.adv-filter-btn.active{border-color:var(--ac);background:var(--acl);color:var(--acd);}
+.adv-filter-badge{background:var(--ac);color:#fff;font-size:10px;font-weight:800;border-radius:10px;padding:1px 6px;margin-left:2px;}
+
+/* ── ADV FILTER OVERLAY ── */
+.adv-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.adv-ov.open{display:flex;}
+.adv-modal{background:#fff;border-radius:18px;width:min(900px,96vw);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.22);}
+.adv-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:1.5px solid var(--bdr);}
+.adv-reset-btn{padding:5px 13px;border:1.5px solid var(--bdr);border-radius:7px;background:#fff;cursor:pointer;font-size:12px;color:var(--mu);font-family:inherit;transition:all .15s;}
+.adv-reset-btn:hover{border-color:var(--red);color:var(--red);}
+.adv-close{font-size:18px;color:var(--lt);cursor:pointer;padding:4px 8px;transition:color .12s;}
+.adv-close:hover{color:var(--red);}
+.adv-body{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow-y:auto;padding:0;}
+.adv-col{padding:18px 20px;display:flex;flex-direction:column;gap:0;}
+.adv-col:first-child{border-right:1.5px solid var(--bdr);}
+.adv-section{padding:13px 0;border-bottom:1px solid var(--bdr);}
+.adv-section:last-child{border-bottom:none;}
+.adv-sec-title{font-size:12px;font-weight:800;color:var(--tx);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.adv-sec-stat{font-size:11px;color:var(--mu);font-weight:400;}
+.adv-range-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.adv-num{flex:1;padding:7px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12.5px;font-family:'DM Mono',monospace;outline:none;transition:border-color .15s;}
+.adv-num:focus{border-color:var(--ac);}
+.adv-date{flex:1;padding:7px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12px;font-family:inherit;outline:none;transition:border-color .15s;}
+.adv-date:focus{border-color:var(--ac);}
+.adv-dash{color:var(--lt);font-size:13px;flex-shrink:0;}
+.adv-preset-row{display:flex;gap:5px;flex-wrap:wrap;}
+.adv-preset{padding:4px 10px;border:1.5px solid var(--bdr);border-radius:20px;background:#fff;cursor:pointer;font-size:11.5px;color:var(--mu);font-family:inherit;transition:all .15s;}
+.adv-preset:hover{border-color:var(--ac);color:var(--ac);background:var(--acl);}
+.adv-grade-row{display:flex;gap:6px;flex-wrap:wrap;}
+.adv-grade{padding:6px 14px;border-radius:8px;border:2px solid var(--bdr);background:#f8f9fa;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit;transition:all .15s;opacity:.4;}
+.adv-grade.on{opacity:1;}
+.adv-grade.worst.on{background:#fee2e2;border-color:#fca5a5;color:#991b1b;}
+.adv-grade.bad.on{background:#fff7ed;border-color:#fdba74;color:#c2410c;}
+.adv-grade.normal.on{background:var(--bg);border-color:var(--bdr);color:var(--tx);}
+.adv-grade.good.on{background:#d1fae5;border-color:#6ee7b7;color:#065f46;}
+.adv-grade.great.on{background:#dbeafe;border-color:#93c5fd;color:#1e40af;}
+.adv-toggle-group{display:flex;border:1.5px solid var(--bdr);border-radius:8px;overflow:hidden;}
+.adv-tgl{padding:6px 12px;border:none;background:#fff;cursor:pointer;font-size:12px;font-family:inherit;color:var(--mu);transition:all .15s;border-right:1px solid var(--bdr);}
+.adv-tgl:last-child{border-right:none;}
+.adv-tgl.on{background:var(--ac);color:#fff;font-weight:700;}
+.adv-inner-search{display:flex;gap:6px;}
+.adv-inner-sel{padding:7px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12px;font-family:inherit;outline:none;cursor:pointer;}
+.adv-inner-sel:focus{border-color:var(--ac);}
+.adv-inner-inp{flex:1;padding:7px 11px;border:1.5px solid var(--bdr);border-radius:8px;font-size:12.5px;font-family:inherit;outline:none;transition:border-color .15s;}
+.adv-inner-inp:focus{border-color:var(--ac);}
+.adv-footer{padding:14px 22px;border-top:1.5px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);}
+.adv-preview-txt{font-size:13px;color:var(--mu);font-weight:600;}
+.adv-preview-txt strong{color:var(--ac);}
+.adv-lock-label{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mu);cursor:pointer;white-space:nowrap;}
+.adv-apply-btn{padding:10px 26px;background:var(--ac);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s;white-space:nowrap;}
+.adv-apply-btn:hover{background:var(--acd);}
+
+/* ── ADVANCED FILTER ── */
+.lang-wrap{position:relative;flex-shrink:0;}
+.lang-btn{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1.5px solid var(--bdr);border-radius:8px;background:#fff;cursor:pointer;font-size:12.5px;font-family:inherit;color:var(--tx);transition:all .15s;white-space:nowrap;font-weight:600;}
+.lang-btn:hover{border-color:var(--ac);background:var(--acl);}
+.lang-btn.open{border-color:var(--ac);background:var(--acl);}
+.lang-arrow{font-size:10px;color:var(--mu);transition:transform .2s;}
+.lang-arrow.open{transform:rotate(180deg);}
+.lang-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:500;background:#fff;border:1.5px solid var(--bdr);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.13);min-width:220px;overflow:hidden;}
+.lang-menu-title{padding:10px 14px 7px;font-size:11px;font-weight:800;color:var(--mu);letter-spacing:.5px;border-bottom:1px solid var(--bdr);}
+.lang-list{display:flex;flex-direction:column;max-height:360px;overflow-y:auto;}
+.lang-item{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;font-size:12.5px;color:var(--tx);transition:background .12s;font-family:inherit;}
+.lang-item:hover{background:var(--acl);}
+.lang-item.on{background:var(--acl);color:var(--acd);font-weight:700;}
+.lang-item .lf{font-size:17px;line-height:1;}
+.lang-item .ln{flex:1;}
+.lang-item .lcheck{color:var(--ac);font-size:13px;}
+
+/* ── SHARED SEARCH BAR ── */
+.sbar{background:#fff;border-bottom:1.5px solid var(--bdr);padding:10px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.kwbox{display:flex;align-items:center;background:#fff;border:1.5px solid var(--bdr);border-radius:8px;padding:0 10px;flex:1;max-width:360px;transition:border-color .15s;}
+.kwbox:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(0,196,154,.12);}
+.kwinp{border:none;outline:none;padding:9px 7px;font-size:13px;flex:1;background:transparent;font-family:inherit;}
+.kwinp::placeholder{color:var(--lt);}
+.kwx{color:var(--lt);cursor:pointer;font-size:14px;padding:2px;transition:color .12s;}
+.kwx:hover{color:var(--red);}
+.gobtn{background:var(--ac);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;display:flex;align-items:center;gap:5px;transition:background .15s;white-space:nowrap;}
+.gobtn:hover:not(:disabled){background:var(--acd);}
+.gobtn:disabled{opacity:.5;cursor:not-allowed;}
+.chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.chip{padding:4px 11px;border-radius:20px;border:1.5px solid var(--bdr);background:#fff;cursor:pointer;font-size:12px;color:var(--mu);transition:all .15s;white-space:nowrap;}
+.chip:hover{border-color:var(--ac);color:var(--ac);}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff;font-weight:700;}
+.chip-div{width:1px;height:20px;background:var(--bdr);margin:0 2px;}
+.ml{margin-left:auto;}
+.srt{border:1.5px solid var(--bdr);border-radius:7px;padding:5px 8px;font-size:12px;font-family:inherit;outline:none;cursor:pointer;background:#fff;}
+.srt:focus{border-color:var(--ac);}
+
+/* ── TOOLBAR ── */
+.tbar{padding:8px 18px;display:flex;align-items:center;gap:6px;background:#fff;border-bottom:1px solid var(--bdr);}
+.tbtn{padding:5px 11px;border:1.5px solid var(--bdr);border-radius:6px;background:#fff;cursor:pointer;font-size:11.5px;color:var(--mu);display:flex;align-items:center;gap:3px;transition:all .15s;font-family:inherit;}
+.tbtn:hover{border-color:var(--ac);color:var(--ac);}
+.tbtn.danger:hover{border-color:var(--red);color:var(--red);}
+.tbtn.active-fav{background:#fffbeb;border-color:#f59e0b;color:#b45309;font-weight:700;}
+.sp{flex:1;}
+.rcnt{font-size:12px;color:var(--mu);font-weight:700;background:var(--bg);padding:4px 10px;border-radius:6px;border:1px solid var(--bdr);}
+
+
+/* ── STATS ── */
+.stats{display:flex;gap:10px;padding:14px 18px 0;flex-wrap:wrap;}
+.stc{background:#fff;border:1px solid var(--bdr);border-radius:12px;padding:13px 16px;flex:1;min-width:130px;position:relative;overflow:hidden;}
+.stc-hl{border:1.5px solid var(--ac);background:linear-gradient(135deg,#f0fdf9,#fff);}
+.stc-hl::before{content:'';position:absolute;right:-12px;top:-12px;width:60px;height:60px;border-radius:50%;background:rgba(0,196,154,.08);}
+.stl{font-size:11px;color:var(--mu);font-weight:700;margin-bottom:5px;}
+.stv{font-size:20px;font-weight:900;font-family:'DM Mono',monospace;}
+.sts{font-size:10.5px;color:var(--lt);margin-top:3px;}
+/* 검색 키워드 배너 */
+.kw-stat-banner{margin:14px 18px 0;background:linear-gradient(135deg,#0f172a,#1e3a5f);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:14px;}
+.kw-stat-kw{font-size:22px;font-weight:900;color:#fff;font-family:'DM Mono',monospace;}
+.kw-stat-sub{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px;}
+.kw-stat-divider{width:1px;height:36px;background:rgba(255,255,255,.15);}
+.kw-stat-item{display:flex;flex-direction:column;gap:2px;}
+.kw-stat-label{font-size:10.5px;color:rgba(255,255,255,.5);font-weight:700;}
+.kw-stat-value{font-size:18px;font-weight:900;font-family:'DM Mono',monospace;color:#4ade80;}
+.kw-stat-value.blue{color:#60a5fa;}
+.kw-stat-value.yellow{color:#fbbf24;}
+
+
+/* ── TABLE ── */
+.twrap{background:#fff;margin:14px 18px;border-radius:12px;border:1px solid var(--bdr);overflow:hidden;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:860px;}
+thead{background:#f8f9fa;}
+th{padding:9px 11px;text-align:left;font-size:11px;font-weight:700;color:var(--mu);border-bottom:1.5px solid var(--bdr);white-space:nowrap;cursor:pointer;user-select:none;}
+th:hover{color:var(--tx);}
+td{padding:9px 11px;border-bottom:1px solid #f0f2f5;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fafcfb;}
+tr.sel td{background:#f0fdf9!important;}
+.vcell{display:flex;align-items:center;gap:9px;min-width:260px;}
+.vt{position:relative;flex-shrink:0;cursor:pointer;}
+.timg{width:88px;height:52px;border-radius:6px;object-fit:cover;display:block;background:#e5e7eb;}
+.tblk{width:88px;height:52px;border-radius:6px;background:linear-gradient(135deg,#e0f7f0,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.dur-tag{position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.8);color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;font-family:'DM Mono',monospace;}
+.vtitle{font-size:12.5px;font-weight:500;line-height:1.45;cursor:pointer;color:var(--tx);}
+.vtitle:hover{color:var(--acd);}
+.vch{font-size:11px;color:var(--mu);margin-top:3px;}
+.num{font-family:'DM Mono',monospace;font-size:12px;}
+.bd{display:inline-flex;align-items:center;padding:2px 8px;border-radius:5px;font-size:11.5px;font-weight:700;}
+.great{background:#dbeafe;color:#1e40af;}
+.good{background:#d1fae5;color:#065f46;}
+.bad{background:#fee2e2;color:#991b1b;}
+.normal{background:#f3f4f6;color:#374151;}
+.dc{font-family:'DM Mono',monospace;font-size:11px;color:var(--mu);white-space:nowrap;}
+
+/* ── VIEW TOGGLE ── */
+.view-toggle{display:flex;gap:3px;background:var(--bg);border-radius:8px;padding:3px;}
+.vt-btn{width:32px;height:28px;border:none;border-radius:6px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mu);transition:all .15s;font-size:15px;}
+.vt-btn:hover{color:var(--tx);}
+.vt-btn.on{background:#fff;color:var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+
+/* ── CARD GRID VIEW ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:14px 18px;}
+.vid-card{background:#fff;border:1.5px solid var(--bdr);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative;}
+.vid-card:hover{border-color:var(--ac);box-shadow:0 6px 24px rgba(0,196,154,.15);transform:translateY(-3px);}
+.vid-card.sel-card{border-color:var(--ac);background:var(--acl);}
+.vid-card .card-thumb{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#e0f7f0,#dbeafe);overflow:hidden;}
+.vid-card .card-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.vid-card .card-thumb .tblk-c{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px;}
+.vid-card .card-dur{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.82);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;}
+.vid-card .card-cc{position:absolute;top:6px;left:6px;background:#1e40af;color:#fff;font-size:9px;padding:2px 5px;border-radius:3px;font-weight:700;}
+.vid-card .card-fav{position:absolute;top:6px;right:32px;font-size:18px;cursor:pointer;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));transition:transform .15s;z-index:5;}
+.vid-card .card-fav:hover{transform:scale(1.25);}
+.vid-card .card-chk{position:absolute;top:6px;right:6px;width:18px;height:18px;accent-color:var(--ac);cursor:pointer;}
+.vid-card .card-body{padding:12px;}
+.vid-card .card-title{font-size:12.5px;font-weight:600;line-height:1.45;color:var(--tx);margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.vid-card .card-ch{font-size:11px;color:var(--mu);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vid-card .card-stats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;}
+.vid-card .cs{font-size:10.5px;color:var(--mu);background:var(--bg);border-radius:4px;padding:2px 6px;white-space:nowrap;}
+.vid-card .cs span{font-weight:700;color:var(--tx);}
+.vid-card .card-badges{display:flex;gap:4px;align-items:center;}
+.vid-card .card-date{font-size:10px;color:var(--lt);margin-left:auto;}
+.vid-card .card-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.0);transition:background .2s;}
+.vid-card:hover .card-play{background:rgba(0,0,0,.08);}
+
+/* ── HOT VIDEO TAB ── */
+.hot-nav{background:linear-gradient(135deg,#ff6b35,#ff4500)!important;color:#fff!important;font-weight:800!important;border-radius:8px!important;}
+.hot-nav.on{background:linear-gradient(135deg,#ff4500,#cc3300)!important;color:#fff!important;}
+.hot-header{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 16px;border-bottom:1px solid var(--bdr);background:#fff;}
+.hot-title-wrap{}
+.hot-title{font-size:20px;font-weight:900;background:linear-gradient(135deg,#ff6b35,#ff4500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;}
+.hot-desc{font-size:12.5px;color:var(--mu);}
+.hot-search-btn{background:linear-gradient(135deg,#ff6b35,#ff4500);color:#fff;border:none;border-radius:12px;padding:13px 28px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 16px rgba(255,107,53,.35);}
+.hot-search-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(255,107,53,.45);}
+.hot-search-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+.hot-progress-wrap{padding:14px 22px;background:#fff;border-bottom:1px solid var(--bdr);}
+.hot-progress-bar{height:8px;background:#f0f2f5;border-radius:8px;overflow:hidden;margin-bottom:7px;}
+.hot-progress-fill{height:100%;background:linear-gradient(90deg,#ff6b35,#ff4500);border-radius:8px;transition:width .4s ease;width:0%;}
+.hot-progress-label{font-size:12px;color:var(--mu);font-weight:600;}
+
+.hot-stats-row{display:flex;gap:12px;padding:14px 22px;background:var(--bg);border-bottom:1px solid var(--bdr);}
+.hot-stat{background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:12px 20px;flex:1;text-align:center;}
+.hot-stat-n{font-size:22px;font-weight:900;font-family:'DM Mono',monospace;background:linear-gradient(135deg,#ff6b35,#ff4500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hot-stat-l{font-size:11px;color:var(--mu);font-weight:700;margin-top:3px;}
+
+.hot-filter-bar{display:flex;align-items:center;gap:8px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--bdr);flex-wrap:wrap;}
+.hot-chips{display:flex;gap:5px;flex-wrap:wrap;}
+.hot-chip{padding:5px 12px;border:1.5px solid var(--bdr);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:var(--mu);transition:all .15s;white-space:nowrap;}
+.hot-chip:hover{border-color:#ff6b35;color:#ff4500;}
+.hot-chip.on{background:linear-gradient(135deg,#ff6b35,#ff4500);border-color:#ff4500;color:#fff;}
+.hot-sort{border:1.5px solid var(--bdr);border-radius:7px;padding:5px 10px;font-size:12px;font-family:inherit;color:var(--tx);background:#fff;cursor:pointer;}
+
+/* 핫비디오 카드 그리드 */
+.hot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:18px 22px;}
+.hot-card{background:#fff;border:1.5px solid var(--bdr);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative;}
+.hot-card:hover{border-color:#ff6b35;box-shadow:0 6px 28px rgba(255,107,53,.18);transform:translateY(-3px);}
+.hot-card .hc-thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#ffe8e0,#fff0e8);overflow:hidden;}
+.hot-card .hc-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.hot-card .hc-dur{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.82);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;}
+.hot-card .hc-rank{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,#ff6b35,#ff4500);color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:20px;box-shadow:0 2px 8px rgba(255,107,53,.4);}
+.hot-card .hc-cat{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.72);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700;}
+.hot-card .hc-body{padding:12px 14px;}
+.hot-card .hc-title{font-size:12.5px;font-weight:700;line-height:1.45;color:var(--tx);margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.hot-card .hc-ch{font-size:11.5px;color:var(--mu);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hot-card .hc-views{font-size:15px;font-weight:900;font-family:'DM Mono',monospace;background:linear-gradient(135deg,#ff6b35,#ff4500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+.hot-card .hc-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.hot-card .hc-badge{font-size:10.5px;padding:2px 8px;border-radius:5px;font-weight:700;}
+.hot-card .hc-date{font-size:10.5px;color:var(--lt);margin-left:auto;}
+.hot-card .hc-btns{display:flex;gap:5px;margin-top:10px;}
+.hot-card .hc-btn{flex:1;padding:6px;border:1.5px solid var(--bdr);border-radius:7px;background:#fff;cursor:pointer;font-size:11px;font-family:inherit;transition:all .15s;text-align:center;text-decoration:none;color:var(--mu);display:block;}
+.hot-card .hc-btn:hover{border-color:#ff6b35;color:#ff4500;}
+.hot-card .hc-btn.collect:hover{border-color:var(--ac);color:var(--ac);}
+.hot-fire{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff6b35,#ff4500,#ffb347);}
+
+.hot-dur-btn{padding:5px 12px;border:1.5px solid var(--bdr);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:var(--mu);transition:all .15s;white-space:nowrap;font-family:inherit;}
+.hot-dur-btn:hover{border-color:#ff6b35;color:#ff4500;}
+.hot-dur-btn.on{background:linear-gradient(135deg,#ff6b35,#ff4500);border-color:#ff4500;color:#fff;}
+
+/* ── STATE BOX ── */
+.stbox{padding:60px;text-align:center;color:var(--mu);}
+.spin{width:36px;height:36px;border:3px solid var(--bdr);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── PAGINATION ── */
+.pag{display:flex;align-items:center;justify-content:center;gap:5px;padding:14px;}
+.pb{width:30px;height:30px;border-radius:6px;border:1px solid var(--bdr);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mu);transition:all .15s;}
+.pb:hover{border-color:var(--ac);color:var(--ac);}
+.pb.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700;}
+.pb:disabled{opacity:.3;cursor:not-allowed;}
+.pb-more{width:auto!important;padding:0 14px;font-size:12px;}
+
+/* ── CHANNEL SEARCH (Tab2) ── */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:18px;}
+.ch-card{background:#fff;border:1px solid var(--bdr);border-radius:12px;padding:18px;cursor:pointer;transition:all .18s;display:flex;gap:14px;align-items:center;}
+.ch-card:hover{border-color:var(--ac);box-shadow:0 4px 20px rgba(0,196,154,.12);transform:translateY(-2px);}
+.ch-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--ac),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;flex-shrink:0;}
+.ch-avatar img{width:52px;height:52px;border-radius:50%;object-fit:cover;}
+.ch-name{font-size:13px;font-weight:700;margin-bottom:4px;}
+.ch-meta{font-size:11.5px;color:var(--mu);line-height:1.7;}
+.ch-subs{font-weight:700;color:var(--ac);}
+.ch-load-btn{margin-top:8px;padding:5px 12px;background:var(--acl);color:var(--acd);border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit;transition:background .15s;}
+.ch-load-btn:hover{background:var(--ac);color:#fff;}
+
+/* ── CHANNEL ANALYSIS (Tab3) ── */
+.analysis-wrap{padding:18px;}
+.ana-head{background:#fff;border:1px solid var(--bdr);border-radius:12px;padding:20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;}
+.ana-ava{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:800;flex-shrink:0;}
+.ana-ava img{width:60px;height:60px;border-radius:50%;object-fit:cover;}
+.ana-name{font-size:17px;font-weight:800;margin-bottom:5px;}
+.ana-meta{font-size:12px;color:var(--mu);line-height:1.8;}
+.ana-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.ana-card{background:#fff;border:1px solid var(--bdr);border-radius:10px;padding:14px 16px;}
+.ana-card .al{font-size:10.5px;color:var(--mu);font-weight:700;margin-bottom:5px;}
+.ana-card .av{font-size:19px;font-weight:800;font-family:'DM Mono',monospace;}
+.ana-card .as{font-size:10.5px;color:var(--lt);margin-top:2px;}
+.chart-wrap{background:#fff;border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-bottom:16px;}
+.chart-title{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bar-label{font-size:11.5px;color:var(--mu);width:120px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bar-track{flex:1;height:22px;background:#f0f2f5;border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--acd));border-radius:4px;transition:width .6s ease;display:flex;align-items:center;padding-left:8px;}
+.bar-val{font-size:10.5px;font-weight:700;color:#fff;white-space:nowrap;}
+.perf-dist{display:flex;gap:10px;flex-wrap:wrap;}
+.pd-item{flex:1;min-width:80px;background:var(--bg);border-radius:8px;padding:12px;text-align:center;}
+.pd-val{font-size:20px;font-weight:800;font-family:'DM Mono',monospace;}
+.pd-label{font-size:11px;color:var(--mu);margin-top:3px;}
+
+/* ── COLLECTED (Tab4) ── */
+.coll-toolbar{padding:10px 18px;background:#fff;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.coll-search{display:flex;align-items:center;background:#fff;border:1.5px solid var(--bdr);border-radius:8px;padding:0 10px;flex:1;max-width:300px;transition:border-color .15s;}
+.coll-search:focus-within{border-color:var(--ac);}
+.coll-search input{border:none;outline:none;padding:7px 7px;font-size:13px;flex:1;background:transparent;font-family:inherit;}
+.empty-coll{padding:80px 20px;text-align:center;color:var(--mu);}
+.empty-coll .ico{font-size:52px;margin-bottom:14px;}
+.empty-coll h3{font-size:15px;font-weight:700;margin-bottom:8px;}
+.empty-coll p{font-size:12.5px;color:var(--lt);line-height:1.7;}
+.coll-badge{background:var(--acl);color:var(--acd);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;margin-left:4px;}
+
+/* ── MODAL ── */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;align-items:center;justify-content:center;}
+.ov.open{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:24px;width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.18);}
+
+/* ── 통계 인사이트 모달 ── */
+.insight-modal{background:#fff;border-radius:20px;width:min(720px,95vw);max-height:88vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.25);}
+.insight-hdr{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;background:linear-gradient(135deg,#0f1117,#1a2035);border-radius:20px 20px 0 0;position:sticky;top:0;z-index:5;}
+.insight-hdr-l{display:flex;align-items:center;gap:14px;}
+.insight-icon{width:44px;height:44px;background:linear-gradient(135deg,#00d4a8,#00b891);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.insight-title{font-size:17px;font-weight:800;color:#fff;}
+.insight-sub{font-size:12px;color:#94a3b8;margin-top:2px;}
+.insight-hdr .mx{color:#94a3b8;}
+.insight-hdr .mx:hover{color:#fff;}
+.insight-body{padding:22px 26px 28px;}
+.insight-section{margin-bottom:22px;}
+.insight-sec-title{font-size:13.5px;font-weight:800;color:var(--tx);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.insight-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px;}
+.insight-stat-card{background:linear-gradient(135deg,#f0fdfa,#ecfeff);border:1px solid #99f6e4;border-radius:12px;padding:14px 16px;}
+.insight-stat-card .isc-label{font-size:11px;color:#0d9488;font-weight:700;margin-bottom:4px;}
+.insight-stat-card .isc-val{font-size:20px;font-weight:800;color:#0f766e;font-family:'DM Mono',monospace;}
+.insight-tag-list{display:flex;flex-wrap:wrap;gap:6px;}
+.insight-tag{padding:5px 13px;background:var(--acl);border:1px solid var(--ac);border-radius:20px;font-size:12px;color:var(--acd);font-weight:600;}
+.insight-tag.hot{background:#fff1f2;border-color:#fda4af;color:#be123c;}
+.insight-msg-box{background:#fefce8;border:1.5px solid #fde047;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#713f12;line-height:1.7;}
+.insight-msg-box.tip{background:#eff6ff;border-color:#93c5fd;color:#1e3a8a;}
+.insight-video-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr);}
+.insight-video-row:last-child{border-bottom:none;}
+.insight-video-thumb{width:56px;height:36px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--bg);}
+.insight-video-info{flex:1;min-width:0;}
+.insight-video-title{font-size:12px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.insight-video-meta{font-size:11px;color:var(--mu);margin-top:2px;}
+.insight-rank{width:22px;height:22px;border-radius:6px;background:var(--ac);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.insight-loading{text-align:center;padding:60px 20px;}
+.insight-loading .spinner{width:36px;height:36px;border:3px solid var(--acl);border-top-color:var(--ac);border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.mhdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.mttl{font-size:14px;font-weight:700;line-height:1.5;}
+.mx{cursor:pointer;font-size:20px;color:var(--mu);}
+.mthumb{width:100%;aspect-ratio:16/9;border-radius:10px;object-fit:cover;background:#e5e7eb;display:block;margin-bottom:14px;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px;}
+.mgc{background:var(--bg);border-radius:8px;padding:11px;}
+.mgl{font-size:10.5px;color:var(--mu);margin-bottom:3px;}
+.mgv{font-size:14px;font-weight:700;font-family:'DM Mono',monospace;}
+/* openHotM 모달 전용 - mgc/mgl/mgv 와 동일하게 매핑 */
+.ms{background:var(--bg);border-radius:8px;padding:11px;}
+.msl{font-size:10.5px;color:var(--mu);margin-bottom:3px;}
+.msv{font-size:13px;font-weight:700;font-family:'DM Mono',monospace;}
+.mdesc{font-size:12px;color:var(--mu);line-height:1.65;background:var(--bg);border-radius:8px;padding:12px;max-height:100px;overflow-y:auto;margin-bottom:14px;}
+.macts{display:flex;gap:8px;}
+.mb{flex:1;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;}
+.mb-o{border:1.5px solid var(--bdr);background:#fff;color:var(--mu);}
+.mb-o:hover{border-color:var(--ac);color:var(--ac);}
+.mb-f{border:none;background:var(--ac);color:#fff;}
+.mb-f:hover{background:var(--acd);}
+.mb-g{border:none;background:var(--blue);color:#fff;}
+.mb-g:hover{background:#2563eb;}
+
+/* ── KEYWORD HISTORY TAGS ── */
+.kw-hist-bar{background:#fff;border-bottom:1px solid var(--bdr);padding:8px 18px;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;min-height:0;transition:all .2s;}
+.kw-hist-bar.hidden{display:none;}
+.kw-hist-label{font-size:11px;color:var(--mu);font-weight:700;white-space:nowrap;padding-top:4px;flex-shrink:0;}
+.kw-hist-tags{display:flex;flex-direction:column;gap:6px;flex:1;}
+.kwhg-row{display:flex;align-items:flex-start;gap:8px;}
+.kwhg-label{font-size:10.5px;color:var(--lt);font-weight:700;white-space:nowrap;padding-top:5px;min-width:52px;flex-shrink:0;}
+.kwhg-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.kw-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;border:1.5px solid var(--bdr);background:#f8f9fa;font-size:12px;color:var(--tx);cursor:pointer;transition:all .15s;white-space:nowrap;}
+.kw-tag:hover{border-color:var(--ac);background:var(--acl);color:var(--acd);}
+.kw-tag.active{border-color:var(--ac);background:var(--ac);color:#fff;font-weight:700;}
+.kw-tag .cnt{font-size:10px;opacity:.75;}
+.kw-tag .del{font-size:11px;color:var(--lt);transition:color .12s;line-height:1;}
+.kw-tag:hover .del{color:var(--red);}
+.kw-tag.active .del{color:rgba(255,255,255,.7);}
+.kw-pin{font-size:11px;opacity:.6;transition:all .15s;cursor:pointer;line-height:1;}
+.kw-pin:hover{opacity:1;transform:scale(1.3);}
+.kw-tag.active .kw-pin{opacity:.8;}
+.kw-hist-clear{font-size:11px;color:var(--lt);cursor:pointer;padding-top:4px;white-space:nowrap;flex-shrink:0;}
+.kw-hist-clear:hover{color:var(--red);}
+
+/* ── KEYWORD EXPAND BANNER ── */
+.kw-banner{margin:0 18px;border-radius:12px;border:1.5px solid var(--ac);background:linear-gradient(135deg,#e6faf6 0%,#f0fffe 100%);padding:18px 24px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;}
+.kw-banner::before{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:rgba(0,196,154,.08);}
+.kw-banner-left{flex:1;}
+.kw-banner-title{font-size:15px;font-weight:800;color:var(--tx);margin-bottom:4px;}
+.kw-banner-sub{font-size:12px;color:var(--mu);}
+.kw-banner-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.rec-tag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;border:1.5px solid var(--ac);background:#fff;font-size:12.5px;color:var(--acd);cursor:pointer;font-weight:600;transition:all .15s;white-space:nowrap;}
+.rec-tag:hover{background:var(--ac);color:#fff;transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,196,154,.25);}
+.rec-tag .plus{margin-right:4px;font-weight:800;}
+.kw-banner-btn{background:var(--ac);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .15s;flex-shrink:0;}
+.kw-banner-btn:hover{background:var(--acd);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;background:#111827;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;opacity:0;transform:translateY(6px);transition:all .22s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+mark{background:#fffbcc;color:#7c5900;border-radius:2px;}
+input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--ac);}
+a{color:var(--ac);}
+.sbar{flex-wrap:wrap}.metric-note{padding:10px 18px;color:#536473;background:#f0faf8;font-size:12px;line-height:1.7}.evidence-card{border:1px solid var(--bdr);border-radius:10px;padding:12px;margin:10px 0}.evidence-card details{margin-top:10px}.rec-tag{font-family:inherit;cursor:pointer}.rec-tag small{opacity:.7;margin-left:5px}.kw-banner{gap:14px;flex-wrap:wrap}.hdr{overflow-x:auto}.srt{max-width:210px}@media(max-width:700px){.kw-banner-btn{width:100%}.sbar .ml{flex-wrap:wrap}.metric-note{font-size:11px}.hdr{position:relative}.nav{flex:none}.mcard{max-width:96vw}}[hidden]{display:none!important}
+
+.kw-hist-filter{border:1.5px solid var(--bdr);border-radius:7px;padding:4px 9px;font-size:11.5px;font-family:inherit;outline:none;width:130px;flex-shrink:0;}
+.kw-hist-filter:focus{border-color:var(--ac);}
+.quota-pill{background:#f0fdf9;color:#047857;border:1px solid #a7f3d0;cursor:help;white-space:nowrap;}
+.quota-pill.warn{background:#fffbeb;color:#b45309;border-color:#fcd34d;}
+.quota-pill.danger{background:#fef2f2;color:#b91c1c;border-color:#fca5a5;}
+.kbd-hint{font-size:10.5px;color:var(--lt);margin-left:4px;white-space:nowrap;}
+.shorts-tag{position:absolute;top:3px;left:3px;background:linear-gradient(135deg,#ff6b35,#ff0033);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:3px;}
+
+.trans-btn{padding:9px 14px;border:1.5px solid var(--ac);border-radius:8px;background:#fff;color:var(--acd);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;}
+.trans-btn:hover{background:var(--acl);}
+.trans-modal{background:#fff;border-radius:18px;width:min(760px,95vw);max-height:88vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.25);}
+.trans-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px;border-bottom:1px solid var(--bdr);position:sticky;top:0;background:#fff;z-index:2;}
+.trans-title{font-size:17px;font-weight:800;}
+.trans-sub{font-size:12px;color:var(--mu);margin-top:4px;line-height:1.6;}
+.trans-body{padding:18px 24px 22px;}
+.trans-inrow{display:flex;gap:8px;}
+.trans-inp{flex:1;padding:11px 14px;border:1.5px solid var(--bdr);border-radius:10px;font-size:15px;font-family:inherit;outline:none;}
+.trans-inp:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(0,196,154,.12);}
+.trans-go{padding:11px 22px;background:var(--ac);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;}
+.trans-go:disabled{opacity:.6;cursor:wait;}
+.trans-tools{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-size:12px;color:var(--mu);}
+.trans-tools label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.trans-mini{padding:5px 11px;border:1.5px solid var(--bdr);border-radius:7px;background:#fff;font-size:12px;cursor:pointer;font-family:inherit;color:var(--tx);}
+.trans-mini:hover{border-color:var(--ac);color:var(--acd);}
+.trans-rows{display:flex;flex-direction:column;gap:6px;}
+.trans-row{display:grid;grid-template-columns:150px 1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--bdr);border-radius:10px;}
+.trans-row:hover{border-color:var(--ac);}
+.trans-lang{font-size:13px;font-weight:700;white-space:nowrap;}
+.trans-lang small{display:block;font-size:10.5px;color:var(--lt);font-weight:500;}
+.trans-out{padding:8px 10px;border:1.5px solid var(--bdr);border-radius:8px;font-size:14px;font-family:inherit;outline:none;min-width:0;}
+.trans-out:focus{border-color:var(--ac);}
+.trans-out.loading{color:var(--lt);}
+.trans-copy,.trans-search{padding:7px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.trans-copy{border:1.5px solid var(--bdr);background:#fff;color:var(--tx);}
+.trans-copy:hover{border-color:var(--ac);}
+.trans-search{border:none;background:var(--ac);color:#fff;}
+.trans-search:hover{background:var(--acd);}
+.trans-alts{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.trans-alts:empty{display:none;}
+.trans-alt-label{font-size:11px;color:var(--mu);margin-right:2px;}
+.trans-alt{padding:2px 9px;border:1px solid var(--bdr);border-radius:12px;background:var(--bg);font-size:11.5px;cursor:pointer;font-family:inherit;color:var(--tx);}
+.trans-alt:hover{border-color:var(--ac);color:var(--acd);background:var(--acl);}
+.trans-note{margin-top:12px;font-size:11.5px;color:var(--mu);background:var(--bg);border-radius:8px;padding:9px 12px;line-height:1.6;}
+@media(max-width:640px){.trans-row{grid-template-columns:1fr auto auto}.trans-lang{grid-column:1/-1}}
+
+.tbtn,.rcnt{white-space:nowrap;}
+@media(max-width:900px){
+  .hdr{height:auto;flex-wrap:wrap;padding:8px 12px;gap:6px;}
+  .nav{order:3;flex:1 1 100%;overflow-x:auto;}
+  .ni{white-space:nowrap;flex-shrink:0;}
+  .tbar{flex-wrap:wrap;}
+  .kw-stat-banner{flex-wrap:wrap;row-gap:12px;}
+  .kw-hist-tags{flex-basis:100%;}
+}
+@media(max-width:640px){
+  .hdr-r{flex-wrap:wrap;}
+  .alert-panel{position:fixed;left:12px;right:12px;top:60px;width:auto;}
+  .adv-body{grid-template-columns:1fr;}
+  .adv-col:first-child{border-right:none;}
+  .adv-col{min-width:0;}.adv-num,.adv-date{min-width:0;width:100%;}.adv-inner-search{flex-wrap:wrap;}
+  .insight-card-grid{grid-template-columns:1fr;}
+}
+.logo-big .t{word-break:keep-all;font-size:clamp(20px,6vw,30px)}#setup .card{word-break:keep-all}</style>
+</head>
+<body>
+
+<!-- ══════════════════ SETUP ══════════════════ -->
+<div id="setup">
+  <div class="card">
+    <div class="logo-big">
+      <div class="t">🔎 유튜브 키워드 검색기</div>
+      <div class="s">YouTube 영상 검색 · 채널 분석 도구</div>
+    </div>
+    <div class="how-box">
+      <div class="hw-t">💡 YouTube API 키로 시작하거나 샘플로 체험하세요</div>
+      <ol>
+        <li>키가 없으면 아래 <b>샘플 데이터로 체험하기</b>로 먼저 둘러보세요</li>
+        <li><a href="/tools/youtube-api-key.html" target="_blank">무료 API 키 받는 방법 (그림 설명, 처음 한 번)</a></li>
+        <li>받은 키를 아래 칸에 붙여넣고 <b>시작</b></li>
+      </ol>
+    </div>
+    <div id="ebox" class="ebox"></div>
+    <div class="fl">🔑 YouTube Data API v3 키</div>
+    <div class="irow">
+      <input class="ainp" id="apiIn" type="password" placeholder="AIzaSy..." autocomplete="off" onkeydown="if(event.key==='Enter')go()">
+      <button class="sbtn0" onclick="go()">시작 →</button>
+    </div>
+    <p class="hint">키는 이 브라우저에만 저장되고 펀라이프 서버로 오지 않습니다. 검색할 때 구글(YouTube API)로만 보냅니다. 여러 사람이 쓰는 PC에서는 다 쓴 뒤 [🚪 키 변경]을 눌러 지우세요.<br>이 프로그램은 YouTube API 서비스를 사용합니다. <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 약관</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> · <a href="/privacy.html" target="_blank">펀라이프 개인정보처리방침</a><br><a href="/tools/">← 다른 무료 프로그램 보기</a></p>
+    <div class="dvd">또는</div>
+    <button class="dbtn" onclick="startDemo()">🎬 샘플 데이터로 체험하기</button>
+  </div>
+</div>
+
+<!-- ══════════════════ APP ══════════════════ -->
+<div id="app">
+  <header class="hdr">
+    <div class="logo"><a href="/tools/youtube-search.html" style="color:inherit;text-decoration:none">🔎 유튜브 키워드 검색기</a> <small>펀라이프 무료 프로그램</small></div>
+    <nav class="nav">
+      <div class="ni on" id="nav0" onclick="goTab(0)">🎬 동영상 찾기</div>
+      <div class="ni" id="nav1" onclick="goTab(1)">📡 채널 찾기</div>
+      <div class="ni" id="nav2" onclick="goTab(2)">📊 채널 분석</div>
+      <div class="ni" id="nav3" onclick="goTab(3)">⭐ 수집한 영상 <span class="badge" id="collBadge">0</span></div>
+      <div class="ni hot-nav" id="nav4" onclick="goTab(4)">🔥 핫비디오</div>
+    </nav>
+    <div class="hdr-r">
+      <div class="alert-wrap" id="alertWrap">
+        <button class="alert-bell" id="alertBell" onclick="toggleAlertPanel()" title="알림">
+          🔔<span class="alert-badge" id="alertBadge" style="display:none">0</span>
+        </button>
+        <div class="alert-panel" id="alertPanel" style="display:none">
+          <div class="alert-panel-hdr">
+            <span>🔔 실시간 알림</span>
+            <span class="alert-clear" onclick="clearAllAlerts()">전체 삭제</span>
+          </div>
+          <div class="alert-panel-body" id="alertPanelBody">
+            <div class="alert-empty">알림이 없습니다</div>
+          </div>
+          <div class="alert-panel-footer">
+            <label class="alert-toggle-label">
+              <input type="checkbox" id="alertEnabled" onchange="toggleAlertSystem(this.checked)">
+              신규 영상 자동 감지 (3시간마다 · ⭐ 키워드 5개까지)
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="pill quota-pill" id="quotaPill" title="이 브라우저에서 오늘 쓴 검색 횟수(추정)입니다. YouTube는 2026년 6월부터 검색을 하루 100회(50개 = 1회)로 따로 제한합니다. 한국 시간 오후 4~5시에 초기화됩니다.">🔍 오늘 검색 약 0 / 100회</div>
+      <div class="pill" id="modeTag">🔑 API 연동</div>
+      <button class="lbtn" onclick="doLogout()">🚪 키 변경</button>
+    </div>
+  </header>
+
+  <!-- ───── TAB 0: 동영상 찾기 ───── -->
+  <div class="page on" id="page0">
+    <div class="sbar">
+      <!-- 국가/언어 선택 드롭다운 -->
+      <div class="lang-wrap" id="langWrap">
+        <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">
+          <span id="langFlag">🇰🇷</span>
+          <span id="langName">한국(한국어)</span>
+          <span class="lang-arrow" id="langArrow">▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu" style="display:none">
+          <div class="lang-menu-title">🌍 검색 국가 · 언어 선택</div>
+          <div class="lang-list" id="langList"></div>
+        </div>
+      </div>
+      <div class="kwbox">
+        <span style="color:var(--mu);font-size:14px;margin-right:3px">🔍</span>
+        <input class="kwinp" id="kwInp" placeholder="키워드 입력 (예: 뷰티, 먹방, 여행)  ·  단축키 /" onkeydown="if(event.key==='Enter')doSearch()">
+        <span class="kwx" onclick="clearKw()">✕</span>
+      </div>
+      <button class="gobtn" id="sbtn" onclick="doSearch()">🔍 검색</button>
+      <button class="trans-btn" id="transBtn" onclick="openTranslator()" title="한국어 키워드를 영어·일본어·중국어 등으로 번역">🌐 번역</button>
+      <div class="ml" style="display:flex;align-items:center;gap:6px">
+        <!-- 고급 필터 버튼 -->
+        <button class="adv-filter-btn" id="advFilterBtn" onclick="openAdvFilter()" title="고급 필터">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M1 3h13M3 7.5h9M5.5 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          필터
+          <span class="adv-filter-badge" id="advFilterBadge" style="display:none">0</span>
+        </button>
+        <span style="font-size:11.5px;color:var(--mu)">정렬:</span>
+        <select class="srt" id="srtSel" onchange="reSort()">
+          <option value="views">조회수 높은순</option>
+          <option value="date">최신순</option>
+          <option value="likes">좋아요순</option>
+          <option value="comments">댓글순</option>
+          <option value="subs">구독자순</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ── 고급 필터 모달 ── -->
+    <div class="adv-ov" id="advOv" onclick="if(event.target===this)closeAdvFilter()">
+      <div class="adv-modal">
+        <div class="adv-header">
+          <div style="font-size:15px;font-weight:800;color:var(--tx)">🔧 고급 필터</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="adv-reset-btn" onclick="resetAdvFilter()">↺ 전체 초기화</button>
+            <span class="adv-close" onclick="closeAdvFilter()">✕</span>
+          </div>
+        </div>
+        <div class="adv-body">
+          <!-- 왼쪽 컬럼 -->
+          <div class="adv-col">
+
+            <!-- 조회수 범위 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">
+                👁 조회수 범위
+                <span class="adv-sec-stat" id="viewsStat"></span>
+              </div>
+              <div class="adv-range-row">
+                <input class="adv-num" id="viewsMin" type="number" placeholder="0" min="0" oninput="previewAdvFilter()">
+                <span class="adv-dash">~</span>
+                <input class="adv-num" id="viewsMax" type="number" placeholder="무제한" min="0" oninput="previewAdvFilter()">
+              </div>
+              <div class="adv-preset-row">
+                <button class="adv-preset" onclick="setViewsPreset(0,9999)">1만 미만</button>
+                <button class="adv-preset" onclick="setViewsPreset(10000,99999)">1만~10만</button>
+                <button class="adv-preset" onclick="setViewsPreset(100000,999999)">10만~100만</button>
+                <button class="adv-preset" onclick="setViewsPreset(1000000,'')">100만+</button>
+              </div>
+            </div>
+
+            <!-- 구독자 범위 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">
+                📡 구독자 범위
+                <span class="adv-sec-stat" id="subsStat"></span>
+              </div>
+              <div class="adv-range-row">
+                <input class="adv-num" id="subsMin" type="number" placeholder="0" min="0" oninput="previewAdvFilter()">
+                <span class="adv-dash">~</span>
+                <input class="adv-num" id="subsMax" type="number" placeholder="무제한" min="0" oninput="previewAdvFilter()">
+              </div>
+              <div class="adv-preset-row">
+                <button class="adv-preset" onclick="setSubsPreset(0,9999)">1만 미만</button>
+                <button class="adv-preset" onclick="setSubsPreset(10000,99999)">1만~10만</button>
+                <button class="adv-preset" onclick="setSubsPreset(100000,999999)">10만~100만</button>
+                <button class="adv-preset" onclick="setSubsPreset(1000000,'')">100만+</button>
+              </div>
+            </div>
+
+            <!-- 좋아요 범위 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">
+                👍 좋아요 범위
+                <span class="adv-sec-stat" id="likesStat"></span>
+              </div>
+              <div class="adv-range-row">
+                <input class="adv-num" id="likesMin" type="number" placeholder="0" min="0" oninput="previewAdvFilter()">
+                <span class="adv-dash">~</span>
+                <input class="adv-num" id="likesMax" type="number" placeholder="무제한" min="0" oninput="previewAdvFilter()">
+              </div>
+            </div>
+
+            <!-- 규모 점수 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">🏅 규모 점수</div>
+              <div class="adv-grade-row" id="effortGrades">
+                <button class="adv-grade worst on" data-g="미확인" onclick="toggleGrade(this,'effort')">미확인</button>
+                <button class="adv-grade bad on"   data-g="Bad"   onclick="toggleGrade(this,'effort')">Bad</button>
+                <button class="adv-grade normal on" data-g="Normal" onclick="toggleGrade(this,'effort')">Normal</button>
+                <button class="adv-grade good on"  data-g="Good"  onclick="toggleGrade(this,'effort')">Good</button>
+                <button class="adv-grade great on" data-g="Great" onclick="toggleGrade(this,'effort')">Great</button>
+              </div>
+            </div>
+
+          </div>
+          <!-- 오른쪽 컬럼 -->
+          <div class="adv-col">
+
+            <!-- 영상 게시일 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">📅 영상 게시일</div>
+              <div class="adv-range-row" style="margin-bottom:8px">
+                <input class="adv-date" id="dateFrom" type="date" oninput="previewAdvFilter()">
+                <span class="adv-dash">~</span>
+                <input class="adv-date" id="dateTo" type="date" oninput="previewAdvFilter()">
+              </div>
+              <div class="adv-preset-row">
+                <button class="adv-preset" onclick="setDatePreset(7)">1주일</button>
+                <button class="adv-preset" onclick="setDatePreset(30)">1개월</button>
+                <button class="adv-preset" onclick="setDatePreset(90)">3개월</button>
+                <button class="adv-preset" onclick="setDatePreset(180)">6개월</button>
+                <button class="adv-preset" onclick="setDatePreset(365)">12개월</button>
+                <button class="adv-preset" onclick="setDatePreset(0)">전체</button>
+              </div>
+            </div>
+
+            <!-- 구독자 대비 조회수 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">📊 구독자 대비 조회수</div>
+              <div class="adv-grade-row" id="perfGrades">
+                <button class="adv-grade worst on" data-g="미확인" onclick="toggleGrade(this,'perf')">미확인</button>
+                <button class="adv-grade bad on"   data-g="Bad"   onclick="toggleGrade(this,'perf')">Bad</button>
+                <button class="adv-grade normal on" data-g="Normal" onclick="toggleGrade(this,'perf')">Normal</button>
+                <button class="adv-grade good on"  data-g="Good"  onclick="toggleGrade(this,'perf')">Good</button>
+                <button class="adv-grade great on" data-g="Great" onclick="toggleGrade(this,'perf')">Great</button>
+              </div>
+            </div>
+
+            <!-- 좋아요율 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">📢 좋아요율</div>
+              <div class="adv-grade-row" id="exposeGrades">
+                <button class="adv-grade worst on" data-g="미확인" onclick="toggleGrade(this,'expose')">미확인</button>
+                <button class="adv-grade bad on"   data-g="Bad"   onclick="toggleGrade(this,'expose')">Bad</button>
+                <button class="adv-grade normal on" data-g="Normal" onclick="toggleGrade(this,'expose')">Normal</button>
+                <button class="adv-grade good on"  data-g="Good"  onclick="toggleGrade(this,'expose')">Good</button>
+                <button class="adv-grade great on" data-g="Great" onclick="toggleGrade(this,'expose')">Great</button>
+              </div>
+            </div>
+
+            <!-- 쇼츠/롱폼 / CC -->
+            <div class="adv-section">
+              <div class="adv-sec-title" style="margin-bottom:10px">⚡ 쇼츠 · 롱폼 &nbsp;&nbsp; © Creative Commons</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div class="adv-toggle-group">
+                  <button class="adv-tgl on" id="tglShortsAll"    onclick="setShortsFilter('all')">전체</button>
+                  <button class="adv-tgl"    id="tglShortsOnly"   onclick="setShortsFilter('only')">⚡ 쇼츠만</button>
+                  <button class="adv-tgl"    id="tglShortsExcl"   onclick="setShortsFilter('excl')">🎬 롱폼만</button>
+                </div>
+                <div class="adv-toggle-group">
+                  <button class="adv-tgl on" id="tglCCAll"  onclick="setCCFilter('all')">전체</button>
+                  <button class="adv-tgl"    id="tglCCOnly" onclick="setCCFilter('only')">© CC만</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 결과 내 검색 -->
+            <div class="adv-section">
+              <div class="adv-sec-title">🔍 결과 내 검색</div>
+              <div class="adv-inner-search">
+                <select class="adv-inner-sel" id="innerSearchField">
+                  <option value="all">제목 + 채널명</option>
+                  <option value="title">제목만</option>
+                  <option value="channel">채널명만</option>
+                </select>
+                <input class="adv-inner-inp" id="innerSearchKw" placeholder="결과 내 검색어..." oninput="previewAdvFilter()">
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- 하단 확인 버튼 -->
+        <div class="adv-footer">
+          <div class="adv-preview-txt" id="advPreviewTxt">필터 조건을 설정하세요</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <label class="adv-lock-label">
+              <input type="checkbox" id="advLock"> 필터 고정
+            </label>
+            <button class="adv-apply-btn" id="advApplyBtn" onclick="applyAdvFilter()">필터 결과 확인 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 검색 키워드 히스토리 태그 -->
+    <div class="kw-hist-bar hidden" id="kwHistBar">
+      <span class="kw-hist-label">🏷️ 검색 기록</span>
+      <div class="kw-hist-tags" id="kwHistTags"></div>
+      <input id="kwHistFilter" class="kw-hist-filter" placeholder="기록에서 찾기" oninput="renderKwHist()" aria-label="검색 기록에서 찾기">
+      <span class="kw-hist-clear" onclick="clearKwHist()">전체 삭제</span>
+    </div>
+
+    <div class="tbar">
+      <button class="tbtn" onclick="collectSel()">📥 영상 수집</button>
+      <button class="tbtn" onclick="collectAllVisible()">📦 전체 수집</button>
+      <button class="tbtn" onclick="favSel()">⭐ 즐겨찾기</button>
+      <button class="tbtn danger" onclick="deleteSel()">🗑️ 영상 제거</button>
+      <div class="sp"></div>
+      <button class="tbtn" onclick="toggleFavOnly()" id="favOnlyBtn">⭐ 즐겨찾기만 보기</button>
+      <button class="tbtn" onclick="openInsights()">🤖 통계 인사이트</button>
+      <button class="tbtn" onclick="exportCSV('vid')">⬇️ CSV</button>
+      <button class="tbtn" onclick="exportExcel('vid')">📊 엑셀</button>
+      <div class="rcnt" id="rcnt">0개</div>
+      <div class="view-toggle">
+        <button class="vt-btn on" id="vbTable" onclick="setView('table')" title="테이블로 보기">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="3" rx="1" fill="currentColor" opacity=".5"/><rect x="1" y="6" width="14" height="3" rx="1" fill="currentColor" opacity=".8"/><rect x="1" y="11" width="14" height="3" rx="1" fill="currentColor"/></svg>
+        </button>
+        <button class="vt-btn" id="vbCard" onclick="setView('card')" title="카드로 보기">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity=".6"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".6"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity=".3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── 활성 필터 안내 바 ── -->
+    <div class="active-filter-bar" id="activeFilterBar" style="display:none">
+      <span class="afb-icon">🔧</span>
+      <span class="afb-msg" id="afbMsg">필터 적용 중</span>
+      <span class="afb-tags" id="afbTags"></span>
+      <div class="afb-right">
+        <button class="afb-edit-btn" onclick="openAdvFilter()">✏️ 필터 수정</button>
+        <button class="afb-clear-btn" onclick="clearAdvFilter()">✕ 필터 해제 → 전체 결과 보기</button>
+      </div>
+    </div>
+    <!-- 검색 키워드 + 핵심 지표 배너 -->
+    <div class="kw-stat-banner" id="kwStatBanner" style="display:none">
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);font-weight:700;margin-bottom:3px">🔍 검색 키워드</div>
+        <div class="kw-stat-kw" id="kwStatKw">-</div>
+        <div class="kw-stat-sub" id="kwStatSub">영상 0개 기준</div>
+      </div>
+      <div class="kw-stat-divider"></div>
+      <div class="kw-stat-item">
+        <div class="kw-stat-label">👁 총 조회수 합계</div>
+        <div class="kw-stat-value" id="kwStatTotal">0</div>
+      </div>
+      <div class="kw-stat-divider"></div>
+      <div class="kw-stat-item">
+        <div class="kw-stat-label">📊 평균 조회수</div>
+        <div class="kw-stat-value blue" id="kwStatAvg">0</div>
+      </div>
+      <div class="kw-stat-divider"></div>
+      <div class="kw-stat-item">
+        <div class="kw-stat-label">👑 최고 조회수</div>
+        <div class="kw-stat-value yellow" id="kwStatMax">0</div>
+      </div>
+      <div class="kw-stat-divider"></div>
+      <div class="kw-stat-item">
+        <div class="kw-stat-label">⭐ Great 비율</div>
+        <div class="kw-stat-value" id="kwStatGreat" style="color:#f472b6">0%</div>
+      </div>
+    </div>
+    <div class="stats" id="statsWrap" style="display:none">
+      <div class="stc">
+        <div class="stl">🎬 검색 결과</div>
+        <div class="stv" id="s1">0</div>
+        <div class="sts">영상 수</div>
+      </div>
+      <div class="stc stc-hl">
+        <div class="stl">👁 총 조회수</div>
+        <div class="stv" id="s2" style="color:var(--ac)">0</div>
+        <div class="sts" id="s2sub">전체 합산</div>
+      </div>
+      <div class="stc stc-hl">
+        <div class="stl">📊 평균 조회수</div>
+        <div class="stv" id="s3" style="color:var(--ac)">0</div>
+        <div class="sts">영상당 평균</div>
+      </div>
+      <div class="stc">
+        <div class="stl">👑 최고 조회수</div>
+        <div class="stv" id="s5">0</div>
+        <div class="sts" id="s5sub">최다 조회 영상</div>
+      </div>
+      <div class="stc">
+        <div class="stl">⭐ Great 비율</div>
+        <div class="stv" id="s4">0%</div>
+        <div class="sts">구독자 대비 조회수 기준</div>
+      </div>
+      <div class="stc">
+        <div class="stl">👍 총 좋아요</div>
+        <div class="stv" id="s6">0</div>
+        <div class="sts">합산</div>
+      </div>
+    </div>
+    <div class="twrap" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34px"><input type="checkbox" id="chkAll" onchange="toggleAll(this)"></th>
+            <th style="width:26px">CC</th>
+            <th style="width:30px">⭐</th>
+            <th>썸네일 · 제목 (<span id="thcnt">0</span>)</th>
+            <th onclick="sortCol('views')">조회수 ↕</th>
+            <th onclick="sortCol('subs')">구독자 ↕</th>
+            <th onclick="sortCol('effort')">규모 점수 ↕</th>
+            <th onclick="sortCol('perf')">구독자 대비 조회수 ↕</th>
+            <th onclick="sortCol('expose')">좋아요율 ↕</th>
+            <th onclick="sortCol('totalVids')">총영상수 ↕</th>
+            <th onclick="sortCol('date')">게시일 ↕</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="card-grid" id="cardGrid" style="display:none"></div>
+    <div class="pag" id="pag0"></div>
+  </div>
+
+  <!-- ───── TAB 1: 채널 찾기 ───── -->
+  <div class="page" id="page1">
+    <div class="sbar">
+      <div class="kwbox">
+        <span style="color:var(--mu);font-size:14px;margin-right:3px">📡</span>
+        <input class="kwinp" id="chKwInp" placeholder="채널 이름 또는 키워드 입력 (예: 뷰티, 먹방)" onkeydown="if(event.key==='Enter')searchChannels()">
+        <span class="kwx" onclick="document.getElementById('chKwInp').value=''">✕</span>
+      </div>
+      <button class="gobtn" id="chBtn" onclick="searchChannels()">🔍 채널 검색</button>
+      <div class="chips">
+        <div class="chip on" onclick="setChCat(this,'all')">전체</div>
+        <div class="chip" onclick="setChCat(this,'big')">🏆 구독자 100만+</div>
+        <div class="chip" onclick="setChCat(this,'mid')">📈 10만~100만</div>
+        <div class="chip" onclick="setChCat(this,'small')">🌱 10만 미만</div>
+      </div>
+    </div>
+    <div class="tbar">
+      <span style="font-size:12.5px;color:var(--mu)">채널을 검색하고 클릭하면 해당 채널의 영상을 분석할 수 있습니다</span>
+      <div class="sp"></div>
+      <div class="rcnt" id="chRcnt">0개</div>
+    </div>
+    <div id="chGrid" class="ch-grid">
+      <div class="stbox" style="grid-column:1/-1"><div style="font-size:44px;margin-bottom:12px">📡</div><div>채널 이름이나 키워드를 입력하고 검색하세요</div></div>
+    </div>
+    <div class="pag" id="pag1"></div>
+  </div>
+
+  <!-- ───── TAB 2: 채널 분석 ───── -->
+  <div class="page" id="page2">
+    <div class="sbar">
+      <div class="kwbox" style="max-width:420px">
+        <span style="color:var(--mu);font-size:14px;margin-right:3px">📊</span>
+        <input class="kwinp" id="anaInp" placeholder="채널 URL 또는 @핸들 입력 (예: @채널이름)" onkeydown="if(event.key==='Enter')analyzeChannel()">
+        <span class="kwx" onclick="document.getElementById('anaInp').value=''">✕</span>
+      </div>
+      <button class="gobtn" id="anaBtn" onclick="analyzeChannel()">📊 분석 시작</button>
+      <span style="font-size:12px;color:var(--mu)">채널 URL, @핸들, 또는 채널 ID를 입력하세요</span>
+    </div>
+    <div id="anaContent">
+      <div class="stbox"><div style="font-size:44px;margin-bottom:12px">📊</div><div>채널 URL 또는 @핸들을 입력하고 분석을 시작하세요<br><small style="color:var(--lt)">예: @뷰티인사이드 · https://youtube.com/@channel</small></div></div>
+    </div>
+  </div>
+
+  <!-- ───── TAB 3: 수집한 영상 ───── -->
+  <div class="page" id="page3">
+    <div class="coll-toolbar">
+      <div class="coll-search">
+        <span style="color:var(--mu);margin-right:4px">🔍</span>
+        <input type="text" placeholder="수집한 영상 검색..." id="collSearch" oninput="renderColl()">
+      </div>
+      <div class="chips" style="margin-left:8px">
+        <div class="chip on" onclick="setCollChip(this,'all')">전체</div>
+        <div class="chip" onclick="setCollChip(this,'great')">⭐ Great</div>
+        <div class="chip" onclick="setCollChip(this,'good')">✅ Good</div>
+        <div class="chip" onclick="setCollChip(this,'bad')">📉 Bad</div>
+      </div>
+      <div class="sp"></div>
+      <button class="tbtn danger" onclick="deleteCollSel()">🗑️ 선택 삭제</button>
+      <button class="tbtn" onclick="clearColl()">🗑️ 전체 초기화</button>
+      <button class="tbtn" onclick="exportCSV('coll')">⬇️ CSV</button>
+      <div class="rcnt" id="collRcnt">0개</div>
+    </div>
+    <div id="collContent"></div>
+  </div>
+
+  <!-- ───── TAB 4: 핫비디오 ───── -->
+  <div class="page" id="page4">
+    <div class="hot-header">
+      <div class="hot-title-wrap">
+        <div class="hot-title">🔥 핫비디오</div>
+        <div class="hot-desc">최근 <b>15일</b> 이내 업로드 &amp; <b>5만 조회수 이상</b> 영상 · 전 카테고리 자동 탐색</div>
+      </div>
+      <button class="hot-search-btn" id="hotBtn" onclick="doHotSearch()">🔥 핫비디오 탐색 시작</button>
+    </div>
+
+    <div class="hot-progress-wrap" id="hotProgressWrap" style="display:none">
+      <div class="hot-progress-bar"><div class="hot-progress-fill" id="hotFill"></div></div>
+      <div class="hot-progress-label" id="hotProgressLabel">카테고리 탐색 중...</div>
+    </div>
+
+    <div class="hot-stats-row" id="hotStatsRow" style="display:none">
+      <div class="hot-stat"><div class="hot-stat-n" id="hs1">0</div><div class="hot-stat-l">발견 영상</div></div>
+      <div class="hot-stat"><div class="hot-stat-n" id="hs2">0</div><div class="hot-stat-l">탐색 카테고리</div></div>
+      <div class="hot-stat"><div class="hot-stat-n" id="hs3">0</div><div class="hot-stat-l">평균 조회수</div></div>
+      <div class="hot-stat"><div class="hot-stat-n" id="hs4">0</div><div class="hot-stat-l">최고 조회수</div></div>
+    </div>
+
+    <div class="hot-filter-bar" id="hotFilterBar" style="display:none">
+      <div class="hot-chips" id="hotCatChips"></div>
+      <div class="sp"></div>
+      <!-- 영상 길이 필터 -->
+      <div style="display:flex;align-items:center;gap:5px;border-left:1px solid var(--bdr);padding-left:10px;margin-left:2px">
+        <span style="font-size:11.5px;color:var(--mu);font-weight:700;white-space:nowrap">⏱ 길이</span>
+        <button class="hot-dur-btn on" id="hdAll"  onclick="setHotDur(this,'all')">전체</button>
+        <button class="hot-dur-btn"   id="hdShort" onclick="setHotDur(this,'short')">⚡ 쇼츠</button>
+        <button class="hot-dur-btn"   id="hdLong"  onclick="setHotDur(this,'long')">🎬 롱폼</button>
+      </div>
+      <select class="hot-sort" id="hotSort" onchange="renderHot()">
+        <option value="views">조회수 높은순</option>
+        <option value="date">최신순</option>
+        <option value="perf">구독자 대비 조회수순</option>
+      </select>
+      <button class="tbtn" onclick="collectAllHot()">📦 전체 수집</button>
+      <div class="rcnt" id="hotRcnt">0개</div>
+    </div>
+
+    <div id="hotContent">
+      <div class="stbox">
+        <div style="font-size:56px;margin-bottom:16px">🔥</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px">핫비디오 탐색</div>
+        <div style="color:var(--mu);font-size:13px;line-height:1.8">버튼을 누르면 <b>25개 카테고리</b>를 자동으로 탐색합니다<br>최근 15일 · 조회수 5만+ 영상만 필터링됩니다</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()">
+  <div class="modal">
+    <div class="mhdr"><div class="mttl" id="mttl"></div><span class="mx" onclick="closeM()">✕</span></div>
+    <img id="mimg" class="mthumb" src="" alt="" onerror="this.style.display='none'">
+    <div class="mgrid" id="mgrid"></div>
+    <div class="mdesc" id="mdesc"></div>
+    <div class="macts">
+      <button class="mb mb-o" onclick="closeM()">닫기</button>
+      <button class="mb mb-g" id="mCollBtn">📥 수집하기</button>
+      <button class="mb mb-f" id="myt">▶ YouTube에서 보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🤖 통계 인사이트 모달 -->
+<div class="ov" id="insightOv" onclick="if(event.target===this)closeInsights()">
+  <div class="insight-modal">
+    <div class="insight-hdr">
+      <div class="insight-hdr-l">
+        <div class="insight-icon">🤖</div>
+        <div>
+          <div class="insight-title">통계 인사이트</div>
+          <div class="insight-sub" id="insightSub">검색 결과를 분석하고 있습니다...</div>
+        </div>
+      </div>
+      <span class="mx" onclick="closeInsights()">✕</span>
+    </div>
+    <div class="insight-body" id="insightBody"></div>
+  </div>
+</div>
+
+
+<!-- 🌐 키워드 번역기 -->
+<div class="ov" id="transOv" onclick="if(event.target===this)closeTranslator()">
+  <div class="trans-modal">
+    <div class="trans-hdr">
+      <div><div class="trans-title">🌐 키워드 번역기</div><div class="trans-sub">한국어로 입력하면 여러 나라 말로 바꿔 줍니다. 복사하거나 그 나라 유튜브에서 바로 검색하세요.</div></div>
+      <span class="mx" onclick="closeTranslator()">✕</span>
+    </div>
+    <div class="trans-body">
+      <div class="trans-inrow">
+        <input id="transInp" class="trans-inp" placeholder="한국어 키워드 (예: 여행, 심리, 다이어트)" onkeydown="if(event.key==='Enter')runTranslate()">
+        <button class="trans-go" id="transGo" onclick="runTranslate()">번역하기</button>
+      </div>
+      <div class="trans-tools">
+        <label><input type="checkbox" id="transAll" onchange="renderTransRows();if(transSource)runTranslate(true)"> 모든 언어 보기 (15개)</label>
+        <button class="trans-mini" onclick="copyAllTranslations()">📋 전체 복사</button>
+      </div>
+      <div id="transRows" class="trans-rows"></div>
+      <div class="trans-note">무료 번역(구글 번역 → 안 되면 MyMemory)을 사용하며 인터넷이 필요합니다. API 사용량은 들지 않습니다. 결과가 어색하면 <b>다른 뜻</b>을 누르거나 칸에서 직접 고친 뒤 검색하세요.<br>💡 뜻이 여러 개인 단어는 더 구체적으로 쓰면 정확합니다. 예) 심리 → <b>심리학</b>, 배 → <b>배 과일</b></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════
+   국가 · 언어 설정
+════════════════════════════════ */
+const LANG_LIST = [
+  { flag:'🇰🇷', name:'한국(한국어)',      region:'KR', lang:'ko' },
+  { flag:'🇺🇸', name:'미국(영어)',        region:'US', lang:'en' },
+  { flag:'🇯🇵', name:'일본(일본어)',      region:'JP', lang:'ja' },
+  { flag:'🇨🇳', name:'중국(간체)',        region:'CN', lang:'zh-Hans' },
+  { flag:'🇹🇼', name:'대만(번체)',        region:'TW', lang:'zh-Hant' },
+  { flag:'🇬🇧', name:'영국(영어)',        region:'GB', lang:'en' },
+  { flag:'🇨🇦', name:'캐나다(영어)',      region:'CA', lang:'en' },
+  { flag:'🇦🇺', name:'호주(영어)',        region:'AU', lang:'en' },
+  { flag:'🇳🇿', name:'뉴질랜드(영어)',    region:'NZ', lang:'en' },
+  { flag:'🇮🇪', name:'아일랜드(영어)',    region:'IE', lang:'en' },
+  { flag:'🇩🇪', name:'독일(독일어)',      region:'DE', lang:'de' },
+  { flag:'🇫🇷', name:'프랑스(프랑스어)', region:'FR', lang:'fr' },
+  { flag:'🇪🇸', name:'스페인(스페인어)', region:'ES', lang:'es' },
+  { flag:'🇮🇹', name:'이탈리아(이탈어)', region:'IT', lang:'it' },
+  { flag:'🇵🇹', name:'포르투갈(포어)',   region:'PT', lang:'pt' },
+  { flag:'🇧🇷', name:'브라질(포어)',     region:'BR', lang:'pt' },
+  { flag:'🇳🇱', name:'네덜란드(네덜어)', region:'NL', lang:'nl' },
+  { flag:'🇷🇺', name:'러시아(러시아어)', region:'RU', lang:'ru' },
+  { flag:'🇮🇳', name:'인도(영어)',       region:'IN', lang:'en' },
+  { flag:'🇮🇩', name:'인도네시아(인니어)',region:'ID', lang:'id' },
+  { flag:'🇹🇭', name:'태국(태국어)',     region:'TH', lang:'th' },
+  { flag:'🇻🇳', name:'베트남(베트남어)', region:'VN', lang:'vi' },
+  { flag:'🇸🇦', name:'사우디(아랍어)',   region:'SA', lang:'ar' },
+  { flag:'🇲🇽', name:'멕시코(스페인어)', region:'MX', lang:'es' },
+  { flag:'🇦🇷', name:'아르헨(스페인어)', region:'AR', lang:'es' },
+];
+
+let curLang = LANG_LIST[0]; // 기본: 한국
+
+function initLangMenu(){
+  const list = document.getElementById('langList');
+  if(!list) return;
+  list.innerHTML = LANG_LIST.map((l,i) => `
+    <div class="lang-item ${i===0?'on':''}" id="li-${i}" onclick="selectLang(${i})">
+      <span class="lf">${l.flag}</span>
+      <span class="ln">${l.name}</span>
+      ${i===0?'<span class="lcheck">✓</span>':''}
+    </div>`).join('');
+}
+
+function toggleLangMenu(){
+  const menu = document.getElementById('langMenu');
+  const btn  = document.getElementById('langBtn');
+  const arr  = document.getElementById('langArrow');
+  const open = menu.style.display === 'none';
+  menu.style.display = open ? 'block' : 'none';
+  btn.classList.toggle('open', open);
+  arr.classList.toggle('open', open);
+  if(open){
+    // 외부 클릭 시 닫기
+    setTimeout(()=>{ document.addEventListener('click', closeLangOnOut, {once:true}); }, 50);
+  }
+}
+
+function closeLangOnOut(e){
+  const wrap = document.getElementById('langWrap');
+  if(wrap && !wrap.contains(e.target)) closeLangMenu();
+}
+
+function closeLangMenu(){
+  document.getElementById('langMenu').style.display='none';
+  document.getElementById('langBtn').classList.remove('open');
+  document.getElementById('langArrow').classList.remove('open');
+}
+
+function selectLang(idx){
+  curLang = LANG_LIST[idx];
+  // 버튼 표시 업데이트
+  document.getElementById('langFlag').textContent = curLang.flag;
+  document.getElementById('langName').textContent  = curLang.name;
+  // 체크 표시 업데이트
+  LANG_LIST.forEach((_,i)=>{
+    const el = document.getElementById('li-'+i);
+    if(!el) return;
+    el.classList.toggle('on', i===idx);
+    const chk = el.querySelector('.lcheck');
+    if(i===idx && !chk){ el.insertAdjacentHTML('beforeend','<span class="lcheck">✓</span>'); }
+    else if(i!==idx && chk){ chk.remove(); }
+  });
+  closeLangMenu();
+  toast(`🌍 ${curLang.flag} ${curLang.name} 검색으로 변경됐습니다!`);
+}
+
+/* ════════════════════════════════
+   STATE
+════════════════════════════════ */
+let KEY='', DEMO=false;
+let all=[], fil=[], pg=1;
+const PER=100; // 한 페이지에 보여줄 영상 수
+let sk='views', sa=false, nxt='';
+
+// 채널 찾기
+let allCh=[], filCh=[], pgCh=1, chCat='all';
+
+// 수집한 영상
+let collected=safeRead('vt_coll', []).filter(v=>v && typeof v.id==='string' && typeof v.title==='string' && typeof v.channel==='string').map(v=>({...v,cc:v.license==='creativeCommon'}));
+let collChip='all';
+
+// 키워드 히스토리 (검색기록 + 추천) - localStorage 영구 저장
+// [{kw, cnt, active, date, resultCount, pinned}]
+let kwHistory = safeRead('vt_kwHist', []).filter(h=>h && typeof h.kw==='string');
+// 구버전 호환: 날짜/결과수/즐겨찾기 필드 없으면 기본값 추가
+kwHistory = kwHistory.map(h => ({
+  ...h,
+  date:        h.date        || new Date().toISOString(),
+  resultCount: h.resultCount || 0,
+  pinned:      h.pinned      || false,
+}));
+
+let curModalId=null;
+let viewMode='table'; // 'table' | 'card'
+
+/* ════════════════════════════════
+   INIT
+════════════════════════════════ */
+addEventListener('DOMContentLoaded',()=>{
+  const k=localStorage.getItem('vt');
+  if(k){
+    document.getElementById('apiIn').value=k;
+  }
+  updateCollBadge();
+});
+
+/* ════════════════════════════════
+   AUTH
+════════════════════════════════ */
+async function go(){
+  const k=document.getElementById('apiIn').value.trim();
+  if(!k){showErr('API 키를 입력해주세요.');return;}
+  const btn=document.querySelector('.sbtn0');
+  if(btn){btn.disabled=true;btn.textContent='확인 중...';}
+  try{
+    await validateApiKey(k);
+  }catch(e){
+    showErr(e.message);
+    if(btn){btn.disabled=false;btn.textContent='시작 →';}
+    return;
+  }
+  if(btn){btn.disabled=false;btn.textContent='시작 →';}
+  KEY=k; DEMO=false;
+  safeWrite('vt',k);
+  launch();
+}
+
+function startDemo(){
+  DEMO=true; KEY='';
+  const p=document.getElementById('modeTag');
+  p.textContent='🎭 데모 모드'; p.className='pill demo';
+  launch(); loadDemo();
+}
+
+function launch(){
+  document.getElementById('ebox').style.display='none';
+  document.getElementById('setup').style.display='none';
+  document.getElementById('app').style.display='block';
+  initLangMenu();
+  renderKwHist();
+  render(); renderColl();
+
+  // ④ 알림 시스템 초기화
+  renderAlerts();
+  const alertEnabled = localStorage.getItem('vt_alert_enabled')==='1';
+  const chk = document.getElementById('alertEnabled');
+  if(chk){ chk.checked = alertEnabled; }
+  if(alertEnabled && !DEMO) startAlertPolling();
+}
+
+function doLogout(){localStorage.removeItem('vt');location.reload();}
+function showErr(m){const e=document.getElementById('ebox');e.textContent='⚠️ '+m;e.style.display='block';}
+
+/* ════════════════════════════════
+   TAB NAVIGATION
+════════════════════════════════ */
+function goTab(n){
+  for(let i=0;i<5;i++){
+    document.getElementById('nav'+i).classList.toggle('on',i===n);
+    document.getElementById('page'+i).classList.toggle('on',i===n);
+  }
+  if(n===3) renderColl();
+}
+
+/* ════════════════════════════════
+   TAB 0: 동영상 찾기
+════════════════════════════════ */
+
+
+
+
+
+
+
+/* ── Demo data ── */
+function loadDemo(){
+  const D=[
+    ['💄 핑크 닥주물 모아라! 화장품 튕쿵팡쾅하게 부수기! [필링타임즈] | ASMR Destroying Cosmetic','뷰티인사이드','ch1',41750023,1210000,120000,16800,'06:16','2020-05-13',594],
+    ['[MV] Davichi(다비치) - Falling In Love(꽃처럼 내린) | Beauty Inside OST','MUSIC&NEW','ch2',8226379,1250000,25000,3500,'03:54','2018-10-17',12832],
+    ['10년만에 국내 뷰티 시술 1위 🥇 창업가라면 꼭 알아야 할 성공 공식 | 김병준','창업경진대회','ch3',293135,18900,8500,1190,'24:13','2025-12-04',576],
+    ['[드덕이덕] 첫 만남이 곧 상견례? 초초조재법 여친 이다희의 돌직구','DRAMA Voyage','ch4',9117736,1160000,270000,37800,'01:13:16','2024-02-20',8705],
+    ['세계 3위 수술국 등극ㄷㄷ, K-뷰티 넥스트가 해인인 이유 | 아마겟돈 시즌2 / 14F','14F 임시에프','ch5',2859325,2360000,70000,9800,'27:38','2025-12-12',5903],
+    ['영앤리치 들앤떡♥시콜대 연아💛 만난 초초조재법 3세의 돌직구 상견례','DRAMA Voyage','ch4',1466188,1160000,40000,5600,'02:36:30','2024-12-18',8705],
+    ['끝나냥 치진팡 담당 에이컵팡 원장쌤에게 1:1로 배우는 궁파 베이스 메이크업','해베유 뷰티','ch6',758579,192000,22000,3080,'15:37','2025-09-05',701],
+    ['K-뷰티 브랜드 서바이벌, 지금 시작합니다 | 아마존 넥스트셀러 1화','아마존글로벌','ch7',210004,27400,6000,840,'16:51','2025-11-20',535],
+    ['돌리브영에서 2시간 통단 쇼핑하고 온 이채영 아이돌 뷰티팩 공개!!','스프:스유디','ch8',776740,270000,22000,3080,'27:03','2025-07-17',185],
+    ['3040대에는 달라져야하는 메이크업 포인트? 성유리 담당쌤이 알려주는 비법','해베유 뷰티','ch6',471051,192000,15000,2100,'12:43','2025-11-19',701],
+    ['[추석 특집] #뷰티인사이드 결말포함 6시간 몰아보기','또 Voyage','ch9',225714,52100,6500,910,'05:50:22','2025-10-06',385],
+    ['신상샘으로 알아주는 코닥의 청순 메이크업 | 비포&에프터 화실','최종시안','ch10',680080,322000,18000,2520,'22:17','2026-01-16',116],
+    ['엄마 나 샤넬 이겨---! 다이소로---! | 뷰티피커 | EP06 여행 필수템!','부궁부궁','ch11',287181,52700,9500,1330,'32:03','2025-06-21',329],
+    ['공주딸아 배틀을 신청한다. | 뷰티피커 | EP04 3D 하이라이터','부궁부궁','ch11',275852,52700,8200,1148,'34:20','2025-05-03',329],
+    ['핑크 색조 메이크업 총정리 🌸 봄 코디 완성하는 뷰티 루틴 가이드','뷰티채널','ch12',934000,890000,28000,3920,'18:55','2025-03-10',420],
+  ];
+  all=D.map(([t,ch,cid,v,s,l,co,dur,dt,tv],i)=>({
+    id:'d'+i,title:t,channel:ch,channelId:cid,thumb:'',views:v,subs:s,likes:l,comments:co,
+    totalVids:tv,dur,durSec:durToSec(dur),date:dt,
+    perf:calcP(v,s),expose:calcE(v,l),effort:calcF(v,s,l),
+    url:'https://youtube.com',desc:'데모 영상입니다.',cc:false
+  }));
+  document.getElementById('kwInp').value='뷰티';
+  filt(); updStats();
+  document.getElementById('statsWrap').style.display='flex';
+
+  // demo channels
+  allCh=[
+    {id:'ch1',name:'뷰티인사이드',subs:1210000,vids:594,views:420000000,thumb:'',desc:'국내 최고 뷰티 드라마 채널'},
+    {id:'ch2',name:'MUSIC&NEW',subs:1250000,vids:12832,views:980000000,thumb:'',desc:'최신 K-POP 뮤직비디오'},
+    {id:'ch5',name:'14F 임시에프',subs:2360000,vids:5903,views:650000000,thumb:'',desc:'14층에서 만드는 다양한 콘텐츠'},
+    {id:'ch6',name:'해베유 뷰티',subs:192000,vids:701,views:85000000,thumb:'',desc:'일상 뷰티 & 메이크업 채널'},
+    {id:'ch12',name:'뷰티채널',subs:890000,vids:420,views:210000000,thumb:'',desc:'트렌디한 뷰티 정보'},
+    {id:'ch8',name:'스프:스유디',subs:270000,vids:185,views:95000000,thumb:'',desc:'라이프스타일 & 뷰티'},
+  ];
+  filCh=[...allCh];
+  renderChGrid();
+}
+
+/* ── Filter / Sort ── */
+/* ════════════════════════════════
+   고급 필터 상태 & 로직
+════════════════════════════════ */
+let advF = {
+  viewsMin:'', viewsMax:'',
+  subsMin:'',  subsMax:'',
+  likesMin:'', likesMax:'',
+  dateFrom:'', dateTo:'',
+  effort:  new Set(['미확인','Bad','Normal','Good','Great']),
+  perf:    new Set(['미확인','Bad','Normal','Good','Great']),
+  expose:  new Set(['미확인','Bad','Normal','Good','Great']),
+  shorts: 'all',   // 'all'|'only'|'excl'
+  cc:     'all',   // 'all'|'only'
+  innerKw: '',
+  innerField: 'all',
+  active: false,   // 필터가 한 개라도 켜져있는지
+};
+
+function openAdvFilter(){
+  // 통계 업데이트
+  if(all.length){
+    const vs = all.map(v=>v.views), ss=all.map(v=>v.subs), ls=all.map(v=>v.likes);
+    const stat = (raw)=>{
+      const arr=raw.filter(n=>n!=null); if(!arr.length) return '확인된 값 없음';
+      const sum=arr.reduce((a,b)=>a+b,0), avg=Math.round(sum/arr.length);
+      const sorted=[...arr].sort((a,b)=>a-b), med=sorted[Math.floor(sorted.length/2)];
+      return `합계: ${fmt(sum)} &nbsp;평균: ${fmt(avg)} &nbsp;중앙값: ${fmt(med)}`;
+    };
+    document.getElementById('viewsStat').innerHTML = stat(vs);
+    document.getElementById('subsStat').innerHTML  = stat(ss);
+    document.getElementById('likesStat').innerHTML = stat(ls);
+  }
+  previewAdvFilter();
+  document.getElementById('advOv').classList.add('open');
+}
+function closeAdvFilter(){
+  document.getElementById('advOv').classList.remove('open');
+}
+
+function resetAdvFilter(){
+  ['viewsMin','viewsMax','subsMin','subsMax','likesMin','likesMax','dateFrom','dateTo'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('innerSearchKw').value='';
+  // 등급 전체 ON
+  ['effortGrades','perfGrades','exposeGrades'].forEach(gid=>{
+    document.querySelectorAll(`#${gid} .adv-grade`).forEach(b=>b.classList.add('on'));
+  });
+  advF.effort  = new Set(['미확인','Bad','Normal','Good','Great']);
+  advF.perf    = new Set(['미확인','Bad','Normal','Good','Great']);
+  advF.expose  = new Set(['미확인','Bad','Normal','Good','Great']);
+  setShortsFilter('all');
+  setCCFilter('all');
+  advF.active = false;
+  updateAdvBadge(0);
+  document.getElementById('advFilterBtn').classList.remove('active');
+  pg=1;
+  filt();
+  previewAdvFilter();
+}
+
+function toggleGrade(btn, field){
+  const g = btn.dataset.g;
+  btn.classList.toggle('on');
+  if(btn.classList.contains('on')) advF[field].add(g);
+  else advF[field].delete(g);
+  previewAdvFilter();
+}
+
+function setShortsFilter(v){
+  advF.shorts = v;
+  ['all','only','excl'].forEach(x=>{
+    document.getElementById('tglShorts'+x.charAt(0).toUpperCase()+x.slice(1))
+      .classList.toggle('on', x===v);
+  });
+  previewAdvFilter();
+}
+
+function setCCFilter(v){
+  advF.cc = v;
+  document.getElementById('tglCCAll').classList.toggle('on', v==='all');
+  document.getElementById('tglCCOnly').classList.toggle('on', v==='only');
+  previewAdvFilter();
+}
+
+function setViewsPreset(min,max){ 
+  document.getElementById('viewsMin').value=min||'';
+  document.getElementById('viewsMax').value=max||'';
+  previewAdvFilter();
+}
+function setSubsPreset(min,max){
+  document.getElementById('subsMin').value=min||'';
+  document.getElementById('subsMax').value=max||'';
+  previewAdvFilter();
+}
+function setDatePreset(days){
+  if(!days){ document.getElementById('dateFrom').value=''; document.getElementById('dateTo').value=''; previewAdvFilter(); return; }
+  const to=new Date(), from=new Date(); from.setDate(to.getDate()-days);
+  document.getElementById('dateFrom').value=from.toISOString().slice(0,10);
+  document.getElementById('dateTo').value=to.toISOString().slice(0,10);
+  previewAdvFilter();
+}
+
+function readAdvInputs(){
+  advF.viewsMin = document.getElementById('viewsMin').value;
+  advF.viewsMax = document.getElementById('viewsMax').value;
+  advF.subsMin  = document.getElementById('subsMin').value;
+  advF.subsMax  = document.getElementById('subsMax').value;
+  advF.likesMin = document.getElementById('likesMin').value;
+  advF.likesMax = document.getElementById('likesMax').value;
+  advF.dateFrom = document.getElementById('dateFrom').value;
+  advF.dateTo   = document.getElementById('dateTo').value;
+  advF.innerKw  = document.getElementById('innerSearchKw').value.trim().toLowerCase();
+  advF.innerField = document.getElementById('innerSearchField').value;
+}
+
+function countAdvActive(){
+  let n=0;
+  if(advF.viewsMin||advF.viewsMax) n++;
+  if(advF.subsMin||advF.subsMax) n++;
+  if(advF.likesMin||advF.likesMax) n++;
+  if(advF.dateFrom||advF.dateTo) n++;
+  if(advF.effort.size<5) n++;
+  if(advF.perf.size<5) n++;
+  if(advF.expose.size<5) n++;
+  if(advF.shorts!=='all') n++;
+  if(advF.cc!=='all') n++;
+  if(advF.innerKw) n++;
+  return n;
+}
+
+function applyAdvFiltToList(list){
+  return list.filter(v=>{
+    if(advF.viewsMin!==''&&v.views<+advF.viewsMin) return false;
+    if(advF.viewsMax!==''&&v.views>+advF.viewsMax) return false;
+    if(advF.subsMin!==''&&(v.subs==null||v.subs<+advF.subsMin)) return false;
+    if(advF.subsMax!==''&&(v.subs==null||v.subs>+advF.subsMax)) return false;
+    if(advF.likesMin!==''&&(v.likes==null||v.likes<+advF.likesMin)) return false;
+    if(advF.likesMax!==''&&(v.likes==null||v.likes>+advF.likesMax)) return false;
+    if(advF.dateFrom&&v.date<advF.dateFrom) return false;
+    if(advF.dateTo&&v.date>advF.dateTo) return false;
+    if(advF.effort.size<5&&!advF.effort.has(v.effort||'미확인')) return false;
+    if(advF.perf.size<5&&!advF.perf.has(v.perf||'미확인')) return false;
+    if(advF.expose.size<5&&!advF.expose.has(v.expose||'미확인')) return false;
+    if(advF.shorts==='only'&&isShortsVideo(v)!==true) return false;
+    if(advF.shorts==='excl'&&isShortsVideo(v)!==false) return false;
+    if(advF.cc==='only'&&!v.cc) return false;
+    if(advF.innerKw){
+      const t=v.title.toLowerCase(), c=v.channel.toLowerCase();
+      if(advF.innerField==='title'&&!t.includes(advF.innerKw)) return false;
+      if(advF.innerField==='channel'&&!c.includes(advF.innerKw)) return false;
+      if(advF.innerField==='all'&&!t.includes(advF.innerKw)&&!c.includes(advF.innerKw)) return false;
+    }
+    return true;
+  });
+}
+
+function previewAdvFilter(){
+  readAdvInputs();
+  const cnt = applyAdvFiltToList(all).length;
+  const active = countAdvActive();
+  const txt = document.getElementById('advPreviewTxt');
+  txt.innerHTML = active>0
+    ? `조건에 맞는 영상 <strong>${cnt}개</strong> / 전체 ${all.length}개 (필터 ${active}개 적용)`
+    : `전체 <strong>${all.length}개</strong> 영상이 표시됩니다`;
+  document.getElementById('advApplyBtn').textContent=`필터 결과 ${cnt}개 확인 →`;
+}
+
+function updateAdvBadge(n){
+  const badge=document.getElementById('advFilterBadge');
+  const btn=document.getElementById('advFilterBtn');
+  if(n>0){ badge.style.display='inline'; badge.textContent=n; btn.classList.add('active'); }
+  else { badge.style.display='none'; btn.classList.remove('active'); }
+}
+
+function applyAdvFilter(){
+  readAdvInputs();
+  advF.active = countAdvActive() > 0;
+  const n = countAdvActive();
+  updateAdvBadge(n);
+  pg=1;
+  filt();
+  updateActiveFilterBar();
+  const locked = document.getElementById('advLock').checked;
+  if(!locked) closeAdvFilter();
+  toast(`🔧 필터 적용 완료 · ${fil.length}개 영상`);
+}
+
+function clearAdvFilter(){
+  // 필터 상태 완전 초기화
+  advF = {
+    viewsMin:'', viewsMax:'',
+    subsMin:'',  subsMax:'',
+    likesMin:'', likesMax:'',
+    dateFrom:'', dateTo:'',
+    effort:  new Set(['미확인','Bad','Normal','Good','Great']),
+    perf:    new Set(['미확인','Bad','Normal','Good','Great']),
+    expose:  new Set(['미확인','Bad','Normal','Good','Great']),
+    shorts: 'all',
+    cc:     'all',
+    innerKw: '',
+    innerField: 'all',
+    active: false,
+  };
+  // 모달 입력값도 초기화
+  ['viewsMin','viewsMax','subsMin','subsMax','likesMin','likesMax','dateFrom','dateTo','innerSearchKw'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  ['effortGrades','perfGrades','exposeGrades'].forEach(gid=>{
+    document.querySelectorAll(`#${gid} .adv-grade`).forEach(b=>b.classList.add('on'));
+  });
+  setShortsFilter('all');
+  setCCFilter('all');
+  updateAdvBadge(0);
+  updateActiveFilterBar();
+  pg=1;
+  filt();
+  toast(`✅ 필터 해제 완료 · 전체 ${fil.length}개 영상 표시`);
+}
+
+function updateActiveFilterBar(){
+  const bar  = document.getElementById('activeFilterBar');
+  const msg  = document.getElementById('afbMsg');
+  const tags = document.getElementById('afbTags');
+  if(!advF.active){ bar.style.display='none'; return; }
+
+  // 적용된 필터 태그 목록 생성
+  const items = [];
+  if(advF.viewsMin||advF.viewsMax){
+    const mn = advF.viewsMin ? fmt(+advF.viewsMin) : '0';
+    const mx = advF.viewsMax ? fmt(+advF.viewsMax) : '∞';
+    items.push(`👁 조회수 ${mn}~${mx}`);
+  }
+  if(advF.subsMin||advF.subsMax){
+    const mn = advF.subsMin ? fmt(+advF.subsMin) : '0';
+    const mx = advF.subsMax ? fmt(+advF.subsMax) : '∞';
+    items.push(`📡 구독자 ${mn}~${mx}`);
+  }
+  if(advF.likesMin||advF.likesMax){
+    const mn = advF.likesMin ? fmt(+advF.likesMin) : '0';
+    const mx = advF.likesMax ? fmt(+advF.likesMax) : '∞';
+    items.push(`👍 좋아요 ${mn}~${mx}`);
+  }
+  if(advF.dateFrom||advF.dateTo){
+    items.push(`📅 ${advF.dateFrom||'시작'}~${advF.dateTo||'현재'}`);
+  }
+  if(advF.effort.size<5)  items.push(`🏅 규모 점수: ${[...advF.effort].join('·')}`);
+  if(advF.perf.size<5)    items.push(`📊 구독자 대비 조회수: ${[...advF.perf].join('·')}`);
+  if(advF.expose.size<5)  items.push(`📢 노출: ${[...advF.expose].join('·')}`);
+  if(advF.shorts==='only') items.push('⚡ 쇼츠만');
+  if(advF.shorts==='excl') items.push('🎬 롱폼만');
+  if(advF.cc==='only')     items.push('© CC만');
+  if(advF.innerKw)         items.push(`🔍 "${advF.innerKw}"`);
+
+  msg.textContent = `필터 ${items.length}개 적용 중 · ${fil.length}개 / 전체 ${favOnlyMode?favoriteVideos().length:all.length}개`;
+  tags.innerHTML  = items.map(t=>`<span class="afb-tag">${t}</span>`).join('');
+  bar.style.display = 'flex';
+}
+
+/* ════════════════════════════════
+   🔔 실시간 알림 시스템 (신규 영상 감지)
+════════════════════════════════ */
+let alerts = safeRead('vt_alerts', []); // [{id,kw,videoId,title,channel,views,thumb,url,time}]
+let alertTimer = null;
+let alertLastCheck = safeRead('vt_alert_lastcheck', {}); // {kw: isoDate}
+
+function toggleAlertSystem(enabled){
+  safeWrite('vt_alert_enabled', enabled ? '1' : '0');
+  if(enabled){
+    if('Notification' in window && Notification.permission==='default'){
+      Notification.requestPermission();
+    }
+    startAlertPolling();
+    toast('🔔 신규 영상 자동 감지가 켜졌습니다. (3시간마다 확인)');
+  } else {
+    stopAlertPolling();
+    toast('🔕 신규 영상 자동 감지가 꺼졌습니다.');
+  }
+}
+
+function startAlertPolling(){
+  stopAlertPolling();
+  checkAlertsIfDue();
+  alertTimer = setInterval(checkAlertsIfDue, 10*60*1000); // 10분마다 '3시간 지났는지'만 확인 (API 사용 없음)
+}
+// 키워드 1개 = 검색 1회. 하루 100회 한도를 알림이 다 쓰지 않도록 3시간 간격, 최대 5개 키워드, 남은 검색 20회 이상일 때만 확인
+const ALERT_EVERY = 3*3600*1000, ALERT_MAX_KW = 5, ALERT_KEEP = 20;
+function checkAlertsIfDue(){
+  const last=Number(localStorage.getItem('vt_alert_ran'))||0;
+  if(Date.now()-last < ALERT_EVERY || searchesLeft() < ALERT_KEEP) return;
+  return checkNewVideos();
+}
+function stopAlertPolling(){
+  if(alertTimer){ clearInterval(alertTimer); alertTimer=null; }
+}
+
+
+
+function renderAlerts(){
+  const badge = document.getElementById('alertBadge');
+  const body  = document.getElementById('alertPanelBody');
+  if(!badge || !body) return;
+  if(alerts.length){
+    badge.style.display='flex'; badge.textContent = alerts.length>99?'99+':alerts.length;
+  } else {
+    badge.style.display='none';
+  }
+  if(!alerts.length){
+    body.innerHTML = '<div class="alert-empty">🔔 신규 영상이 없습니다<br><span style="font-size:11px">검색 기록에서 ⭐ 즐겨찾기한 키워드를 자동으로 감시합니다</span></div>';
+    return;
+  }
+  body.innerHTML = alerts.map(a=>{
+    const timeAgo = getTimeAgo(a.time);
+    return `<div class="alert-item" onclick="window.open(${jsArg('https://www.youtube.com/watch?v='+encodeURIComponent(a.videoId))},'_blank')">
+      <div class="alert-item-icon">🆕</div>
+      <div class="alert-item-txt">
+        <div class="alert-item-title">${esc(a.title)}</div>
+        <div class="alert-item-desc">📺 ${esc(a.channel)} · 🔍 "${esc(a.kw)}"</div>
+        <div class="alert-item-time">${timeAgo}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function getTimeAgo(iso){
+  const diff = (Date.now()-new Date(iso))/1000;
+  if(diff<60) return '방금 전';
+  if(diff<3600) return Math.floor(diff/60)+'분 전';
+  if(diff<86400) return Math.floor(diff/3600)+'시간 전';
+  return Math.floor(diff/86400)+'일 전';
+}
+
+function toggleAlertPanel(){
+  const panel = document.getElementById('alertPanel');
+  const open = panel.style.display==='none';
+  panel.style.display = open ? 'block' : 'none';
+  if(open) renderAlerts();
+  if(open) setTimeout(()=>document.addEventListener('click', closeAlertOnOut, {once:true}), 50);
+}
+function closeAlertOnOut(e){
+  const wrap = document.getElementById('alertWrap');
+  if(wrap && !wrap.contains(e.target)){
+    document.getElementById('alertPanel').style.display='none';
+  } else if(document.getElementById('alertPanel').style.display!=='none'){
+    setTimeout(()=>document.addEventListener('click', closeAlertOnOut, {once:true}), 0);
+  }
+}
+function clearAllAlerts(){
+  alerts = [];
+  safeWrite('vt_alerts', '[]');
+  renderAlerts();
+  toast('🗑️ 알림을 모두 삭제했습니다.');
+}
+
+
+let favorites = safeRead('vt_favorites', []); // [videoId, ...]
+let favOnlyMode = false;
+// 다른 검색을 해도, 브라우저를 껐다 켜도 즐겨찾기를 볼 수 있게 영상 정보도 함께 저장
+let favVideos = safeRead('vt_fav_videos', {});
+function findVideo(id){ return all.find(v=>v.id===id) || fil.find(v=>v.id===id) || favVideos[id]; }
+function favoriteVideos(){ return favorites.map(findVideo).filter(Boolean); }
+
+function isFav(id){ return favorites.includes(id); }
+
+function saveFavorites(){
+  const keep={}; favorites.forEach(id=>{ const v=DEMO?null:findVideo(id); if(v) keep[id]=v; });
+  if(!DEMO){ favVideos=keep; safeWrite('vt_fav_videos', JSON.stringify(favVideos)); }
+  safeWrite('vt_favorites', JSON.stringify(favorites));
+}
+
+function toggleFav(id){
+  const idx = favorites.indexOf(id);
+  if(idx>=0){ favorites.splice(idx,1); toast('☆ 즐겨찾기에서 제거됨'); }
+  else{ favorites.push(id); toast('⭐ 즐겨찾기에 추가됨!'); }
+  saveFavorites();
+  if(favOnlyMode) filt(); else render();
+}
+
+function favSel(){
+  const ids = [...document.querySelectorAll('.rchk:checked')].map(c=>c.dataset.id);
+  if(!ids.length){ toast('선택된 영상이 없습니다.'); return; }
+  let added=0;
+  ids.forEach(id=>{ if(!favorites.includes(id)){ favorites.push(id); added++; } });
+  saveFavorites();
+  render();
+  toast(`⭐ ${added}개 영상을 즐겨찾기에 추가했습니다.`);
+}
+
+function toggleFavOnly(){
+  favOnlyMode = !favOnlyMode;
+  const btn = document.getElementById('favOnlyBtn');
+  btn.classList.toggle('active-fav', favOnlyMode);
+  btn.textContent = favOnlyMode ? '⭐ 전체 보기로 전환' : '⭐ 즐겨찾기만 보기';
+  pg=1;
+  filt();
+  toast(favOnlyMode ? `⭐ 즐겨찾기 ${fil.length}개 표시 중` : '전체 영상 표시');
+}
+
+
+
+function reSort(){sk=document.getElementById('srtSel').value;sa=false;sort(true);}
+function sortCol(k){if(sk===k)sa=!sa;else{sk=k;sa=false;}sort(true);}
+function sort(kp){
+  fil.sort((a,b)=>{
+    let va=a[sk],vb=b[sk];
+    if(['perf','expose','effort'].includes(sk)){const o={Great:4,Good:3,Normal:2,Bad:1};va=o[va]||0;vb=o[vb]||0;}
+    if(typeof va==='string')return sa?va.localeCompare(vb):vb.localeCompare(va);
+    return sa?va-vb:vb-va;
+  });
+  if(!kp)pg=1;
+  render();
+}
+function clearKw(){document.getElementById('kwInp').value='';filt();}
+
+function loading(tbodyId,pagId,cols){
+  // 카드뷰 상태면 테이블뷰로 전환 후 로딩 표시
+  document.getElementById('tableWrap').style.display='';
+  document.getElementById('cardGrid').style.display='none';
+  document.getElementById(tbodyId).innerHTML=`<tr><td colspan="${cols}"><div class="stbox"><div class="spin"></div><div>YouTube에서 데이터를 불러오는 중...</div></div></td></tr>`;
+  document.getElementById(pagId).innerHTML='';
+}
+
+function render(){
+  pg=Math.min(Math.max(1,pg),Math.max(1,Math.ceil(fil.length/PER)));
+  document.getElementById('rcnt').textContent=fil.length+'개';
+  document.getElementById('thcnt').textContent=fil.length;
+
+  if(viewMode==='card'){
+    renderCard();
+  } else {
+    renderTable();
+  }
+  renderPag('pag0',pg,fil.length,p=>{ pg=p; render(); },()=>doSearch(true),nxt&&!DEMO);
+}
+
+/* ── 테이블 뷰 ── */
+function renderTable(){
+  const tb=document.getElementById('tbody');
+  document.getElementById('tableWrap').style.display='';
+  document.getElementById('cardGrid').style.display='none';
+
+  if(!fil.length){
+    tb.innerHTML=`<tr><td colspan="11"><div class="stbox"><div style="font-size:40px;margin-bottom:12px">${all.length?'🔍':'▶️'}</div><div>${all.length?'조건에 맞는 영상이 없습니다.':'검색어를 입력하고 검색 버튼을 눌러주세요.<br><small style="color:var(--lt)">예: 뷰티, 먹방, 여행, 코딩, 운동...</small>'}</div></div></td></tr>`;
+    return;
+  }
+  const sl=fil.slice((pg-1)*PER,(pg)*PER);
+  const bannerIdx = pg===1 ? Math.min(3, sl.length) : -1;
+  const rows = sl.map((v,i)=>{
+    const row=`
+    <tr data-id="${esc(v.id)}" onclick="rowClick(${jsArg(v.id)},event)">
+      <td onclick="event.stopPropagation()"><input type="checkbox" class="rchk" data-id="${esc(v.id)}"></td>
+      <td>${v.cc?'<span style="background:#dbeafe;color:#1e40af;font-size:9.5px;padding:1px 5px;border-radius:3px;font-weight:700">CC</span>':''}</td>
+      <td onclick="event.stopPropagation();toggleFav(${jsArg(v.id)})" style="cursor:pointer;text-align:center;font-size:15px">${isFav(v.id)?'⭐':'<span style="opacity:.25">☆</span>'}</td>
+      <td>
+        <div class="vcell">
+          <div class="vt" onclick="openM(${jsArg(v.id)},'vid',event)">
+            ${v.thumb?`<img class="timg" src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="tblk" style="display:none">🎬</div>`:`<div class="tblk">🎬</div>`}
+            <span class="dur-tag">${v.dur}</span>${isShortsVideo(v)?'<span class="shorts-tag">쇼츠</span>':''}
+          </div>
+          <div><div class="vtitle" onclick="openM(${jsArg(v.id)},'vid',event)">${hl(v.title.length>62?v.title.slice(0,62)+'…':v.title)}</div><div class="vch">${esc(v.channel)}</div></div>
+        </div>
+      </td>
+      <td><span class="num">${fmt(v.views)}</span></td>
+      <td><span class="num">${fmt(v.subs)}</span></td>
+      <td><span class="bd ${bc(v.effort)}">${v.effort}</span></td>
+      <td><span class="bd ${bc(v.perf)}">${v.perf}</span></td>
+      <td><span class="bd ${bc(v.expose)}">${v.expose}</span></td>
+      <td><span class="num">${fmt(v.totalVids)}</span></td>
+      <td class="dc">${v.date}</td>
+    </tr>`;
+    if(i===bannerIdx-1 && searchedKeyword) return row+buildBannerRow();
+    return row;
+  });
+  tb.innerHTML=rows.join('');
+}
+
+/* ── 카드 뷰 ── */
+function renderCard(){
+  const grid=document.getElementById('cardGrid');
+  document.getElementById('tableWrap').style.display='none';
+  document.getElementById('cardGrid').style.display='grid';
+
+  if(!fil.length){
+    grid.innerHTML=`<div style="grid-column:1/-1"><div class="stbox"><div style="font-size:40px;margin-bottom:12px">${all.length?'🔍':'▶️'}</div><div>${all.length?'조건에 맞는 영상이 없습니다.':'검색어를 입력하고 검색 버튼을 눌러주세요.'}</div></div></div>`;
+    return;
+  }
+  const sl=fil.slice((pg-1)*PER,(pg)*PER);
+  const bannerIdx=pg===1 ? Math.min(4,sl.length) : -1;
+  const cards=sl.map((v,i)=>{
+    const card=`
+    <div class="vid-card ${collected.find(c=>c.id===v.id)?'sel-card':''}"
+      data-id="${esc(v.id)}" id="vc-${esc(v.id)}">
+      <div class="card-thumb" onclick="openM(${jsArg(v.id)},'vid',event)">
+        ${v.thumb
+          ?`<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+          :`<div class="tblk-c">🎬</div>`}
+        <span class="card-dur">${isShortsVideo(v)?'⚡쇼츠 · ':''}${v.dur}</span>
+        ${v.cc?`<span class="card-cc">CC</span>`:''}
+        <span class="card-fav" onclick="event.stopPropagation();toggleFav(${jsArg(v.id)})" title="즐겨찾기">${isFav(v.id)?'⭐':'☆'}</span>
+        <input type="checkbox" class="card-chk rchk" data-id="${esc(v.id)}"
+          onclick="event.stopPropagation()"
+          onchange="cardChkChange(${jsArg(v.id)},this.checked)">
+      </div>
+      <div class="card-body">
+        <div class="card-title" onclick="openM(${jsArg(v.id)},'vid',event)">${hl(v.title)}</div>
+        <div class="card-ch">📺 ${esc(v.channel)}</div>
+        <div class="card-stats">
+          <span class="cs">👁️ <span>${fmt(v.views)}</span></span>
+          <span class="cs">📡 <span>${fmt(v.subs)}</span></span>
+          <span class="cs">👍 <span>${fmt(v.likes)}</span></span>
+        </div>
+        <div class="card-badges">
+          <span class="bd ${bc(v.perf)}" style="font-size:10.5px;padding:2px 7px">${v.perf}</span>
+          <span class="bd ${bc(v.effort)}" style="font-size:10.5px;padding:2px 7px">${v.effort}</span>
+          <span class="card-date">${v.date}</span>
+        </div>
+        <div style="display:flex;gap:5px;margin-top:9px">
+          <button onclick="addToCollected([fil.find(x=>x.id===${jsArg(v.id)})])" style="flex:1;padding:6px;border:1.5px solid var(--bdr);border-radius:7px;background:#fff;cursor:pointer;font-size:11px;color:var(--mu);font-family:inherit;transition:all .15s" onmouseover="this.style.borderColor='var(--ac)';this.style.color='var(--ac)'" onmouseout="this.style.borderColor='var(--bdr)';this.style.color='var(--mu)'">📥 수집</button>
+          <a href="${esc(v.url)}" target="_blank" rel="noopener" style="flex:1;padding:6px;border:1.5px solid var(--bdr);border-radius:7px;background:#fff;cursor:pointer;font-size:11px;color:var(--mu);font-family:inherit;text-align:center;text-decoration:none;transition:all .15s;display:block" onmouseover="this.style.borderColor='var(--red)';this.style.color='var(--red)'" onmouseout="this.style.borderColor='var(--bdr)';this.style.color='var(--mu)'">▶ 유튜브</a>
+        </div>
+      </div>
+    </div>`;
+    // 카드 4번째 뒤에 배너 삽입
+    if(i===bannerIdx-1 && searchedKeyword){
+      return card+`<div style="grid-column:1/-1">${buildBannerDiv()}</div>`;
+    }
+    return card;
+  });
+  grid.innerHTML=cards.join('');
+}
+
+
+
+function setView(mode){
+  viewMode=mode;
+  document.getElementById('vbTable').classList.toggle('on', mode==='table');
+  document.getElementById('vbCard').classList.toggle('on', mode==='card');
+  pg=1;
+  render();
+}
+
+function cardChkChange(id, checked){
+  const card=document.getElementById('vc-'+id);
+  if(card) card.classList.toggle('sel-card', checked);
+}
+
+
+
+function updStats(){
+  const kw = searchedKeyword;
+  const data = DEMO ? fil : all;
+  const tv = data.reduce((s,v)=>s+v.views, 0);
+  const tl = data.reduce((s,v)=>s+v.likes, 0);
+  const av = data.length ? Math.round(tv/data.length) : 0;
+  const mx = data.reduce((m,v)=>Math.max(m,v.views), 0);
+  const mxV = data.find(v=>v.views===mx);
+  const gc = data.filter(v=>v.perf==='Great').length;
+  const greatPct = data.length ? Math.round(gc/data.length*100) : 0;
+
+  // ── 키워드 배너 ──
+  const banner = document.getElementById('kwStatBanner');
+  if(kw && data.length){
+    document.getElementById('kwStatKw').textContent   = '"' + kw + '"';
+    document.getElementById('kwStatSub').textContent  = `영상 ${data.length}개 기준`;
+    document.getElementById('kwStatTotal').textContent = fmtShort(tv);
+    document.getElementById('kwStatAvg').textContent  = fmtShort(av);
+    document.getElementById('kwStatMax').textContent  = fmtShort(mx);
+    document.getElementById('kwStatGreat').textContent = greatPct + '%';
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  // ── 기존 stat 카드 ──
+  document.getElementById('s1').textContent = data.length;
+  document.getElementById('s2').textContent = fmtShort(tv);
+  document.getElementById('s3').textContent = fmtShort(av);
+  document.getElementById('s4').textContent = greatPct + '%';
+  document.getElementById('s5').textContent = fmtShort(mx);
+  document.getElementById('s5sub').textContent = mxV ? (mxV.title.length>18 ? mxV.title.slice(0,18)+'…' : mxV.title) : '-';
+  document.getElementById('s6').textContent = fmtShort(tl);
+}
+
+/* ════════════════════════════════
+   키워드 히스토리 & 추천
+════════════════════════════════ */
+function saveKwHistory(){
+  safeWrite('vt_kwHist', JSON.stringify(kwHistory));
+}
+
+function addKwHistory(kw, resultCount){
+  const existing = kwHistory.find(h => h.kw === kw);
+  if(existing){
+    existing.cnt++;
+    existing.active = true;
+    existing.date = new Date().toISOString();
+    if(resultCount !== undefined) existing.resultCount = resultCount;
+  } else {
+    kwHistory.push({ kw, cnt:1, active:true, date: new Date().toISOString(), resultCount: resultCount||0, pinned: false });
+  }
+  kwHistory.forEach(h => { if(h.kw !== kw) h.active = false; });
+  saveKwHistory();
+  renderKwHist();
+}
+
+function renderKwHist(){
+  const bar = document.getElementById('kwHistBar');
+  const container = document.getElementById('kwHistTags');
+  if(!kwHistory.length){ bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+
+  // 날짜 그룹 분류 함수
+  function getGroup(isoDate){
+    const d = new Date(isoDate), now = new Date();
+    const diff = (now - d) / 864e5; // 일 단위
+    if(diff < 1) return '오늘';
+    if(diff < 7) return '이번 주';
+    if(diff < 31) return '이번 달';
+    return '이전';
+  }
+
+  // 즐겨찾기를 맨 앞, 나머지는 최신순
+  const histQ = (document.getElementById('kwHistFilter')?.value||'').trim().toLowerCase();
+  const histList = histQ ? kwHistory.filter(h => h.kw.toLowerCase().includes(histQ)) : kwHistory;
+  const pinned = histList.filter(h => h.pinned).sort((a,b) => new Date(b.date)-new Date(a.date));
+  const normal = histList.filter(h => !h.pinned).sort((a,b) => new Date(b.date)-new Date(a.date));
+
+  let html = '';
+
+  // ── 즐겨찾기 섹션 ──
+  if(pinned.length){
+    html += `<div class="kwhg-row"><span class="kwhg-label">⭐ 즐겨찾기</span><div class="kwhg-tags">`;
+    html += pinned.map(h => kwTagHtml(h)).join('');
+    html += `</div></div>`;
+  }
+
+  // ── 날짜별 그룹 섹션 ──
+  const groups = ['오늘','이번 주','이번 달','이전'];
+  groups.forEach(g => {
+    const items = normal.filter(h => getGroup(h.date) === g);
+    if(!items.length) return;
+    html += `<div class="kwhg-row"><span class="kwhg-label">${g}</span><div class="kwhg-tags">`;
+    html += items.map(h => kwTagHtml(h)).join('');
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html || '<span style="font-size:12px;color:var(--lt)">일치하는 기록이 없습니다</span>';
+}
+
+function kwTagHtml(h){
+  const pinIcon = h.pinned ? '⭐' : '☆';
+  const resultTxt = h.resultCount > 0 ? ` · ${h.resultCount}개` : '';
+  return `<span class="kw-tag ${h.active?'active':''}" onclick="clickKwTag(${jsArg(h.kw)})">
+    <span class="kw-pin" onclick="event.stopPropagation();toggleKwPin(${jsArg(h.kw)})" title="${h.pinned?'즐겨찾기 해제':'즐겨찾기 추가'}">${pinIcon}</span>
+    ${esc(h.kw)}
+    <span class="cnt">${h.cnt}회${resultTxt}</span>
+    <span class="del" onclick="event.stopPropagation();removeKwTag(${jsArg(h.kw)})">✕</span>
+  </span>`;
+}
+
+function clickKwTag(kw){
+  document.getElementById('kwInp').value=kw;
+  doSearch();
+}
+
+function toggleKwPin(kw){
+  const h = kwHistory.find(h => h.kw === kw);
+  if(h){ h.pinned = !h.pinned; saveKwHistory(); renderKwHist(); toast(h.pinned ? `⭐ "${kw}" 즐겨찾기 추가!` : `☆ "${kw}" 즐겨찾기 해제`); }
+}
+
+function removeKwTag(kw){
+  kwHistory=kwHistory.filter(h=>h.kw!==kw);
+  saveKwHistory();
+  renderKwHist();
+  render(); // 배너 재렌더
+}
+
+function clearKwHist(){
+  if(!confirm('검색 기록을 전체 삭제할까요?\n(즐겨찾기도 모두 삭제됩니다)')) return;
+  kwHistory=[];
+  saveKwHistory();
+  renderKwHist();
+  render();
+}
+
+function renderBanner(){
+  // 빈 결과일 때 배너 숨김 (이미 tbody에서 처리)
+}
+
+// ── 추천 키워드: 실제 검색 결과 영상 제목 직접 파싱 ──
+let aiRecCache = Object.create(null);   // { kw: [keywords] }
+let aiRecLoading = {}; // { kw: true/false }
+
+// 검색 완료 후 자동으로 추천 키워드 생성 시작
+
+
+// 영상 제목들에서 핵심 키워드 추출
+
+
+
+
+/* ════════════════════════════════
+   TAB 4: 핫비디오
+════════════════════════════════ */
+let hotAll = [];      // 전체 발견 영상
+let hotCat = 'all';   // 선택 카테고리 필터
+let hotDur = 'all';   // 'all' | 'short'(쇼츠) | 'long'(롱폼)
+let hotSearching = false, hotStop = false;
+
+// 탐색할 25개 카테고리
+const HOT_CATS = [
+  {id:'뷰티',   label:'💄 뷰티'},
+  {id:'먹방',   label:'🍜 먹방'},
+  {id:'요리',   label:'🍳 요리'},
+  {id:'다이어트',label:'💪 다이어트'},
+  {id:'운동',   label:'🏋️ 운동'},
+  {id:'여행',   label:'✈️ 여행'},
+  {id:'재테크',  label:'💰 재테크'},
+  {id:'주식',   label:'📈 주식'},
+  {id:'부동산',  label:'🏠 부동산'},
+  {id:'게임',   label:'🎮 게임'},
+  {id:'IT기술',  label:'💻 IT·기술'},
+  {id:'영어공부',label:'🗣️ 영어'},
+  {id:'수험공부',label:'📚 공부'},
+  {id:'육아',   label:'👶 육아'},
+  {id:'반려동물',label:'🐶 반려동물'},
+  {id:'인테리어',label:'🛋️ 인테리어'},
+  {id:'패션',   label:'👗 패션'},
+  {id:'음악',   label:'🎵 음악'},
+  {id:'영화드라마',label:'🎬 영화·드라마'},
+  {id:'건강',   label:'💊 건강'},
+  {id:'심리',   label:'🧠 심리'},
+  {id:'자기계발',label:'🚀 자기계발'},
+  {id:'캠핑',   label:'⛺ 캠핑'},
+  {id:'자동차',  label:'🚗 자동차'},
+  {id:'스포츠',  label:'⚽ 스포츠'},
+];
+
+async function doHotSearch(){
+  if(DEMO){ toast('⚠️ 데모 모드에서는 핫비디오 탐색이 불가합니다. API 키를 입력해주세요.'); return; }
+  if(hotSearching){ hotStop = true; toast('⏹ 지금 탐색 중인 카테고리까지만 하고 멈춥니다.'); return; }
+  if(!confirm(`핫비디오 탐색은 카테고리 ${HOT_CATS.length}개를 검색해서 하루 검색 ${SEARCH_DAILY}회 중 ${HOT_CATS.length}회를 씁니다.\n(오늘 남은 검색 약 ${searchesLeft()}회)\n\n진행할까요? 탐색 중에 버튼을 다시 누르면 멈춥니다.`)) return;
+  hotSearching = true; hotStop = false;
+  hotAll = [];
+  hotCat = 'all';
+  hotDur = 'all';
+  // 버튼 초기화
+  document.querySelectorAll('.hot-dur-btn').forEach(b => b.classList.remove('on'));
+  const hdAll = document.getElementById('hdAll');
+  if(hdAll) hdAll.classList.add('on');
+
+  const btn = document.getElementById('hotBtn');
+  btn.disabled = false;
+  btn.textContent = '⏹ 탐색 중단';
+
+  document.getElementById('hotProgressWrap').style.display = 'block';
+  document.getElementById('hotStatsRow').style.display = 'flex';
+  document.getElementById('hotFilterBar').style.display = 'none';
+  document.getElementById('hotContent').innerHTML = `<div class="stbox"><div class="spin"></div><div style="margin-top:12px;font-size:13px;color:var(--mu)">카테고리 탐색 중...</div></div>`;
+
+  // 15일 전 날짜 계산
+  const since = new Date();
+  since.setDate(since.getDate() - 15);
+  const publishedAfter = since.toISOString();
+
+  const total = HOT_CATS.length;
+  let done = 0, failed = 0, stopMsg = '';
+  const found = [];
+
+  for(const cat of HOT_CATS){
+    if(hotStop){ setHotProgress(done, total, `⏹ ${done}개 카테고리에서 멈췄습니다.`); break; }
+    setHotProgress(done, total, `🔍 "${cat.label}" 탐색 중... (${done+1}/${total})`);
+    try{
+      const results = await searchHotCat(cat.id, publishedAfter);
+      results.forEach(v => { v._cat = cat.label; });
+      found.push(...results);
+    }catch(e){
+      console.warn('카테고리 오류:', cat.id, e);
+      failed++;
+      // 한도 초과·키 오류(4xx)는 나머지 카테고리도 똑같이 실패하므로 바로 멈춘다
+      if(e.apiStatus>=400 && e.apiStatus<500){ stopMsg = e.message; setHotProgress(done, total, `⚠️ ${done}개 카테고리까지 탐색하고 멈췄습니다. ${stopMsg}`); break; }
+    }
+    done++;
+    setHotProgress(done, total, done < total
+      ? `✅ "${cat.label}" 완료 · 다음: "${HOT_CATS[done]?.label}" (${done+1}/${total})`
+      : failed ? `⚠️ ${total-failed}개 카테고리 완료 · ${failed}개는 연결 문제로 실패` : `✅ 모든 카테고리 탐색 완료!`);
+    // API 쿼터 보호
+    await new Promise(r => setTimeout(r, 200));
+  }
+
+  // 중복 제거 (id 기준)
+  const seen = new Set();
+  hotAll = found.filter(v => {
+    if(seen.has(v.id)) return false;
+    seen.add(v.id); return true;
+  });
+
+  hotSearching = false;
+  btn.disabled = false;
+  btn.textContent = '🔄 다시 탐색';
+
+  updateHotStats();
+  buildHotCatChips();
+  document.getElementById('hotFilterBar').style.display = 'flex';
+  renderHot();
+
+  toast(stopMsg || `🔥 핫비디오 ${hotAll.length}개 발견!`);
+}
+
+
+
+function setHotProgress(done, total, label){
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('hotFill').style.width = pct + '%';
+  document.getElementById('hotProgressLabel').textContent = label;
+}
+
+function updateHotStats(){
+  const n = hotAll.length;
+  const tv = hotAll.reduce((s, v) => s + v.views, 0);
+  const mx = hotAll.reduce((m, v) => Math.max(m, v.views), 0);
+  document.getElementById('hs1').textContent = n.toLocaleString();
+  document.getElementById('hs2').textContent = HOT_CATS.length;
+  document.getElementById('hs3').textContent = fmt(n ? Math.round(tv / n) : 0);
+  document.getElementById('hs4').textContent = fmt(mx);
+}
+
+function buildHotCatChips(){
+  const counts = {};
+  hotAll.forEach(v => { counts[v._cat] = (counts[v._cat] || 0) + 1; });
+  const chips = [
+    `<div class="hot-chip on" data-cat="all" onclick="setHotCat(this,'all')">전체 (${hotAll.length})</div>`,
+    ...HOT_CATS
+      .filter(c => counts[c.label])
+      .map(c => `<div class="hot-chip" data-cat="${c.label}" onclick="setHotCat(this,'${c.label}')">${c.label} (${counts[c.label]})</div>`)
+  ];
+  document.getElementById('hotCatChips').innerHTML = chips.join('');
+}
+
+function setHotCat(el, cat){
+  document.querySelectorAll('.hot-chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  hotCat = cat;
+  renderHot();
+}
+
+function setHotDur(el, dur){
+  document.querySelectorAll('.hot-dur-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  hotDur = dur;
+  renderHot();
+}
+
+function renderHot(){
+  const sortBy = document.getElementById('hotSort')?.value || 'views';
+
+  // 카테고리 필터
+  let list = hotCat === 'all' ? [...hotAll] : hotAll.filter(v => v._cat === hotCat);
+
+  // 쇼츠 / 롱폼 필터
+  if(hotDur === 'short') list = list.filter(v => isShortsVideo(v) === true);
+  if(hotDur === 'long')  list = list.filter(v => isShortsVideo(v) === false);
+
+  list.sort((a, b) => {
+    if(sortBy === 'views') return b.views - a.views;
+    if(sortBy === 'date')  return b.date.localeCompare(a.date);
+    if(sortBy === 'perf')  return ['Great','Good','Normal','Bad'].indexOf(a.perf) - ['Great','Good','Normal','Bad'].indexOf(b.perf);
+    return 0;
+  });
+
+  document.getElementById('hotRcnt').textContent = list.length + '개';
+
+  if(!list.length){
+    const msg = hotDur === 'short' ? '쇼츠 영상이 없습니다.' : hotDur === 'long' ? '롱폼 영상이 없습니다.' : '조건에 맞는 영상이 없습니다.';
+    document.getElementById('hotContent').innerHTML = `<div class="stbox"><div style="font-size:40px">🔍</div><div style="margin-top:12px">${msg}</div></div>`;
+    return;
+  }
+
+  const cards = list.map((v, i) => `
+    <div class="hot-card">
+      <div class="hot-fire"></div>
+      <div class="hc-thumb" onclick="openHotM(${jsArg(v.id)})">
+        ${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px">🎬</div>`}
+        <span class="hc-dur" style="${isShortsVideo(v) ? 'background:linear-gradient(135deg,#ff6b35,#ff4500)' : ''}">${v.dur}</span>
+        <span class="hc-rank">#${i + 1}</span>
+        <span class="hc-cat">${v._cat}</span>
+      </div>
+      <div class="hc-body">
+        <div class="hc-title">${esc(v.title)}</div>
+        <div class="hc-ch">📺 ${esc(v.channel)}</div>
+        <div class="hc-views">👁 ${fmt(v.views)}</div>
+        <div class="hc-meta">
+          <span class="hc-badge bd ${bc(v.perf)}">${v.perf}</span>
+          <span class="hc-badge bd ${bc(v.expose)}">${v.expose}</span>
+          <span class="hc-date">${v.date}</span>
+        </div>
+        <div class="hc-btns">
+          <span class="hc-btn collect" onclick="addToCollected([hotAll.find(x=>x.id===${jsArg(v.id)})])">📥 수집</span>
+          <a class="hc-btn" href="${esc(v.url)}" target="_blank">▶ 유튜브</a>
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('hotContent').innerHTML = `<div class="hot-grid">${cards}</div>`;
+}
+
+function collectAllHot(){
+  let list = hotCat === 'all' ? [...hotAll] : hotAll.filter(v => v._cat === hotCat);
+  if(hotDur === 'short') list = list.filter(v => isShortsVideo(v) === true);
+  if(hotDur === 'long')  list = list.filter(v => isShortsVideo(v) === false);
+  addToCollected(list);
+  toast(`📦 ${list.length}개 영상 수집 완료!`);
+}
+
+
+
+// 현재 보여주고 있는 추천 키워드 개수 (20 → 40)
+let recShowCount = 20;
+let recCurrentKw = '';
+
+function searchRecommend(kw){
+  document.getElementById('kwInp').value=kw;
+  doSearch();
+  toast(`🔍 "${kw}" 검색 중...`);
+}
+
+function showMoreRec(kw){
+  recCurrentKw = kw;
+  recShowCount = 20;
+  openRecModal(kw, recShowCount);
+}
+
+function loadMoreRec(){
+  recShowCount += 20;
+  openRecModal(recCurrentKw, recShowCount);
+}
+
+
+
+function rowClick(id,e){
+  if(e.target.tagName==='INPUT')return;
+  const r=document.querySelector(`tr[data-id="${id}"]`);
+  r?.classList.toggle('sel');
+  const cb=r?.querySelector('.rchk');if(cb)cb.checked=r.classList.contains('sel');
+}
+function toggleAll(cb){
+  document.querySelectorAll('.rchk').forEach(c=>c.checked=cb.checked);
+  document.querySelectorAll('#tbody tr').forEach(r=>cb.checked?r.classList.add('sel'):r.classList.remove('sel'));
+}
+function collectSel(){
+  const ids=Array.from(document.querySelectorAll('.rchk:checked')).map(c=>c.dataset.id);
+  if(!ids.length){toast('수집할 영상을 선택해주세요.');return;}
+  addToCollected(ids.map(findVideo).filter(Boolean));
+}
+function collectAllVisible(){
+  if(!fil.length){toast('영상이 없습니다.');return;}
+  addToCollected(fil);
+}
+function addToCollected(vids){
+  let cnt=0;
+  vids.forEach(v=>{
+    if(!collected.find(c=>c.id===v.id)){collected.push({...v,collectedAt:new Date().toISOString()});cnt++;}
+  });
+  saveCollected();
+  toast(cnt>0?`📥 ${cnt}개 영상이 수집되었습니다!`:'이미 수집된 영상입니다.');
+}
+
+function openHotM(id){
+  const v = hotAll.find(x => x.id === id);
+  if(!v) return;
+  document.getElementById('mttl').textContent = v.title;
+  const img = document.getElementById('mimg');
+  if(v.thumb){ img.src = v.thumb; img.style.display = 'block'; } else { img.style.display = 'none'; }
+  document.getElementById('mgrid').innerHTML = `
+    <div class="mgc"><div class="mgl">📂 카테고리</div><div class="mgv">${esc(v._cat||'-')}</div></div>
+    <div class="mgc"><div class="mgl">👁️ 조회수</div><div class="mgv">${fmt(v.views)}</div></div>
+    <div class="mgc"><div class="mgl">📡 구독자</div><div class="mgv">${fmt(v.subs)}</div></div>
+    <div class="mgc"><div class="mgl">👍 좋아요</div><div class="mgv">${fmt(v.likes)}</div></div>
+    <div class="mgc"><div class="mgl">📊 구독자 대비 조회수</div><div class="mgv"><span class="bd ${bc(v.perf)}">${v.perf}</span></div></div>
+    <div class="mgc"><div class="mgl">📅 게시일</div><div class="mgv" style="font-size:12px">${v.date}</div></div>`;
+  document.getElementById('mdesc').textContent = v.desc || '설명 없음';
+  const cb = document.getElementById('mCollBtn');
+  const already = collected.find(c => c.id === id);
+  cb.style.display = 'inline-flex';
+  cb.textContent = already ? '✅ 수집됨' : '📥 수집하기';
+  cb.style.background = already ? '#6b7280' : '';
+  cb.onclick = () => { if(!already){ addToCollected([v]); cb.textContent='✅ 수집됨'; cb.style.background='#6b7280'; } };
+  document.getElementById('myt').style.display = 'inline-flex';
+  document.getElementById('myt').onclick = () => open(v.url, '_blank');
+  document.getElementById('ov').classList.add('open');
+  curModalId = id;
+}
+function deleteSel(){
+  const ids=Array.from(document.querySelectorAll('.rchk:checked')).map(c=>c.dataset.id);
+  if(!ids.length){toast('삭제할 영상을 선택해주세요.');return;}
+  all=all.filter(v=>!ids.includes(v.id));fil=fil.filter(v=>!ids.includes(v.id));const ca=document.getElementById('chkAll');if(ca)ca.checked=false;
+  if(favOnlyMode){favorites=favorites.filter(id=>!ids.includes(id));saveFavorites();}
+  render();updStats();updateActiveFilterBar();toast(`🗑️ ${ids.length}개 삭제`);
+}
+
+/* ════════════════════════════════
+   TAB 1: 채널 찾기
+════════════════════════════════ */
+
+
+function filterCh(){
+  filCh=allCh.filter(c=>{
+    if(chCat==='big') return c.subs>=1e6;
+    if(chCat==='mid') return c.subs>=1e5&&c.subs<1e6;
+    if(chCat==='small') return c.subs!=null&&c.subs<1e5;
+    return true;
+  });
+  document.getElementById('chRcnt').textContent=filCh.length+'개';
+  renderChGrid();
+}
+
+function setChCat(el,v){
+  document.querySelectorAll('#page1 .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');chCat=v;filterCh();
+}
+
+function renderChGrid(){
+  const el=document.getElementById('chGrid');
+  if(!filCh.length){el.innerHTML=`<div class="stbox" style="grid-column:1/-1"><div style="font-size:40px;margin-bottom:12px">📡</div><div>검색 결과가 없습니다.</div></div>`;return;}
+  document.getElementById('chRcnt').textContent=filCh.length+'개';
+  el.innerHTML=filCh.map(c=>`
+    <div class="ch-card" onclick="goChannelAnalysis(${jsArg(c.id)},${jsArg(c.name)})">
+      <div class="ch-avatar">
+        ${c.thumb?`<img src="${esc(c.thumb)}" alt="" onerror="this.style.display='none'">`:c.name[0]||'C'}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="ch-name">${esc(c.name)}</div>
+        <div class="ch-meta">
+          구독자 <span class="ch-subs">${fmt(c.subs)}</span><br>
+          영상 ${fmt(c.vids)}개 · 총 조회수 ${fmt(c.views)}<br>
+          <span style="color:var(--lt);font-size:11px">${esc(c.desc.slice(0,40))}${c.desc.length>40?'…':''}</span>
+        </div>
+        <button class="ch-load-btn" onclick="event.stopPropagation();goChannelAnalysis(${jsArg(c.id)},${jsArg(c.name)})">📊 채널 분석 →</button>
+      </div>
+    </div>`).join('');
+}
+
+function goChannelAnalysis(chId, chName){
+  document.getElementById('anaInp').value=chId;
+  goTab(2);
+  analyzeChannel();
+}
+
+/* ════════════════════════════════
+   TAB 2: 채널 분석
+════════════════════════════════ */
+
+
+
+
+function renderDemoAnalysis(){
+  const sn={title:'뷰티인사이드 (데모)',description:'국내 최고 뷰티 드라마 채널입니다.',thumbnails:{default:{url:''}}};
+  const st={subscriberCount:'1210000',videoCount:'594',viewCount:'420000000'};
+  const subs=1210000,vids=594,totalViews=420000000;
+  const recentVids=all.slice(0,10).map(v=>({...v,perf:v.perf,url:v.url}));
+  buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids);
+}
+
+function buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids){
+  const avgPerVid=vids?Math.round(totalViews/vids):0;
+  const greatCnt=recentVids.filter(v=>v.perf==='Great').length;
+  const goodCnt=recentVids.filter(v=>v.perf==='Good').length;
+  const badCnt=recentVids.filter(v=>v.perf==='Bad').length;
+  const normalCnt=recentVids.length-greatCnt-goodCnt-badCnt;
+  const maxV=recentVids.length?Math.max(...recentVids.map(v=>v.views)):1;
+
+  const html=`
+  <div class="analysis-wrap">
+    <div class="ana-head">
+      <div class="ana-ava">
+        ${sn.thumbnails?.default?.url?`<img src="${esc(sn.thumbnails.default.url)}" alt="" onerror="this.style.display='none'">`:((sn.title||'C')[0])}
+      </div>
+      <div>
+        <div class="ana-name">${esc(sn.title||'')}</div>
+        <div class="ana-meta">${esc((sn.description||'').slice(0,100))}${(sn.description||'').length>100?'…':''}</div>
+      </div>
+    </div>
+    <div class="ana-stats">
+      <div class="ana-card"><div class="al">📡 구독자</div><div class="av">${fmt(subs)}</div><div class="as">명</div></div>
+      <div class="ana-card"><div class="al">🎬 총 영상</div><div class="av">${fmt(vids)}</div><div class="as">개</div></div>
+      <div class="ana-card"><div class="al">👁️ 총 조회수</div><div class="av">${fmt(totalViews)}</div><div class="as">회</div></div>
+      <div class="ana-card"><div class="al">📈 평균 조회수</div><div class="av">${fmt(avgPerVid)}</div><div class="as">영상당</div></div>
+    </div>
+    ${recentVids.length?`
+    <div class="chart-wrap">
+      <div class="chart-title">📊 최근 영상 조회수 현황 (최근 ${recentVids.length}개)</div>
+      ${recentVids.slice(0,10).map(v=>`
+        <div class="bar-row">
+          <div class="bar-label" title="${esc(v.title)}">${esc(v.title.slice(0,18))}…</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.max(4,Math.round(v.views/maxV*100))}%">
+              <span class="bar-val">${fmt(v.views)}</span>
+            </div>
+          </div>
+          <a href="${esc(v.url)}" target="_blank" rel="noopener" style="font-size:11px;color:var(--ac);white-space:nowrap;text-decoration:none;margin-left:6px">▶ 보기</a>
+        </div>`).join('')}
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">🏅 구독자 대비 조회수 분포</div>
+      <div class="perf-dist">
+        <div class="pd-item"><div class="pd-val" style="color:#1e40af">${greatCnt}</div><div class="pd-label">⭐ Great</div></div>
+        <div class="pd-item"><div class="pd-val" style="color:#065f46">${goodCnt}</div><div class="pd-label">✅ Good</div></div>
+        <div class="pd-item"><div class="pd-val" style="color:#374151">${normalCnt}</div><div class="pd-label">➖ Normal</div></div>
+        <div class="pd-item"><div class="pd-val" style="color:#991b1b">${badCnt}</div><div class="pd-label">📉 Bad</div></div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">🎬 최근 영상 목록</div>
+      ${recentVids.slice(0,8).map(v=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f2f5">
+          <div style="position:relative;flex-shrink:0">
+            ${v.thumb?`<img src="${esc(v.thumb)}" style="width:80px;height:48px;border-radius:6px;object-fit:cover;display:block">`:
+              `<div style="width:80px;height:48px;border-radius:6px;background:linear-gradient(135deg,#e0f7f0,#dbeafe);display:flex;align-items:center;justify-content:center;font-size:18px">🎬</div>`}
+            <span style="position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.8);color:#fff;font-size:9px;padding:1px 4px;border-radius:3px">${v.dur}</span>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.title)}</div>
+            <div style="font-size:11px;color:var(--mu);margin-top:3px">👁️ ${fmt(v.views)} · 👍 ${fmt(v.likes)} · 💬 ${fmt(v.comments)} · ${v.date}</div>
+          </div>
+          <span class="bd ${bc(v.perf)}">${v.perf}</span>
+          <button data-collect-video="${esc(JSON.stringify(v))}" style="padding:4px 10px;border:1.5px solid var(--bdr);border-radius:6px;background:#fff;cursor:pointer;font-size:11.5px;color:var(--mu);font-family:inherit;white-space:nowrap" title="수집하기">📥</button>
+        </div>`).join('')}
+    </div>`:''}
+  </div>`;
+  document.getElementById('anaContent').innerHTML=html;
+}
+
+/* ════════════════════════════════
+   TAB 3: 수집한 영상
+════════════════════════════════ */
+function saveCollected(){
+  safeWrite('vt_coll',JSON.stringify(collected));
+  updateCollBadge();
+}
+function updateCollBadge(){
+  document.getElementById('collBadge').textContent=collected.length;
+}
+function setCollChip(el,v){
+  document.querySelectorAll('#page3 .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');collChip=v;renderColl();
+}
+function renderColl(){
+  const kw=(document.getElementById('collSearch')?.value||'').toLowerCase();
+  let data=collected.filter(v=>{
+    const mk=!kw||v.title.toLowerCase().includes(kw)||v.channel.toLowerCase().includes(kw);
+    let mc=true;
+    if(collChip==='great') mc=v.perf==='Great'||v.effort==='Great';
+    else if(collChip==='good') mc=v.perf==='Good';
+    else if(collChip==='bad') mc=v.perf==='Bad';
+    return mk&&mc;
+  });
+  document.getElementById('collRcnt').textContent=data.length+'개';
+  const el=document.getElementById('collContent');
+  if(!collected.length){
+    el.innerHTML=`<div class="empty-coll"><div class="ico">⭐</div><h3>수집한 영상이 없습니다</h3><p>동영상 찾기 탭에서 마음에 드는 영상을<br>📥 영상 수집 버튼으로 저장해보세요!</p></div>`;return;
+  }
+  if(!data.length){
+    el.innerHTML=`<div class="empty-coll"><div class="ico">🔍</div><h3>검색 결과가 없습니다</h3><p>다른 검색어나 필터를 시도해보세요</p></div>`;return;
+  }
+  el.innerHTML=`
+  <div class="twrap" style="margin-top:0;border-radius:0;border-left:none;border-right:none;border-bottom:none">
+    <table>
+      <thead><tr>
+        <th style="width:34px"><input type="checkbox" id="collChkAll" onchange="toggleCollAll(this)"></th>
+        <th>썸네일 · 제목</th>
+        <th onclick="sortColl('views')">조회수 ↕</th>
+        <th onclick="sortColl('subs')">구독자 ↕</th>
+        <th onclick="sortColl('effort')">규모 점수 ↕</th>
+        <th onclick="sortColl('perf')">구독자 대비 조회수 ↕</th>
+        <th onclick="sortColl('expose')">노출 ↕</th>
+        <th>수집일</th>
+        <th onclick="sortColl('date')">게시일 ↕</th>
+        <th>관리</th>
+      </tr></thead>
+      <tbody>${data.map(v=>`
+        <tr data-cid="${esc(v.id)}">
+          <td onclick="event.stopPropagation()"><input type="checkbox" class="cchk" data-id="${esc(v.id)}"></td>
+          <td>
+            <div class="vcell">
+              <div class="vt" onclick="openM(${jsArg(v.id)},'coll',event)">
+                ${v.thumb?`<img class="timg" src="${esc(v.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="tblk" style="display:none">🎬</div>`:`<div class="tblk">🎬</div>`}
+                <span class="dur-tag">${v.dur||'-'}</span>
+              </div>
+              <div><div class="vtitle" onclick="openM(${jsArg(v.id)},'coll',event)">${esc(v.title.length>55?v.title.slice(0,55)+'…':v.title)}</div><div class="vch">${esc(v.channel)}</div></div>
+            </div>
+          </td>
+          <td><span class="num">${fmt(v.views)}</span></td>
+          <td><span class="num">${fmt(v.subs)}</span></td>
+          <td><span class="bd ${bc(v.effort)}">${v.effort||'-'}</span></td>
+          <td><span class="bd ${bc(v.perf)}">${v.perf||'-'}</span></td>
+          <td><span class="bd ${bc(v.expose)}">${v.expose||'-'}</span></td>
+          <td class="dc">${(v.collectedAt||'').slice(0,10)}</td>
+          <td class="dc">${v.date||'-'}</td>
+          <td>
+            <button onclick="removeFromColl(${jsArg(v.id)})" style="padding:3px 8px;border:1.5px solid var(--bdr);border-radius:5px;background:#fff;cursor:pointer;font-size:11px;color:var(--red);font-family:inherit">🗑️</button>
+            <a href="${esc(v.url||'#')}" target="_blank" rel="noopener" style="padding:3px 8px;border:1.5px solid var(--bdr);border-radius:5px;background:#fff;font-size:11px;color:var(--mu);text-decoration:none;display:inline-block;margin-left:3px">▶</a>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+let collSortKey='views', collSortAsc=false;
+function sortColl(k){
+  if(collSortKey===k)collSortAsc=!collSortAsc;else{collSortKey=k;collSortAsc=false;}
+  const o={Great:4,Good:3,Normal:2,Bad:1};
+  collected.sort((a,b)=>{
+    let va=a[k],vb=b[k];
+    if(['perf','expose','effort'].includes(k)){va=o[va]||0;vb=o[vb]||0;}
+    if(typeof va==='string')return collSortAsc?va.localeCompare(vb):vb.localeCompare(va);
+    return collSortAsc?va-vb:vb-va;
+  });
+  renderColl();
+}
+function toggleCollAll(cb){document.querySelectorAll('.cchk').forEach(c=>c.checked=cb.checked);}
+function deleteCollSel(){
+  const ids=Array.from(document.querySelectorAll('.cchk:checked')).map(c=>c.dataset.id);
+  if(!ids.length){toast('삭제할 영상을 선택해주세요.');return;}
+  collected=collected.filter(v=>!ids.includes(v.id));
+  saveCollected();renderColl();toast(`🗑️ ${ids.length}개 삭제`);
+}
+function removeFromColl(id){
+  collected=collected.filter(v=>v.id!==id);
+  saveCollected();renderColl();toast('🗑️ 수집 목록에서 삭제됨');
+}
+function clearColl(){
+  if(!confirm('수집한 영상 전체를 삭제할까요?'))return;
+  collected=[];saveCollected();renderColl();toast('🗑️ 전체 초기화 완료');
+}
+
+/* ════════════════════════════════
+   MODAL
+════════════════════════════════ */
+function openM(id,src,e){
+  if(e)e.stopPropagation();
+  const v=src==='coll'?collected.find(x=>x.id===id):findVideo(id);if(!v)return;
+  curModalId=id;
+  // 버튼 복원 (추천 키워드 모달이 재사용할 때 숨겼을 수 있으므로)
+  document.getElementById('mCollBtn').style.display='';
+  document.getElementById('myt').style.display='';
+  document.getElementById('mdesc').style.maxHeight='100px';
+  document.getElementById('mttl').textContent=v.title;
+  const im=document.getElementById('mimg');im.src=v.thumb||'';im.style.display=v.thumb?'block':'none';
+  document.getElementById('mdesc').textContent=v.desc||'설명 없음';
+  document.getElementById('mgrid').innerHTML=`
+    <div class="mgc"><div class="mgl">👁️ 조회수</div><div class="mgv">${fmt(v.views)}</div></div>
+    <div class="mgc"><div class="mgl">👍 좋아요</div><div class="mgv">${fmt(v.likes)}</div></div>
+    <div class="mgc"><div class="mgl">💬 댓글</div><div class="mgv">${fmt(v.comments)}</div></div>
+    <div class="mgc"><div class="mgl">📡 구독자</div><div class="mgv">${fmt(v.subs)}</div></div>
+    <div class="mgc"><div class="mgl">📊 구독자 대비 조회수</div><div class="mgv"><span class="bd ${bc(v.perf)}">${v.perf}</span></div></div>
+    <div class="mgc"><div class="mgl">📅 게시일</div><div class="mgv" style="font-size:12px">${v.date}</div></div>`;
+  const already=collected.find(c=>c.id===id);
+  const cb=document.getElementById('mCollBtn');
+  cb.textContent=already?'✅ 수집됨':'📥 수집하기';
+  cb.style.background=already?'#6b7280':'';
+  cb.onclick=()=>{if(!already){addToCollected([v]);cb.textContent='✅ 수집됨';cb.style.background='#6b7280';}};
+  document.getElementById('myt').onclick=()=>open(v.url||'#','_blank');
+  document.getElementById('ov').classList.add('open');
+}
+function closeM(){document.getElementById('ov').classList.remove('open');}
+
+/* ════════════════════════════════
+   CSV EXPORT
+════════════════════════════════ */
+/* ════════════════════════════════
+   🤖 AI 트렌드 인사이트 분석 엔진
+════════════════════════════════ */
+function openInsights(){
+  document.getElementById('insightOv').classList.add('open');
+  document.getElementById('insightBody').innerHTML = `
+    <div class="insight-loading">
+      <div class="spinner"></div>
+      <div style="font-size:13px;color:var(--mu)">검색 결과 ${fil.length}개를 분석하고 있습니다...</div>
+    </div>`;
+  document.getElementById('insightSub').textContent = '분석 중...';
+  // 약간의 지연으로 로딩 연출 (실제로는 즉시 계산 가능한 수준의 연산량)
+  setTimeout(()=>renderInsights(), 700);
+}
+function closeInsights(){ document.getElementById('insightOv').classList.remove('open'); }
+
+function renderInsights(){
+  const data = fil;
+  if(!data.length){
+    document.getElementById('insightBody').innerHTML = `<div style="text-align:center;padding:50px;color:var(--mu)">분석할 검색 결과가 없습니다.<br>먼저 검색을 실행해주세요.</div>`;
+    return;
+  }
+  const kw = searchedKeyword || document.getElementById('kwInp')?.value.trim() || '전체';
+  document.getElementById('insightSub').textContent = `"${kw}" · 영상 ${data.length}개 분석 완료`;
+
+  // ── 1. 기본 통계 ──
+  const totalViews = data.reduce((s,v)=>s+v.views,0);
+  const avgViews = Math.round(totalViews/data.length);
+  const greatCnt = data.filter(v=>v.perf==='Great').length;
+  const greatPct = Math.round(greatCnt/data.length*100);
+
+  // ── 2. 쇼츠 vs 롱폼 ──
+  const shorts = data.filter(v=>isShortsVideo(v)===true);
+  const longform = data.filter(v=>isShortsVideo(v)===false);
+  const shortsAvgViews = shorts.length ? Math.round(shorts.reduce((s,v)=>s+v.views,0)/shorts.length) : 0;
+  const longAvgViews = longform.length ? Math.round(longform.reduce((s,v)=>s+v.views,0)/longform.length) : 0;
+  const winner = shortsAvgViews > longAvgViews ? '쇼츠' : '롱폼';
+
+  // ── 3. 채널 규모별 성과 (구독자 대비 조회수 효율) ──
+  const smallCh = data.filter(v=>v.subs>0 && v.subs<100000);
+  const bigCh = data.filter(v=>v.subs>=100000);
+  const smallAvgRatio = smallCh.length ? (smallCh.reduce((s,v)=>s+(v.views/(v.subs||1)),0)/smallCh.length) : 0;
+  const bigAvgRatio = bigCh.length ? (bigCh.reduce((s,v)=>s+(v.views/(v.subs||1)),0)/bigCh.length) : 0;
+
+  // ── 4. 제목 키워드 빈도 분석 ──
+  const stopWords = new Set(['이','그','저','것','수','등','및','를','을','에','의','가','은','는','과','와','로','으로','하는','한','합니다','있는','대한','이런','저런','더','만','도','까지','부터']);
+  const wordFreq = {};
+  data.forEach(v=>{
+    const qTokens = new Set(keywordTokens(kw)); const words = [...new Set(keywordTokens(v.title))].filter(w=>w.length>=2 && !/^\d/.test(w) && !stopWords.has(w) && !keywordStop.has(w) && !qTokens.has(w));
+    words.forEach(w=>{ wordFreq[w] = (wordFreq[w]||0)+1; });
+  });
+  const topWords = Object.entries(wordFreq).sort((a,b)=>b[1]-a[1]).slice(0,12);
+
+  // ── 5. 게시 요일 분석 ──
+  const dayNames = ['일','월','화','수','목','금','토'];
+  const dayCount = [0,0,0,0,0,0,0];
+  const dayViews = [0,0,0,0,0,0,0];
+  data.forEach(v=>{
+    if(v.date && v.date!=='-'){
+      const d = new Date(v.date).getDay();
+      dayCount[d]++; dayViews[d]+=v.views;
+    }
+  });
+  const dayAvg = dayCount.map((c,i)=>c?Math.round(dayViews[i]/c):0);
+  const bestDayIdx = dayAvg.indexOf(Math.max(...dayAvg));
+
+  // ── 6. TOP 5 고효율 영상 (조회수/구독자 비율 = 바이럴 지수) ──
+  const viral = [...data].filter(v=>v.subs>0).sort((a,b)=>(b.views/b.subs)-(a.views/a.subs)).slice(0,5);
+
+  // ── HTML 렌더링 ──
+  let html = '';
+
+  // 핵심 요약 카드
+  html += `
+  <div class="insight-section">
+    <div class="insight-sec-title">📊 핵심 요약</div>
+    <div class="insight-card-grid">
+      <div class="insight-stat-card">
+        <div class="isc-label">평균 조회수</div>
+        <div class="isc-val">${fmtShort(avgViews)}</div>
+      </div>
+      <div class="insight-stat-card">
+        <div class="isc-label">Great 등급 비율</div>
+        <div class="isc-val">${greatPct}%</div>
+      </div>
+      <div class="insight-stat-card">
+        <div class="isc-label">분석 영상 수</div>
+        <div class="isc-val">${data.length}개</div>
+      </div>
+    </div>
+  </div>`;
+
+  // 쇼츠 vs 롱폼
+  html += `
+  <div class="insight-section">
+    <div class="insight-sec-title">🎬 쇼츠 vs 롱폼 성과 비교</div>
+    <div class="insight-msg-box tip">
+      <strong>"${esc(kw)}"</strong> 검색 표본의 평균 비교입니다. 영상 수와 게시 시점이 달라 형식의 우열을 판단할 수 없습니다.<br>
+      · 쇼츠(${shorts.length}개): 평균 ${fmtShort(shortsAvgViews)}회<br>
+      · 롱폼(${longform.length}개): 평균 ${fmtShort(longAvgViews)}회
+    </div>
+  </div>`;
+
+  // 채널 규모 인사이트
+  if(smallCh.length && bigCh.length){
+    const smallBetter = smallAvgRatio > bigAvgRatio;
+    html += `
+    <div class="insight-section">
+      <div class="insight-sec-title">📡 채널 규모별 효율</div>
+      <div class="insight-msg-box">
+        구독자 <strong>10만 미만</strong> 채널의 영상당 평균 조회/구독 비율은 <strong>${smallAvgRatio.toFixed(1)}배</strong>,
+        <strong>10만 이상</strong> 채널은 <strong>${bigAvgRatio.toFixed(1)}배</strong>입니다.<br>
+        표본의 구독자 대비 조회수 비교입니다. 비공개 구독자는 제외하며, 실제 노출 효율이나 성공 가능성을 뜻하지 않습니다.
+      </div>
+    </div>`;
+  }
+
+  // 고효율 키워드
+  if(topWords.length){
+    html += `
+    <div class="insight-section">
+      <div class="insight-sec-title">🔥 제목 속 인기 키워드 TOP 12</div>
+      <div class="insight-tag-list">
+        ${topWords.map(([w,c],i)=>`<span class="insight-tag ${i<3?'hot':''}">${esc(w)} <b>${c}</b></span>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  // 게시 요일
+  if(dayCount.some(c=>c>0)){
+    html += `
+    <div class="insight-section">
+      <div class="insight-sec-title">📅 요일별 평균 조회수</div>
+      <div class="mini-bar-wrap-insight">
+        ${dayNames.map((d,i)=>{
+          const maxA = Math.max(...dayAvg,1);
+          const pct = dayAvg[i]/maxA*100;
+          return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px">
+            <span style="width:20px;color:${i===bestDayIdx?'var(--ac)':'var(--mu)'};font-weight:${i===bestDayIdx?800:400}">${d}</span>
+            <div style="flex:1;background:var(--bg);border-radius:4px;height:8px;overflow:hidden">
+              <div style="height:100%;border-radius:4px;background:${i===bestDayIdx?'var(--ac)':'#cbd5e1'};width:${pct}%"></div>
+            </div>
+            <span style="width:56px;text-align:right;color:var(--mu);font-family:'DM Mono',monospace;font-size:11px">${fmtShort(dayAvg[i])}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="insight-msg-box tip" style="margin-top:10px">
+        💡 <strong>${dayNames[bestDayIdx]}요일</strong>에 게시된 영상의 평균 조회수가 가장 높았습니다. 표본 평균이라 요일이 원인이라고 단정할 수는 없으니 참고용으로만 보세요.
+      </div>
+    </div>`;
+  }
+
+  // 바이럴 TOP 5
+  if(viral.length){
+    html += `
+    <div class="insight-section">
+      <div class="insight-sec-title">🚀 바이럴 지수 TOP 5 (구독자 대비 조회수)</div>
+      ${viral.map((v,i)=>`
+        <div class="insight-video-row">
+          <div class="insight-rank">${i+1}</div>
+          <img class="insight-video-thumb" src="${esc(v.thumb)}" onerror="this.style.display='none'">
+          <div class="insight-video-info">
+            <div class="insight-video-title">${esc(v.title)}</div>
+            <div class="insight-video-meta">${esc(v.channel)} · 조회 ${fmtShort(v.views)} · 구독 ${fmtShort(v.subs)} · <strong style="color:var(--ac)">${(v.views/(v.subs||1)).toFixed(1)}배</strong></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  document.getElementById('insightBody').innerHTML = html;
+}
+
+
+
+/* ════════════════════════════════
+   📊 엑셀(.xlsx) 내보내기 — SheetJS
+════════════════════════════════ */
+function exportExcel(src){
+  if(typeof XLSX==='undefined'){ toast('❌ 엑셀 라이브러리 로딩 실패. 인터넷 연결을 확인해주세요.'); return; }
+  const data=src==='coll'?collected:fil;
+  if(!data.length){toast('내보낼 데이터가 없습니다.');return;}
+
+  // ── 헤더 + 데이터 배열 구성 ──
+  const header = ['⭐','채널','제목','조회수','구독자','좋아요','댓글수','규모 점수','구독자 대비 조회수','좋아요율','영상길이','총영상수','게시일','URL'];
+  const rows = data.map(v=>[
+    isFav(v.id)?'★':'',
+    v.channel, v.title, v.views, v.subs, v.likes, v.comments,
+    v.effort, v.perf, v.expose, v.dur, v.totalVids||'', v.date, v.url
+  ]);
+
+  const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+
+  // ── 열 너비 설정 ──
+  ws['!cols'] = [
+    {wch:4},{wch:20},{wch:50},{wch:12},{wch:12},{wch:10},{wch:9},
+    {wch:9},{wch:9},{wch:10},{wch:10},{wch:10},{wch:12},{wch:44}
+  ];
+
+  // ── 헤더 스타일 (배경색+굵게) ──
+  const range = XLSX.utils.decode_range(ws['!ref']);
+  for(let c=range.s.c; c<=range.e.c; c++){
+    const addr = XLSX.utils.encode_cell({r:0,c});
+    if(!ws[addr]) continue;
+    ws[addr].s = {
+      font:{bold:true,color:{rgb:'FFFFFF'}},
+      fill:{fgColor:{rgb:'00C49A'}},
+      alignment:{horizontal:'center',vertical:'center'}
+    };
+  }
+
+  // ── 데이터 행: 구독자 대비 조회수별 색상 강조 + URL 하이퍼링크 ──
+  for(let r=1; r<=range.e.r; r++){
+    const perfAddr = XLSX.utils.encode_cell({r,c:8}); // 구독자 대비 조회수 컬럼
+    if(ws[perfAddr]){
+      const val = ws[perfAddr].v;
+      const colorMap = {Great:'2563EB',Good:'059669',Normal:'6B7280',Bad:'DC2626'};
+      ws[perfAddr].s = { font:{bold:true,color:{rgb:colorMap[val]||'6B7280'}} };
+    }
+    const urlAddr = XLSX.utils.encode_cell({r,c:13});
+    if(ws[urlAddr] && ws[urlAddr].v){
+      ws[urlAddr].l = { Target: ws[urlAddr].v, Tooltip:'유튜브에서 열기' };
+      ws[urlAddr].s = { font:{color:{rgb:'2563EB'},underline:true} };
+    }
+    const favAddr = XLSX.utils.encode_cell({r,c:0});
+    if(ws[favAddr] && ws[favAddr].v==='★'){
+      ws[favAddr].s = { font:{color:{rgb:'F59E0B'},bold:true}, alignment:{horizontal:'center'} };
+    }
+  }
+
+  // ── 워크북 생성 ──
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, '검색결과');
+
+  // ── 요약 시트 추가 ──
+  const totalViews = data.reduce((s,v)=>s+v.views,0);
+  const avgViews = Math.round(totalViews/data.length);
+  const maxViews = Math.max(...data.map(v=>v.views));
+  const greatCnt = data.filter(v=>v.perf==='Great').length;
+  const summary = [
+    ['유튜브 검색 결과 요약'],
+    [],
+    ['생성일시', new Date().toLocaleString('ko-KR')],
+    ['검색 키워드', document.getElementById('kwInp')?.value || '-'],
+    ['총 영상 수', data.length],
+    ['총 조회수', totalViews],
+    ['평균 조회수', avgViews],
+    ['최고 조회수', maxViews],
+    ['Great 등급 영상 수', greatCnt],
+    ['즐겨찾기 영상 수', data.filter(v=>isFav(v.id)).length],
+  ];
+  const ws2 = XLSX.utils.aoa_to_sheet(summary);
+  ws2['!cols'] = [{wch:20},{wch:30}];
+  if(ws2['A1']) ws2['A1'].s = {font:{bold:true,sz:14,color:{rgb:'00C49A'}}};
+  XLSX.utils.book_append_sheet(wb, ws2, '요약');
+
+  XLSX.writeFile(wb, `유튜브검색_${src}_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('📊 엑셀 파일 다운로드 완료!');
+}
+
+/* ════════════════════════════════
+   UTILS
+════════════════════════════════ */
+function parseDur(iso){
+  if(!iso)return'-';
+  const m=iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if(!m)return'-';
+  const h=+m[1]||0,mn=+m[2]||0,s=+m[3]||0;
+  return h?`${h}:${p2(mn)}:${p2(s)}`:`${mn}:${p2(s)}`;
+}
+function p2(n){return String(n).padStart(2,'0');}
+function durToSec(dur){
+  if(!dur||dur==='-')return -1;
+  const p=dur.split(':').map(Number);
+  if(p.length===3)return p[0]*3600+p[1]*60+p[2];
+  if(p.length===2)return p[0]*60+p[1];
+  return p[0]||0;
+}
+function fmt(n){
+  if(!n&&n!==0)return'-';
+  return Math.round(n).toLocaleString('ko-KR');
+}
+// 통계 배너용 요약 포맷 (억/만 단위 - 배너에서만 사용)
+function fmtShort(n){
+  if(!n&&n!==0)return'-';
+  if(n>=1e8)return(n/1e8).toFixed(1)+'억';
+  if(n>=1e4)return(n/1e4).toFixed(1)+'만';
+  if(n>=1e3)return(n/1e3).toFixed(1)+'K';
+  return n.toLocaleString('ko-KR');
+}
+function bc(s){return s==='Great'?'great':s==='Good'?'good':s==='Bad'?'bad':'normal';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function renderPag(id,cur,total,onPage,onMore,hasMore){
+  const tot=Math.ceil(total/PER);
+  if(tot<=1&&!hasMore){document.getElementById(id).innerHTML='';return;}
+  let h=`<button class="pb" onclick="(${onPage.toString()})(${cur-1})" ${cur<=1?'disabled':''}>‹</button>`;
+  const s=Math.max(1,cur-3),e=Math.min(tot,cur+3);
+  if(s>1)h+=`<button class="pb" onclick="(${onPage.toString()})(1)">1</button><span style="color:var(--lt);padding:0 3px">…</span>`;
+  for(let i=s;i<=e;i++)h+=`<button class="pb ${i===cur?'on':''}" onclick="(${onPage.toString()})(${i})">${i}</button>`;
+  if(e<tot)h+=`<span style="color:var(--lt);padding:0 3px">…</span><button class="pb" onclick="(${onPage.toString()})(${tot})">${tot}</button>`;
+  h+=`<button class="pb" onclick="(${onPage.toString()})(${cur+1})" ${cur>=tot?'disabled':''}>›</button>`;
+  if(hasMore)h+=`<button class="pb pb-more" onclick="(${onMore.toString()})()">+ 더 불러오기 (50개 추가)</button>`;
+  document.getElementById(id).innerHTML=h;
+}
+
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+render();
+/* YouTube Research — 2026-09 upgrade. This file is embedded in the standalone HTML. */
+let searchBusy = false, searchAbort = null, activeSearch = null, searchedKeyword = '';
+let recommendationEvidence = new Map(), recommendationContext = '';
+const channelCache = new Map();
+function safeRead(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    if (value === null || typeof value !== typeof fallback || Array.isArray(value) !== Array.isArray(fallback)) return fallback;
+    return value;
+  } catch { return fallback; }
+}
+function safeWrite(key, value) {
+  try { localStorage.setItem(key, value); return true; }
+  catch { toast('저장 공간이 부족하거나 브라우저 저장이 차단되었습니다. 엑셀로 백업해 주세요.'); return false; }
+}
+// HTML escaping is insufficient inside JavaScript string literals in inline handlers.
+function jsArg(value) { return esc(JSON.stringify(String(value)).replace(/</g, '\\u003c')); }
+function decodeTitle(text) {
+  return String(text || '').replace(/&(amp|quot|apos|lt|gt|#39|#34|#x27);/gi, (_, x) => ({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>','#39':"'",'#34':'"','#x27':"'"})[x.toLowerCase()]);
+}
+function normKeyword(s) { return decodeTitle(s).normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim(); }
+function keywordMatches(title, query) {
+  const t = normKeyword(title), tokens = normKeyword(query).match(/[\p{L}\p{N}]+/gu) || [];
+  return tokens.length > 0 && tokens.every(k => /[가-힣]/.test(k) ? t.replace(/\s/g,'').includes(k) : (t.match(/[\p{L}\p{N}]+/gu)||[]).includes(k));
+}
+const keywordStop = new Set(('이 그 저 것 수 등 및 를 을 에 의 가 은 는 과 와 로 으로 하는 한 합니다 있는 대한 이런 저런 더 만 도 까지 부터 그리고 하지만 그런데 또한 그래서 따라서 그러나 또 하기 하면 해서 해도 했던 하면서 없는 이렇게 저렇게 되는 되기 되면 해주는 알려주는 보여주는 만드는 만들기 알아보기 살펴보기 가장 매우 너무 진짜 정말 완전 완전히 쉽게 빠르게 간단히 제대로 놀라운 최고의 최고로 효과적인 과학적 신기한 충격 경악 반전 대박 레전드 역대급 이번 지난 올해 작년 내년 오늘 어제 드디어 마침내 이제 항상 절대 결국 마지막 처음 이것 저것 그것 우리 나의 제가 여러분 모든 각종 같은 다른 새로운 여러 다양한 가지 개월 번째 일째 주차 단계 공개 소개 정리 설명 공략 정복 유튜브 youtube 구독 좋아요 댓글 알림 영상 동영상 편 화 회차 ep part 파트 vol vlog 브이로그 vlogger 채널 후기 시청 보기 feat ft with vs and the of in a an x shorts short 쇼츠 ㅋㅋ ㅎㅎ ㄷㄷ 단독 최초 독점 방법 입니다 됩니다 해요 해보세요 해보자 나오는 먹으면 먹는 먹고 보면 보는 보고 되는 않는 않는다면 이렇게하세요 진실 이유').split(/\s+/));
+function keywordTokens(title) {
+  return normKeyword(title).replace(/https?:\/\/\S+/g,' ').match(/[\p{L}\p{N}]+/gu)?.map(w => {
+    // Strip only unambiguous long particles; preserve lexical endings (파스타, 라면, 요리).
+    if (/[가-힣]/.test(w) && w.length >= 5) w = w.replace(/(?:에서는|으로는|에서도|이라도|에서|으로|까지|부터|처럼)$/,'');
+    return w;
+  }) || [];
+}
+function buildKeywordEvidence(query, videos) {
+  const unique = new Map();
+  for (const [index, value] of videos.entries()) {
+    const v = typeof value === 'string' ? {title:value,id:String(index),channelId:String(index)} : value;
+    const title = normKeyword(v.title);
+    if (!unique.has(title) && keywordMatches(title, query)) unique.set(title,v);
+  }
+  const docs = [...unique.values()], candidates = new Map(), queryNorm = normKeyword(query), qCompact = queryNorm.replace(/\s/g,'');
+  for (const v of docs) {
+    const words = keywordTokens(v.title), inDoc = new Set();
+    for (let n=1;n<=3;n++) for(let i=0;i<=words.length-n;i++) {
+      const chunk = words.slice(i,i+n), phrase = chunk.join(' '), compact = phrase.replace(/\s/g,'');
+      if (compact === qCompact || phrase.length > 36 || chunk.some(w => keywordStop.has(w) || /^\d/.test(w) || w.length < 2 || /(?:합니다|됩니다|하세요|했어요|있어요|없어요|는데|는다|었다|습니다|해요)$/.test(w))) continue;
+      if (qCompact.includes(compact)) continue;
+      inDoc.add(phrase);
+    }
+    for (const phrase of inDoc) {
+      if (!candidates.has(phrase)) candidates.set(phrase,{keyword:phrase,docs:[],channels:new Set(),direct:keywordMatches(phrase,query)});
+      const c=candidates.get(phrase); c.docs.push(v); c.channels.add(v.channelId || v.channel || v.id);
+    }
+  }
+  const ranked = [...candidates.values()].filter(c => c.docs.length >= 2 && c.channels.size >= 2).map(c => ({...c,score:c.docs.length * Math.min(c.channels.size,4) * (c.direct?1.4:1) * (1+Math.min(c.keyword.split(' ').length-1,2)*.18)})).sort((a,b)=>b.score-a.score || b.keyword.length-a.keyword.length || a.keyword.localeCompare(b.keyword));
+  const selected=[];
+  for (const c of ranked) {
+    const compact=c.keyword.replace(/\s/g,'');
+    if(selected.some(x => (x.direct?x.keyword:`${query} ${x.keyword}`).replace(/\s/g,'')===(c.direct?c.keyword:`${query} ${c.keyword}`).replace(/\s/g,'') || x.keyword.replace(/\s/g,'')===compact || (x.keyword.includes(c.keyword) && x.docs.length >= c.docs.length*.8))) continue;
+    selected.push(c); if(selected.length>=24) break;
+  }
+  return {query,matched:docs.length,total:videos.length,items:selected};
+}
+function extractKeywordsFromTitles(kw,titles) { return buildKeywordEvidence(kw,titles).items.map(c=>c.keyword); }
+function triggerRecKeywords(kw) {
+  const report=buildKeywordEvidence(kw,all);
+  recommendationEvidence.set(normKeyword(kw),report);
+  recommendationContext=kw;
+  aiRecCache[kw]=report.items.map(c=>c.keyword);
+  render();
+}
+function genRecommendKws(kw) { return recommendationEvidence.get(normKeyword(kw))?.items.map(c=>c.keyword) || []; }
+function recommendationTag(c,query) {
+  const search = c.direct ? c.keyword : `${query} ${c.keyword}`;
+  return `<button class="rec-tag" data-recommend-query="${esc(search)}" title="${esc(search)} 검색 · ${c.docs.length}개 영상 / ${c.channels.size}개 채널"><span class="plus">+</span>${esc(c.keyword)} <small>${c.docs.length}개 영상</small></button>`;
+}
+function buildBannerDiv() {
+  const kw=searchedKeyword || recommendationContext;
+  if(!kw) return '';
+  const report=recommendationEvidence.get(normKeyword(kw));
+  if(!report) return '';
+  return `<div class="kw-banner"><div class="kw-banner-left"><div class="kw-banner-title">💡 ${esc(kw)} · 근거 기반 연관 키워드</div><div class="kw-banner-sub">${DEMO?'데모 자료 · ':''}검색어가 제목에 포함된 ${report.matched}개 영상 분석 · 2개 이상 채널에서 반복된 표현만 추천</div><div class="kw-banner-tags">${report.items.length?report.items.slice(0,5).map(c=>recommendationTag(c,kw)).join(''):'아직 반복 근거가 충분하지 않습니다. 더 불러오기로 표본을 늘려 주세요.'}</div></div>${report.items.length?`<button class="kw-banner-btn" data-show-recommend="${esc(kw)}">추천 근거 보기 (${report.items.length}개) →</button>`:''}</div>`;
+}
+function buildBannerRow() { const banner=buildBannerDiv();return banner?`<tr><td colspan="11" style="padding:0">${banner}</td></tr>`:''; }
+function openRecModal(kw,count=24) {
+  const report=recommendationEvidence.get(normKeyword(kw));
+  document.getElementById('mCollBtn').style.display='none';
+  document.getElementById('myt').style.display='none';
+  document.getElementById('mimg').style.display='none';
+  document.getElementById('mttl').textContent='💡 추천 키워드와 근거';
+  document.getElementById('mgrid').innerHTML='';
+  const body=document.getElementById('mdesc');body.style.maxHeight='60vh';
+  body.innerHTML=`<p style="margin-bottom:16px">${esc(kw)} · ${report?.matched||0}개 관련 영상. 검색량이나 향후 유행을 예측한 값은 아닙니다.</p>`+(report?.items||[]).map(c=>`<section class="evidence-card">${recommendationTag(c,kw)}<span> ${c.channels.size}개 채널에서 확인</span><details><summary>근거 영상 ${c.docs.length}개</summary>${c.docs.slice(0,10).map(v=>`<div style="margin:8px 0"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a> <small>${esc(v.channel||'')}</small></div>`).join('')}</details></section>`).join('');
+  document.getElementById('ov').classList.add('open');
+}
+document.addEventListener('click',e=>{
+  const rec=e.target.closest('[data-recommend-query]');
+  if(rec){closeM();searchRecommend(rec.dataset.recommendQuery);return;}
+  const detail=e.target.closest('[data-show-recommend]');
+  if(detail) openRecModal(detail.dataset.showRecommend);
+});
+async function ytFetch(url, signal) {
+  const controller=new AbortController();
+  const abort=()=>controller.abort();
+  if(signal?.aborted)controller.abort();else signal?.addEventListener('abort',abort,{once:true});
+  const timer=setTimeout(()=>controller.abort(),25000);
+  if(isSearchCall(url)) countSearchCall();
+  try {
+    const response=await fetch(url,{signal:controller.signal});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){ const err=new Error(apiErrorMessage(response.status,data)); err.apiStatus=response.status; throw err; }
+    return data;
+  } catch(e) {
+    if(e.name==='AbortError' && !signal?.aborted)throw new Error('요청 시간이 초과되었습니다. 다시 시도해 주세요.');
+    throw e;
+  } finally {clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+}
+async function getVStats(ids, signal) {
+  const map={};
+  for(let i=0;i<ids.length;i+=50){
+    const d=await ytFetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails,status,player&maxHeight=720&id=${ids.slice(i,i+50).join(',')}&key=${encodeURIComponent(KEY)}`,signal);
+    d.items?.forEach(v=>map[v.id]={...v.statistics,duration:v.contentDetails?.duration,license:v.status?.license,embedW:Number(v.player?.embedWidth)||null,embedH:Number(v.player?.embedHeight)||null});
+  }
+  return map;
+}
+async function getCStats(ids, signal) {
+  const map={}, missing=[];
+  for(const id of ids){const cached=channelCache.get(id);if(cached && Date.now()-cached.at<300000)map[id]=cached.data;else missing.push(id);}
+  for(let i=0;i<missing.length;i+=50){
+    const d=await ytFetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics,snippet&id=${missing.slice(i,i+50).join(',')}&key=${encodeURIComponent(KEY)}`,signal);
+    d.items?.forEach(c=>{const data={...c.statistics,title:c.snippet?.title,thumb:c.snippet?.thumbnails?.default?.url};map[c.id]=data;channelCache.set(c.id,{at:Date.now(),data});});
+  }
+  return map;
+}
+function makeVideo(it,vs,cs) {
+  const id=it.id.videoId,sn=it.snippet,v=vs[id],c=cs[sn.channelId];
+  if(!v || v.viewCount===undefined)return null;
+  const views=Number(v.viewCount),likes=v.likeCount===undefined?null:Number(v.likeCount),subs=!c || c.hiddenSubscriberCount || c.subscriberCount===undefined?null:Number(c.subscriberCount);
+  const duration=parseDur(v.duration);
+  return {id,title:decodeTitle(sn.title),channel:decodeTitle(sn.channelTitle),channelId:sn.channelId,thumb:sn.thumbnails?.medium?.url||'',views,likes,comments:v.commentCount===undefined?null:Number(v.commentCount),subs,totalVids:c?.videoCount===undefined?null:Number(c.videoCount),dur:duration,durSec:v.duration?durToSec(duration):null,date:(sn.publishedAt||'').slice(0,10),perf:calcP(views,subs),expose:calcE(views,likes),effort:calcF(views,subs,likes),url:`https://www.youtube.com/watch?v=${id}`,desc:sn.description||'',cc:v.license==='creativeCommon',license:v.license||'unknown',vertical:v.embedW&&v.embedH?v.embedH>v.embedW:null};
+}
+async function doSearch(more=false) {
+  if(searchBusy)return;
+  const kw=document.getElementById('kwInp').value.trim();
+  if(!kw){toast('검색어를 입력해 주세요.');return;}
+  if(DEMO){searchedKeyword=kw;filt();updStats();addKwHistory(kw,fil.length);triggerRecKeywords(kw);return;}
+  if(!KEY){toast('먼저 YouTube API 키를 입력해 주세요.');return;}
+  if(more && (!activeSearch || activeSearch.kw!==kw || activeSearch.region!==curLang.region || activeSearch.lang!==curLang.lang)){toast('검색어나 국가가 바뀌었습니다. 검색 버튼으로 새로 검색해 주세요.');return;}
+  if(more && !nxt)return;
+  if(!more){
+    const pages=Number(document.getElementById('searchSize').value)/50, left=searchesLeft();
+    if(pages>left && typeof confirm==='function' && !confirm(`오늘 남은 검색이 약 ${left}회인데, 이번 검색은 ${pages}회를 씁니다 (50개 = 1회).\n중간에 한도에 걸릴 수 있습니다. 그래도 검색할까요?`))return;
+  }
+  const previous={all,fil,nxt,activeSearch,searchedKeyword};
+  if(!more){activeSearch={kw,region:curLang.region,lang:curLang.lang,order:document.getElementById('searchOrder').value};all=[];fil=[];nxt='';pg=1;searchedKeyword=kw;recommendationContext='';recommendationEvidence.clear();}
+  if(!more && favOnlyMode){favOnlyMode=false;const fb=document.getElementById('favOnlyBtn');fb.classList.remove('active-fav');fb.textContent='⭐ 즐겨찾기만 보기';}
+  searchBusy=true;searchAbort=new AbortController();
+  const btn=document.getElementById('sbtn'),stop=document.getElementById('stopSearch');btn.disabled=true;stop.hidden=false;
+  const target=more?1:Number(document.getElementById('searchSize').value)/50;
+  let committed=0;
+  try {
+    for(let page=0;page<target;page++){
+      btn.textContent=`⏳ ${page+1}/${target} 페이지`;
+      const params=new URLSearchParams({part:'snippet',type:'video',q:activeSearch.kw,maxResults:'50',order:activeSearch.order,key:KEY,regionCode:activeSearch.region,relevanceLanguage:activeSearch.lang});
+      if(nxt)params.set('pageToken',nxt);
+      const result=await ytFetch('https://www.googleapis.com/youtube/v3/search?'+params,searchAbort.signal);
+      const seen=new Set(all.map(v=>v.id));
+      const items=(result.items||[]).filter(i=>{const id=i.id?.videoId;if(!id||seen.has(id))return false;seen.add(id);return true;});
+      const [vs,cs]=await Promise.all([getVStats(items.map(i=>i.id.videoId),searchAbort.signal),getCStats([...new Set(items.map(i=>i.snippet.channelId))],searchAbort.signal)]);
+      if(searchAbort.signal.aborted)throw new DOMException('Stopped','AbortError');
+      const videos=items.map(it=>makeVideo(it,vs,cs)).filter(Boolean);
+      all=[...all,...videos];nxt=result.nextPageToken||'';committed++;filt();updStats();triggerRecKeywords(kw);
+      document.getElementById('statsWrap').style.display='flex';
+      if(videos.length<items.length)toast('삭제·비공개 등 통계를 확인할 수 없는 영상은 제외했습니다.');
+      if(!nxt)break;
+    }
+    addKwHistory(kw,all.length);renderKwHist();toast(`✅ ${all.length}개 영상 · ${committed}페이지 검색 완료`);
+  }catch(e){
+    if(!more && !committed){({all,fil,nxt,activeSearch,searchedKeyword}=previous);if(searchedKeyword)triggerRecKeywords(searchedKeyword);}
+    toast(e.name==='AbortError'?'검색을 중단했습니다. 완료된 결과는 유지합니다.':e.message);
+    filt();
+  }finally{searchBusy=false;searchAbort=null;btn.disabled=false;btn.textContent='🔍 검색';stop.hidden=true;updStats();render();}
+}
+// '최신 영상 기준'으로 검색하면 목록도 최신순으로 (조회수 기준도 동일)
+function syncSortWithOrder(order){const k={date:'date',viewCount:'views'}[order];if(!k)return;document.getElementById('srtSel').value=k;sk=k;sa=false;}
+function stopSearch(){searchAbort?.abort();}
+// 쇼츠 판별: YouTube 쇼츠는 최대 3분 세로 영상.
+// 화면 비율(세로)을 알 수 있으면 [3분 이하 + 세로]로, 모르면 [1분 이하]로 추정합니다.
+function isShortsVideo(v){
+  if(!v || v.durSec==null || v.durSec<0) return null;
+  if(v.durSec>180) return false;
+  if(v.vertical===true) return true;
+  if(v.vertical===false) return false;
+  return v.durSec<=60;
+}
+function filt(){let list=favOnlyMode?favoriteVideos():DEMO&&searchedKeyword?all.filter(v=>keywordMatches(v.title,searchedKeyword)):all.slice();if(advF.active)list=applyAdvFiltToList(list);fil=list;sort(true);updateActiveFilterBar();}
+function hl(t){return esc(t);}
+function calcP(v,s){if(s===null||s===undefined||!s)return '미확인';const r=v/s;return r>=2?'Great':r>=.3?'Good':r>=.05?'Normal':'Bad';}
+function calcE(v,l){if(l===null||l===undefined||!v)return '미확인';const r=l/v;return r>=.04?'Great':r>=.015?'Good':r>=.004?'Normal':'Bad';}
+function calcF(v,s,l){if(s===null||s===undefined||l===null||l===undefined)return '미확인';const sc=(v/1e6)*.5+(s/1e6)*.3+(l/1e4)*.2;return sc>=3?'Great':sc>=1?'Good':sc>=.2?'Normal':'Bad';}
+const oldFmt=fmt,oldFmtShort=fmtShort;
+fmt=function(n){return n===null||n===undefined?'미확인':oldFmt(n);};
+fmtShort=function(n){return n===null||n===undefined?'미확인':oldFmtShort(n);};
+function csvCell(value){let t=String(value??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
+function exportCSV(src){
+  const data=src==='coll'?collected:fil;if(!data.length){toast('내보낼 데이터가 없습니다.');return;}
+  const rows=[['채널','제목','조회수','구독자','좋아요','댓글','규모 점수','구독자 대비 조회수','좋아요율 등급','길이','게시일','URL'],...data.map(v=>[v.channel,v.title,v.views,v.subs,v.likes,v.comments,v.effort,v.perf,v.expose,v.dur,v.date,v.url])];
+  const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`youtube_${src}_${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('📥 CSV 다운로드 완료');
+}
+let alertChecking=false;
+async function checkNewVideos(){
+  if(DEMO||!KEY||alertChecking)return;
+  const watch=kwHistory.filter(h=>h.pinned).slice(0,ALERT_MAX_KW).map(h=>h.kw);
+  if(!watch.length)return;
+  alertChecking=true;
+  safeWrite('vt_alert_ran',String(Date.now()));
+  try{for(const kw of watch){
+    const scope=`${curLang.region}:${curLang.lang}:${kw}`,before=new Date().toISOString();
+    const after=alertLastCheck[scope]?.after||new Date(Date.now()-86400000).toISOString();
+    try{
+      const data=await ytFetch('https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'video',q:kw,maxResults:'50',order:'date',publishedAfter:after,publishedBefore:before,key:KEY,regionCode:curLang.region,relevanceLanguage:curLang.lang}));
+      const fresh=(data.items||[]).filter(it=>it.id?.videoId&&!alerts.some(a=>a.videoId===it.id.videoId)).map(it=>({id:Date.now()+Math.random(),kw,videoId:it.id.videoId,title:decodeTitle(it.snippet.title),channel:decodeTitle(it.snippet.channelTitle),url:`https://www.youtube.com/watch?v=${it.id.videoId}`,time:new Date().toISOString()}));
+      alerts.unshift(...fresh);
+      alertLastCheck[scope]={after:new Date(Date.parse(before)-1000).toISOString()};
+      if(fresh.length && typeof Notification!=='undefined' && Notification.permission==='granted') new Notification(`"${kw}" 새 영상 ${fresh.length}개`,{body:fresh[0].title});
+    }catch(e){toast('신규 영상 확인 실패: '+e.message);if(e.apiStatus)break;}
+  }
+  alerts=alerts.slice(0,200);safeWrite('vt_alerts',JSON.stringify(alerts));safeWrite('vt_alert_lastcheck',JSON.stringify(alertLastCheck));renderAlerts();
+  }finally{alertChecking=false;}
+}
+const baseLoadDemo=loadDemo;
+loadDemo=function(){
+  baseLoadDemo();
+  const samples=['토마토 파스타 소스 레시피','토마토 파스타 소스 만들기','토마토 파스타 소스 비율','토마토 파스타 레시피 기본','토마토 파스타 레시피 간단','토마토 파스타 올리브오일 활용','토마토 파스타 올리브오일 풍미','항암 음식과 건강 정보','라면 맛있게 끓이기'];
+  all=samples.map((title,i)=>({...all[i%all.length],views:(i+1)*12345,likes:(i+1)*321,subs:(i+1)*5000,date:'2026-09-'+String(i+1).padStart(2,'0'),id:'demo'+i,title,channel:'예시 요리 채널 '+(i%4+1),channelId:'example'+(i%4),cc:false,license:'unknown',url:'https://www.youtube.com',thumb:''}));
+  all=all.filter(v=>keywordMatches(v.title,'토마토 파스타'));
+  all.forEach(v=>{v.perf=calcP(v.views,v.subs);v.expose=calcE(v.views,v.likes);v.effort=calcF(v.views,v.subs,v.likes);});
+  document.getElementById('kwInp').value='토마토 파스타';searchedKeyword='토마토 파스타';filt();updStats();triggerRecKeywords(searchedKeyword);
+};
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.getElementById('sbtn');
+  btn.insertAdjacentHTML('afterend','<button class="lbtn" id="stopSearch" hidden onclick="stopSearch()">중단</button><select id="searchSize" class="srt" aria-label="검색 수량"><option value="50">빠른 검색 · 50개</option><option value="100" selected>기본 검색 · 100개</option><option value="200">넓게 검색 · 200개</option></select><select id="searchOrder" class="srt" aria-label="검색 기준" onchange="syncSortWithOrder(this.value)"><option value="relevance">관련성 기준</option><option value="date">최신 영상 기준</option><option value="viewCount">조회수 기준</option></select>');
+  document.querySelector('.sbar').insertAdjacentHTML('afterend','<div class="metric-note">구독자 대비 조회수·좋아요율·규모 점수는 공개 통계로 계산한 참고 등급입니다. 실제 노출확률이나 미래 성장을 의미하지 않습니다. CC는 확인된 라이선스만 표시합니다.</div>');
+});
+
+
+document.addEventListener('click',e=>{const button=e.target.closest('[data-collect-video]');if(button){try{addToCollected([JSON.parse(button.dataset.collectVideo)]);}catch{toast('수집 정보를 읽을 수 없습니다.');}}});
+
+async function searchChannels(){
+  if(DEMO){renderChGrid();return;}
+  const kw=document.getElementById('chKwInp').value.trim();if(!kw){toast('채널 검색어를 입력해 주세요.');return;}
+  const btn=document.getElementById('chBtn');if(btn.disabled)return;btn.disabled=true;
+  try{
+    const sr=await ytFetch('https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'channel',q:kw,maxResults:'24',key:KEY,regionCode:curLang.region,relevanceLanguage:curLang.lang}));
+    const items=sr.items||[],stats=await getCStats(items.map(i=>i.snippet.channelId));
+    allCh=items.filter(i=>stats[i.snippet.channelId]).map(it=>{const sn=it.snippet,st=stats[sn.channelId];return {id:sn.channelId,name:decodeTitle(sn.channelTitle||sn.title),subs:st.hiddenSubscriberCount||st.subscriberCount===undefined?null:Number(st.subscriberCount),vids:Number(st.videoCount),views:Number(st.viewCount),thumb:sn.thumbnails?.medium?.url||'',desc:sn.description||''};});
+    filterCh();toast(`${allCh.length}개 채널 검색 완료`);
+  }catch(e){toast(e.message);}finally{btn.disabled=false;}
+}
+async function analyzeChannel(){
+  if(DEMO){renderDemoAnalysis();return;}
+  const input=document.getElementById('anaInp').value.trim(),btn=document.getElementById('anaBtn');
+  if(!input){toast('채널 ID, URL 또는 @핸들을 입력해 주세요.');return;}if(btn.disabled)return;
+  btn.disabled=true;btn.textContent='⏳ 분석 중...';
+  try{
+    const part='snippet,statistics,contentDetails';let id=input,handle='';
+    if(/^https?:\/\//i.test(input)){
+      const url=new URL(input);if(!/(^|\.)youtube\.com$/.test(url.hostname))throw new Error('YouTube 채널 URL을 입력해 주세요.');
+      const parts=url.pathname.split('/').filter(Boolean);
+      if(parts[0]==='channel')id=parts[1]||'';else if(parts[0]?.startsWith('@'))handle=decodeURIComponent(parts[0]);
+    }else if(input.startsWith('@'))handle=input;
+    let channel;
+    if(handle || /^UC[\w-]{22}$/.test(id)){
+      const params=new URLSearchParams({part,key:KEY});params.set(handle?'forHandle':'id',handle||id);
+      const data=await ytFetch('https://www.googleapis.com/youtube/v3/channels?'+params);channel=data.items?.[0];
+    }else{
+      const search=await ytFetch('https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'channel',q:input,maxResults:'1',key:KEY}));
+      id=search.items?.[0]?.snippet.channelId;
+      if(id){const data=await ytFetch('https://www.googleapis.com/youtube/v3/channels?'+new URLSearchParams({part,id,key:KEY}));channel=data.items?.[0];}
+    }
+    if(!channel)throw new Error('채널을 찾을 수 없습니다. @핸들 또는 채널 ID를 확인해 주세요.');
+    await renderAnalysis(channel);
+  }catch(e){document.getElementById('anaContent').textContent=e.message;toast(e.message);}
+  finally{btn.disabled=false;btn.textContent='📊 분석 시작';}
+}
+async function renderAnalysis(ch){
+  const sn=ch.snippet||{},st=ch.statistics||{},subs=st.hiddenSubscriberCount||st.subscriberCount===undefined?null:Number(st.subscriberCount),vids=Number(st.videoCount||0),totalViews=Number(st.viewCount||0);
+  let recent=[];
+  if(ch.contentDetails?.relatedPlaylists?.uploads){
+    const d=await ytFetch('https://www.googleapis.com/youtube/v3/playlistItems?'+new URLSearchParams({part:'snippet,contentDetails',playlistId:ch.contentDetails.relatedPlaylists.uploads,maxResults:'30',key:KEY}));
+    const items=(d.items||[]).filter(i=>i.contentDetails?.videoId),vs=await getVStats(items.map(i=>i.contentDetails.videoId));
+    const cs={[ch.id]:st};
+    recent=items.map(it=>makeVideo({id:{videoId:it.contentDetails.videoId},snippet:{...it.snippet,channelId:ch.id,channelTitle:sn.title,publishedAt:it.contentDetails.videoPublishedAt||it.snippet.publishedAt}},vs,cs)).filter(Boolean);
+  }
+  buildAnalysisUI(sn,st,subs,vids,totalViews,recent);
+}
+async function searchHotCat(keyword,publishedAfter){
+  const sr=await ytFetch('https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'video',q:keyword,maxResults:'20',key:KEY,regionCode:curLang.region,relevanceLanguage:curLang.lang,publishedAfter,order:'viewCount'}));
+  const items=(sr.items||[]).filter(i=>i.id?.videoId),[vs,cs]=await Promise.all([getVStats(items.map(i=>i.id.videoId)),getCStats([...new Set(items.map(i=>i.snippet.channelId))])]);
+  return items.map(it=>makeVideo(it,vs,cs)).filter(v=>v&&v.views>=50000);
+}
+
+/* ════════════════════════════════
+   2026-11 최종 개선: API 사용량 · 키 확인 · 오류 안내 · 단축키
+════════════════════════════════ */
+const SEARCH_DAILY = 100; // 2026-06-01부터 search.list는 별도 한도(기본 하루 100회, 1페이지=1회)
+// YouTube 할당량은 미국 태평양 시간 자정에 초기화됩니다.
+function quotaDay(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()); }catch{ return new Date().toISOString().slice(0,10); } }
+function isSearchCall(url){ try{ return new URL(url).pathname.endsWith('/search'); }catch{ return false; } }
+function searchesToday(){ const q=safeRead('vt_quota',{}); return q.day===quotaDay() ? Number(q.search)||0 : 0; }
+function searchesLeft(){ return Math.max(0,SEARCH_DAILY-searchesToday()); }
+function countSearchCall(){
+  safeWrite('vt_quota',JSON.stringify({day:quotaDay(),search:searchesToday()+1}));
+  updateQuotaPill();
+}
+function updateQuotaPill(){
+  const el=document.getElementById('quotaPill'); if(!el) return;
+  const used=searchesToday();
+  el.textContent=`🔍 오늘 검색 약 ${used} / ${SEARCH_DAILY}회`;
+  el.className='pill quota-pill'+(used>=SEARCH_DAILY*0.9?' danger':used>=SEARCH_DAILY*0.7?' warn':'');
+}
+function apiErrorMessage(status,data){
+  const err=data?.error||{}, reason=err.errors?.[0]?.reason||err.details?.find?.(d=>d.reason)?.reason||'', msg=String(err.message||'');
+  if(/quotaExceeded|dailyLimitExceeded/.test(reason)) return '오늘 YouTube 사용 한도를 다 썼습니다 (검색은 기본 하루 100회). 한국 시간 오후 4~5시쯤 다시 쓸 수 있습니다.';
+  if(/rateLimitExceeded|userRateLimitExceeded/.test(reason)) return '요청이 너무 빠르게 몰렸습니다. 잠시 후 다시 시도해 주세요.';
+  if(reason==='keyInvalid'||/API key not valid|API_KEY_INVALID/i.test(msg+reason)) return 'API 키가 올바르지 않습니다. 키를 다시 복사해서 붙여넣어 주세요 (앞뒤 공백 확인).';
+  if(/accessNotConfigured|SERVICE_DISABLED/.test(reason)||/has not been used|is disabled/i.test(msg)) return '이 키의 프로젝트에서 "YouTube Data API v3"가 사용 설정되어 있지 않습니다. Google Cloud 콘솔 → API 및 서비스 → 라이브러리에서 사용 설정해 주세요.';
+  if(/ipRefererBlocked|API_KEY_HTTP_REFERRER_BLOCKED|API_KEY_SERVICE_BLOCKED|forbidden/.test(reason)) return 'API 키에 사용 제한(웹사이트/IP/API 제한)이 걸려 있어 차단되었습니다. 콘솔의 키 설정에서 제한을 확인해 주세요.';
+  if(status===400) return `잘못된 요청입니다 (400). 검색어나 채널 주소를 확인해 주세요.`;
+  if(status>=500) return `YouTube 서버가 잠시 응답하지 않습니다 (${status}). 잠시 후 다시 시도해 주세요.`;
+  return `YouTube 요청 실패 (${status}). 키 제한·API 사용 설정·인터넷 연결을 확인해 주세요.`;
+}
+// 시작 전에 가벼운 요청 1번으로(검색 횟수 안 씀) 키가 실제로 동작하는지 확인
+async function validateApiKey(key){
+  const url='https://www.googleapis.com/youtube/v3/i18nRegions?'+new URLSearchParams({part:'snippet',hl:'ko',key});
+  let res, data={};
+  try{ res=await fetch(url); data=await res.json().catch(()=>({})); }
+  catch{ throw new Error('인터넷 연결을 확인해 주세요.'); }
+  if(!res.ok) throw new Error(apiErrorMessage(res.status,data));
+  return true;
+}
+// 단축키: "/" 검색창 이동, Esc 열린 창 닫기
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase(), typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
+  if(e.key==='/' && !typing){
+    const inp=document.getElementById('kwInp');
+    if(inp && document.getElementById('app')?.style.display==='block'){ e.preventDefault(); goTab(0); inp.focus(); inp.select(); }
+  }
+  if(e.key==='Escape'){
+    document.getElementById('ov')?.classList.remove('open');
+    document.getElementById('insightOv')?.classList.remove('open');
+    document.getElementById('advOv')?.classList.remove('open');
+    const ap=document.getElementById('alertPanel'); if(ap) ap.style.display='none';
+    if(typeof closeLangMenu==='function' && document.getElementById('langMenu')?.style.display!=='none') closeLangMenu();
+  }
+});
+document.addEventListener('DOMContentLoaded',updateQuotaPill);
+
+
+
+/* ════════════════════════════════
+   🌐 키워드 번역기 (무료 번역 · API 키 불필요)
+════════════════════════════════ */
+// 번역 언어 → 그 언어로 검색할 대표 나라(LANG_LIST의 region)
+const TRANS_LANGS = [
+  {code:'en', gt:'en',    mm:'en',    name:'영어',          region:'US', main:true},
+  {code:'ja', gt:'ja',    mm:'ja',    name:'일본어',        region:'JP', main:true},
+  {code:'zh-Hans', gt:'zh-CN', mm:'zh-CN', name:'중국어 (간체)', region:'CN', main:true},
+  {code:'zh-Hant', gt:'zh-TW', mm:'zh-TW', name:'중국어 (번체·대만)', region:'TW', main:true},
+  {code:'es', gt:'es',    mm:'es',    name:'스페인어',      region:'ES', main:true},
+  {code:'vi', gt:'vi',    mm:'vi',    name:'베트남어',      region:'VN', main:true},
+  {code:'fr', gt:'fr',    mm:'fr',    name:'프랑스어',      region:'FR'},
+  {code:'de', gt:'de',    mm:'de',    name:'독일어',        region:'DE'},
+  {code:'pt', gt:'pt',    mm:'pt-BR', name:'포르투갈어',    region:'BR'},
+  {code:'it', gt:'it',    mm:'it',    name:'이탈리아어',    region:'IT'},
+  {code:'ru', gt:'ru',    mm:'ru',    name:'러시아어',      region:'RU'},
+  {code:'th', gt:'th',    mm:'th',    name:'태국어',        region:'TH'},
+  {code:'id', gt:'id',    mm:'id',    name:'인도네시아어',  region:'ID'},
+  {code:'nl', gt:'nl',    mm:'nl',    name:'네덜란드어',    region:'NL'},
+  {code:'ar', gt:'ar',    mm:'ar',    name:'아랍어',        region:'SA'},
+];
+let transResults = {};   // code → {text, state:'idle'|'loading'|'ok'|'fail'}
+let transSource = '';
+let transRunId = 0;
+
+function openTranslator(){
+  const kw=document.getElementById('kwInp')?.value.trim()||'';
+  const inp=document.getElementById('transInp');
+  if(kw && /[가-힣]/.test(kw) && kw!==transSource) inp.value=kw;
+  document.getElementById('transOv').classList.add('open');
+  renderTransRows();
+  setTimeout(()=>{inp.focus();inp.select();},50);
+  if(inp.value.trim() && inp.value.trim()!==transSource) runTranslate();
+}
+function transAltHtml(code){
+  const alts=transResults[code]?.alts||[];
+  if(!alts.length) return '';
+  return '<span class="trans-alt-label">다른 뜻:</span>'+alts.map(a=>`<button class="trans-alt" onclick="pickTransAlt(${jsArg(code)},${jsArg(a)})">${esc(a)}</button>`).join('');
+}
+function pickTransAlt(code,word){
+  const el=document.getElementById('tr-'+code); if(el) el.value=word;
+  const r=transResults[code]; if(r){ const old=r.text; r.text=word; r.alts=[old,...(r.alts||[]).filter(a=>a!==word)].filter(Boolean); }
+  const ab=document.getElementById('ta-'+code); if(ab) ab.innerHTML=transAltHtml(code);
+  toast(`"${word}"(으)로 바꿨습니다.`);
+}
+function closeTranslator(){ document.getElementById('transOv').classList.remove('open'); }
+function visibleTransLangs(){ return document.getElementById('transAll')?.checked ? TRANS_LANGS : TRANS_LANGS.filter(l=>l.main); }
+
+function renderTransRows(){
+  const box=document.getElementById('transRows'); if(!box) return;
+  if(!transSource){ box.innerHTML='<div style="text-align:center;padding:26px;color:var(--lt);font-size:13px">위 칸에 한국어 키워드를 넣고 <b>번역하기</b>를 누르세요.</div>'; return; }
+  box.innerHTML=visibleTransLangs().map(l=>{
+    const country=LANG_LIST.find(c=>c.region===l.region)||{};
+    const r=transResults[l.code]||{state:'idle',text:''};
+    const val=r.state==='loading'?'번역 중...':r.state==='fail'?'':r.text;
+    return `<div class="trans-row">
+      <div class="trans-lang">${country.flag||'🌐'} ${esc(l.name)}<small>${esc(country.name||'')}에서 검색</small></div>
+      <input class="trans-out ${r.state==='loading'?'loading':''}" id="tr-${l.code}" value="${esc(val)}" placeholder="${r.state==='fail'?'번역 실패 · 직접 입력 가능':''}" ${r.state==='loading'?'readonly':''} oninput="transResults[${jsArg(l.code)}]={state:'ok',text:this.value}">
+      <button class="trans-copy" onclick="copyTranslation(${jsArg(l.code)})">📋 복사</button>
+      <button class="trans-search" onclick="searchTranslation(${jsArg(l.code)})">🔍 검색</button>
+      <div class="trans-alts" id="ta-${l.code}">${transAltHtml(l.code)}</div>
+    </div>`;
+  }).join('');
+}
+
+function parseGoogleTranslate(data){
+  if(!Array.isArray(data)||!Array.isArray(data[0])) return '';
+  return data[0].map(x=>Array.isArray(x)?x[0]:'').join('').trim();
+}
+// 뜻이 여러 개인 단어(예: 심리 → trial / psychology)의 다른 번역 후보
+function parseGoogleAlternatives(data, main){
+  const out=[], add=w=>{ w=String(w||'').trim(); if(w && w.toLowerCase()!==String(main).toLowerCase() && !out.some(x=>x.toLowerCase()===w.toLowerCase())) out.push(w); };
+  try{ (data[1]||[]).forEach(pos=>(pos?.[1]||[]).forEach(add)); }catch{}
+  try{ (data[5]||[]).forEach(seg=>(seg?.[2]||[]).forEach(a=>add(a?.[0]))); }catch{}
+  return out.slice(0,6);
+}
+async function translateOne(text, lang){
+  const cache=safeRead('vt_trans',{}), key=`${lang.code}|${text}`;
+  if(cache[key]) return typeof cache[key]==='string' ? {text:cache[key],alts:[]} : cache[key];
+  let out='', alts=[];
+  try{
+    const qs=new URLSearchParams({client:'gtx',sl:'ko',tl:lang.gt,q:text}); ['t','bd','at'].forEach(d=>qs.append('dt',d));
+    const r=await fetch('https://translate.googleapis.com/translate_a/single?'+qs);
+    if(r.ok){ const d=await r.json(); out=parseGoogleTranslate(d); alts=parseGoogleAlternatives(d,out); }
+  }catch{}
+  if(!out){
+    try{
+      const r=await fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:text,langpair:`ko|${lang.mm}`}));
+      const d=await r.json();
+      const t=d?.responseData?.translatedText;
+      if(r.ok && Number(d.responseStatus)===200 && t && !/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(t)) out=decodeTitle(t).trim();
+    }catch{}
+  }
+  if(!out) throw new Error('fail');
+  const keys=Object.keys(cache); if(keys.length>500) keys.slice(0,100).forEach(k=>delete cache[k]);
+  const result={text:out,alts};
+  cache[key]=result; safeWrite('vt_trans',JSON.stringify(cache));
+  return result;
+}
+
+async function runTranslate(onlyMissing=false){
+  const text=onlyMissing?transSource:document.getElementById('transInp').value.trim();
+  if(!text){ toast('번역할 한국어 키워드를 입력해 주세요.'); return; }
+  const runId=++transRunId, btn=document.getElementById('transGo');
+  if(!onlyMissing){ transSource=text; transResults={}; }
+  const langs=visibleTransLangs().filter(l=>!onlyMissing||transResults[l.code]?.state!=='ok');
+  if(!langs.length) return;
+  langs.forEach(l=>transResults[l.code]={state:'loading',text:''});
+  renderTransRows(); btn.disabled=true; btn.textContent='번역 중...';
+  // 한 번에 5개씩 요청 (무료 서비스 과부하 방지)
+  const queue=[...langs]; let fails=0;
+  const worker=async()=>{ while(queue.length){ const l=queue.shift();
+    try{ const t=await translateOne(text,l); if(runId===transRunId) transResults[l.code]={state:'ok',text:t.text,alts:t.alts}; }
+    catch{ fails++; if(runId===transRunId) transResults[l.code]={state:'fail',text:''}; }
+    if(runId===transRunId){ const el=document.getElementById('tr-'+l.code), r=transResults[l.code];
+      if(el){ el.value=r.text; el.readOnly=false; el.classList.remove('loading'); if(r.state==='fail') el.placeholder='번역 실패 · 직접 입력 가능'; }
+      const ab=document.getElementById('ta-'+l.code); if(ab) ab.innerHTML=transAltHtml(l.code); }
+  }};
+  await Promise.all(Array.from({length:Math.min(5,langs.length)},worker));
+  if(runId!==transRunId) return;
+  btn.disabled=false; btn.textContent='번역하기';
+  if(fails===langs.length) toast('번역 서비스에 연결하지 못했습니다. 인터넷 연결을 확인하거나 잠시 후 다시 시도해 주세요.');
+  else if(fails) toast(`${langs.length-fails}개 언어 번역 완료 · ${fails}개는 실패해서 직접 입력할 수 있습니다.`);
+  else toast(`🌐 "${text}" → ${langs.length}개 언어로 번역했습니다.`);
+}
+
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch{
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch{} ta.remove(); return ok;
+  }
+}
+async function copyTranslation(code){
+  const t=(document.getElementById('tr-'+code)?.value||'').trim();
+  if(!t){ toast('복사할 번역이 없습니다.'); return; }
+  toast(await copyText(t)?`📋 "${t}" 복사했습니다. 검색창에 붙여넣기(Ctrl+V) 하세요.`:'복사에 실패했습니다. 칸을 선택해서 직접 복사해 주세요.');
+}
+async function copyAllTranslations(){
+  if(!transSource){ toast('먼저 번역해 주세요.'); return; }
+  const lines=[`한국어: ${transSource}`,...visibleTransLangs().map(l=>{const t=(document.getElementById('tr-'+l.code)?.value||'').trim();return t?`${l.name}: ${t}`:'';}).filter(Boolean)];
+  toast(await copyText(lines.join('\n'))?`📋 ${lines.length-1}개 언어를 한꺼번에 복사했습니다.`:'복사에 실패했습니다.');
+}
+function searchTranslation(code){
+  const t=(document.getElementById('tr-'+code)?.value||'').trim();
+  if(!t){ toast('검색할 번역어가 없습니다.'); return; }
+  const lang=TRANS_LANGS.find(l=>l.code===code), idx=LANG_LIST.findIndex(c=>c.region===lang.region);
+  if(idx>=0) selectLang(idx);
+  closeTranslator(); goTab(0);
+  document.getElementById('kwInp').value=t;
+  doSearch();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeTranslator(); });
+</script>
+</body>
+</html>
