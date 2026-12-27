@@ -316,6 +316,20 @@ footer .links{display:flex;gap:18px;margin:14px 0}.note{font-size:12.5px;opacity
 .chip[data-f="sns"],.chip.on[data-f="sns"]{background:#0A7288;color:#fff;border-color:#0A7288}.cat[data-go="sns"]{--c:#0A7288!important;--fg:#fff!important}
 .chip[data-f="support"],.chip.on[data-f="support"]{background:#3A4560;color:#fff;border-color:#3A4560}.cat[data-go="support"]{--c:#3A4560!important;--fg:#fff!important}
 .chip[data-f="invest"],.chip.on[data-f="invest"]{background:#B5390A;color:#fff;border-color:#B5390A}.cat[data-go="invest"]{--c:#B5390A!important;--fg:#fff!important}
+
+/* my-story */
+.story{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;margin-top:40px;scroll-margin-top:90px}
+.story h2{font-size:clamp(23px,3.4vw,30px);font-weight:900;letter-spacing:-1px;line-height:1.35}
+.story .lead{margin-top:8px;color:var(--muted);font-size:16px}
+.story ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.story li{border-radius:16px;padding:20px 18px;background:var(--bg);border-top:6px solid var(--c)}
+.story li small{display:block;font-weight:900;color:var(--c);font-size:13px}
+.story li b{display:block;font-size:18px;font-weight:900;margin:4px 0 8px;line-height:1.35}
+.story li p{font-size:14.5px;color:#3D4660}
+.story .story-go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.story .story-go a{font-weight:900;padding:12px 20px;border-radius:99px;color:#fff;background:#0F7350}
+.story .story-go a+a{background:#2347F5}.story .story-go span{margin-left:auto;color:var(--muted);font-size:14px;font-weight:700}
+@media(max-width:960px){.story{padding:24px 18px}.story ol{grid-template-columns:1fr}.story .story-go span{margin-left:0;width:100%}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6723126122236548" crossorigin="anonymous"></script></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs></svg><div class="ann">결제 즉시 발송 · 구매 전 <b>내용 미리보기</b> · 자료 기준일은 상품별 표기</div>
 <header class="top"><div class="wrap"><a class="logo" href="#"><i></i>펀라이프</a>
@@ -324,11 +338,19 @@ footer .links{display:flex;gap:18px;margin:14px 0}.note{font-size:12.5px;opacity
 <a class="kk" href="https://pf.kakao.com/_xaKuSX/chat" target="_blank" rel="noopener">카톡 문의</a></div></header>
 <main>
 <section class="hero2"><div class="wrap">
-<h1>무엇이 <mark>궁금하세요?</mark></h1>
-<p>전세·월세, 유튜브, 스마트스토어. 지금 막힌 문제를 찾아보세요.</p>
+<h1>처음이라 막막하셨나요?<br><mark>제가 먼저 해 봤습니다</mark></h1>
+<p>나이 들어 새 일을 찾는 분께, 전자책·유튜브·AI를 한 단계씩 알려 드립니다. <a href="#mystory" style="color:#C6F24E;font-weight:800;text-decoration:underline">제 이야기 보기</a></p>
 <form class="big" id="heroForm" role="search"><input id="hq" type="search" placeholder="예: 보증금" aria-label="궁금한 내용 검색"><button type="submit">찾기</button></form>
 <div class="hc"><button type="button" data-q="보증금">보증금</button><button type="button" data-q="전입신고">전입신고</button><button type="button" data-q="유튜브">유튜브 첫 영상</button><button type="button" data-q="스마트스토어">스마트스토어</button></div></div></section>
 <div class="wrap">
+<section class="sec story" id="mystory"><h2>몸으로 버는 일이 어려워질 때,<br>배운 것으로 할 수 있는 일을 찾았습니다</h2>
+<p class="lead">먼저 해 보고, 막혀 본 순서를 나눕니다.</p><ol>
+<li style="--c:#D12F1B"><small>1. 팔아 봤습니다</small><b>광고비를 빼면 남기기가 쉽지 않았습니다</b><p>도매 상품을 쿠팡과 네이버에서 팔았습니다. 마진은 적고 광고비는 나가고, 포장하느라 고생하고, 돈은 한참 뒤에 들어왔습니다.</p></li>
+<li style="--c:#B5390A"><small>2. 전자책을 만났습니다</small><b>포장할 일이 없는 상품</b><p>우연히 알게 되었습니다. 한 번 써서 올려 두면 포장이 필요 없습니다. 강의도 들어 봤지만 제 수준에는 어렵고 비쌌습니다.</p></li>
+<li style="--c:#6D2FC7"><small>3. 혼자 공부했습니다</small><b>첫 책에 1년이 걸렸습니다</b><p>AI가 없을 때 전자책 한 권을 쓰는 데 1년이 걸렸습니다. 지금은 AI의 도움으로 훨씬 쉬워졌습니다.</p></li>
+<li style="--c:#0F7350"><small>4. 지금 나눕니다</small><b>나이 들어도 할 수 있는 일</b><p>전자책을 쓰고, 유튜브를 하고, 프로그램을 만들고, 가진 기술로 강의합니다. 그 과정을 이곳에 담았습니다.</p></li></ol>
+<div class="story-go"><a href="/free/">무료 자료로 첫걸음</a><a href="/lectures/">같이 배우기</a><span>펀라이프아카데미 유승한</span></div></section>
+
 <!--programs:start--><section class="sec" id="programs"><div class="sh"><h2>무료 프로그램</h2><a href="/tools/">전체 보기 →</a></div><div class="qs"><a class="qc" href="/tools/youtube-search.html"><small>유튜브</small><b>조회수 높은 유튜브 영상 찾기</b><span class="free">무료로 쓰기 →</span></a><a class="qc" href="/tools/digital-card.html"><small>명함</small><b>디지털 명함과 QR 만들기</b><span class="free">무료로 쓰기 →</span></a><a class="qc" href="/tools/danggeun-helper.html"><small>중고거래</small><b>당근 판매글 쓰기</b><span class="free">무료로 쓰기 →</span></a><a class="qc" href="/tools/fuel-cost.html"><small>계산기</small><b>출장 유류비 계산</b><span class="free">무료로 쓰기 →</span></a></div></section><!--programs:end-->
 <section class="sec" id="ask"><div class="sh"><h2>많이 묻는 질문</h2></div><div class="qs"><a class="qc" href="https://kmong.com/gig/869461" target="_blank" rel="noopener"><small>전세·월세</small><b>계약이 끝났는데 보증금을 안 돌려줘요</b><span>관련 전자책 보기 →</span></a><a class="qc" href="https://kmong.com/gig/866253" target="_blank" rel="noopener"><small>전세·월세</small><b>계약 전에 집주인은 어떻게 확인하나요?</b><span>관련 전자책 보기 →</span></a><a class="qc" href="https://kmong.com/gig/869450" target="_blank" rel="noopener"><small>전세·월세</small><b>이사 날 전입신고는 어떤 순서로 하나요?</b><span>관련 전자책 보기 →</span></a><a class="qc" href="https://kmong.com/gig/878925" target="_blank" rel="noopener"><small>전세·월세</small><b>집을 뺄 때 원상복구는 어디까지인가요?</b><span>관련 전자책 보기 →</span></a><a class="qc" href="/guide/smartphone-youtube-first-video.html"><small>유튜브</small><b>스마트폰으로 첫 영상을 만들고 싶어요</b><span class="free">무료 글 읽기 →</span></a><a class="qc" href="/guide/smartstore-first-sale.html"><small>스마트스토어</small><b>첫 판매 전에 뭘 확인해야 하나요?</b><span class="free">무료 글 읽기 →</span></a></div></section>
 <section class="sec" id="estate-note"><div class="sh"><h2>전세·월세 무료 읽을거리</h2><a href="https://realestate-study-note-kr.blogspot.com/" target="_blank" rel="noopener">부동산 공부 노트 전체 보기 →</a></div><div class="qs"><a class="qc" href="https://realestate-study-note-kr.blogspot.com/2026/11/7.html" target="_blank" rel="noopener"><small>계약 전</small><b>계약 전 집주인 확인 체크리스트, 도장 찍기 전 7관문 순서</b><span class="free">무료 글 읽기 →</span></a><a class="qc" href="https://realestate-study-note-kr.blogspot.com/2026/11/5.html" target="_blank" rel="noopener"><small>계약 전</small><b>전세 계약 전 등기부등본 5분 읽는 법</b><span class="free">무료 글 읽기 →</span></a><a class="qc" href="https://realestate-study-note-kr.blogspot.com/2026/11/blog-post_18.html" target="_blank" rel="noopener"><small>이사 당일</small><b>전입신고 확정일자 순서, 이사 당일에 끝내야 하는 이유</b><span class="free">무료 글 읽기 →</span></a><a class="qc" href="https://realestate-study-note-kr.blogspot.com/2026/12/6_01180221987.html" target="_blank" rel="noopener"><small>만기 전</small><b>전세 만기 전 해야 할 일, 6개월 전부터 챙기는 순서</b><span class="free">무료 글 읽기 →</span></a><a class="qc" href="https://realestate-study-note-kr.blogspot.com/2026/11/blog-post_19.html" target="_blank" rel="noopener"><small>보증금</small><b>보증금 못 받을 때 대처법, 짐 빼기 전에 임차권등기부터</b><span class="free">무료 글 읽기 →</span></a><a class="qc" href="https://realestate-study-note-kr.blogspot.com/2026/12/7.html" target="_blank" rel="noopener"><small>보증금</small><b>임차권등기명령 신청 방법, 서류 7가지와 접수 순서</b><span class="free">무료 글 읽기 →</span></a></div></section>
