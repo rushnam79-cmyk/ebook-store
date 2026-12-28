@@ -725,17 +725,6 @@ a{color:var(--ac);}
               </div>
             </div>
 
-            <!-- 규모 점수 -->
-            <div class="adv-section">
-              <div class="adv-sec-title">🏅 규모 점수</div>
-              <div class="adv-grade-row" id="effortGrades">
-                <button class="adv-grade worst on" data-g="미확인" onclick="toggleGrade(this,'effort')">미확인</button>
-                <button class="adv-grade bad on"   data-g="Bad"   onclick="toggleGrade(this,'effort')">Bad</button>
-                <button class="adv-grade normal on" data-g="Normal" onclick="toggleGrade(this,'effort')">Normal</button>
-                <button class="adv-grade good on"  data-g="Good"  onclick="toggleGrade(this,'effort')">Good</button>
-                <button class="adv-grade great on" data-g="Great" onclick="toggleGrade(this,'effort')">Great</button>
-              </div>
-            </div>
 
           </div>
           <!-- 오른쪽 컬럼 -->
@@ -759,29 +748,7 @@ a{color:var(--ac);}
               </div>
             </div>
 
-            <!-- 구독자 대비 조회수 -->
-            <div class="adv-section">
-              <div class="adv-sec-title">📊 구독자 대비 조회수</div>
-              <div class="adv-grade-row" id="perfGrades">
-                <button class="adv-grade worst on" data-g="미확인" onclick="toggleGrade(this,'perf')">미확인</button>
-                <button class="adv-grade bad on"   data-g="Bad"   onclick="toggleGrade(this,'perf')">Bad</button>
-                <button class="adv-grade normal on" data-g="Normal" onclick="toggleGrade(this,'perf')">Normal</button>
-                <button class="adv-grade good on"  data-g="Good"  onclick="toggleGrade(this,'perf')">Good</button>
-                <button class="adv-grade great on" data-g="Great" onclick="toggleGrade(this,'perf')">Great</button>
-              </div>
-            </div>
 
-            <!-- 좋아요율 -->
-            <div class="adv-section">
-              <div class="adv-sec-title">📢 좋아요율</div>
-              <div class="adv-grade-row" id="exposeGrades">
-                <button class="adv-grade worst on" data-g="미확인" onclick="toggleGrade(this,'expose')">미확인</button>
-                <button class="adv-grade bad on"   data-g="Bad"   onclick="toggleGrade(this,'expose')">Bad</button>
-                <button class="adv-grade normal on" data-g="Normal" onclick="toggleGrade(this,'expose')">Normal</button>
-                <button class="adv-grade good on"  data-g="Good"  onclick="toggleGrade(this,'expose')">Good</button>
-                <button class="adv-grade great on" data-g="Great" onclick="toggleGrade(this,'expose')">Great</button>
-              </div>
-            </div>
 
             <!-- 쇼츠/롱폼 / CC -->
             <div class="adv-section">
@@ -842,7 +809,7 @@ a{color:var(--ac);}
       <button class="tbtn danger" onclick="deleteSel()">🗑️ 영상 제거</button>
       <div class="sp"></div>
       <button class="tbtn" onclick="toggleFavOnly()" id="favOnlyBtn">⭐ 즐겨찾기만 보기</button>
-      <button class="tbtn" onclick="openInsights()">🤖 통계 인사이트</button>
+      <button class="tbtn" id="quickSmall" onclick="quickSmall()" title="구독자 1만 명 이하 채널의 조회수 10만 이상 영상만 봅니다">🌱 작은 채널 인기 영상</button>
       <button class="tbtn" onclick="exportCSV('vid')">⬇️ CSV</button>
       <button class="tbtn" onclick="exportExcel('vid')">📊 엑셀</button>
       <div class="rcnt" id="rcnt">0개</div>
@@ -875,24 +842,10 @@ a{color:var(--ac);}
       </div>
       <div class="kw-stat-divider"></div>
       <div class="kw-stat-item">
-        <div class="kw-stat-label">👁 총 조회수 합계</div>
-        <div class="kw-stat-value" id="kwStatTotal">0</div>
-      </div>
-      <div class="kw-stat-divider"></div>
-      <div class="kw-stat-item">
-        <div class="kw-stat-label">📊 평균 조회수</div>
-        <div class="kw-stat-value blue" id="kwStatAvg">0</div>
-      </div>
-      <div class="kw-stat-divider"></div>
-      <div class="kw-stat-item">
         <div class="kw-stat-label">👑 최고 조회수</div>
         <div class="kw-stat-value yellow" id="kwStatMax">0</div>
       </div>
       <div class="kw-stat-divider"></div>
-      <div class="kw-stat-item">
-        <div class="kw-stat-label">⭐ Great 비율</div>
-        <div class="kw-stat-value" id="kwStatGreat" style="color:#f472b6">0%</div>
-      </div>
     </div>
     <div class="stats" id="statsWrap" style="display:none">
       <div class="stc">
@@ -900,30 +853,10 @@ a{color:var(--ac);}
         <div class="stv" id="s1">0</div>
         <div class="sts">영상 수</div>
       </div>
-      <div class="stc stc-hl">
-        <div class="stl">👁 총 조회수</div>
-        <div class="stv" id="s2" style="color:var(--ac)">0</div>
-        <div class="sts" id="s2sub">전체 합산</div>
-      </div>
-      <div class="stc stc-hl">
-        <div class="stl">📊 평균 조회수</div>
-        <div class="stv" id="s3" style="color:var(--ac)">0</div>
-        <div class="sts">영상당 평균</div>
-      </div>
       <div class="stc">
         <div class="stl">👑 최고 조회수</div>
         <div class="stv" id="s5">0</div>
         <div class="sts" id="s5sub">최다 조회 영상</div>
-      </div>
-      <div class="stc">
-        <div class="stl">⭐ Great 비율</div>
-        <div class="stv" id="s4">0%</div>
-        <div class="sts">구독자 대비 조회수 기준</div>
-      </div>
-      <div class="stc">
-        <div class="stl">👍 총 좋아요</div>
-        <div class="stv" id="s6">0</div>
-        <div class="sts">합산</div>
       </div>
     </div>
     <div class="twrap" id="tableWrap">
@@ -936,9 +869,6 @@ a{color:var(--ac);}
             <th>썸네일 · 제목 (<span id="thcnt">0</span>)</th>
             <th onclick="sortCol('views')">조회수 ↕</th>
             <th onclick="sortCol('subs')">구독자 ↕</th>
-            <th onclick="sortCol('effort')">규모 점수 ↕</th>
-            <th onclick="sortCol('perf')">구독자 대비 조회수 ↕</th>
-            <th onclick="sortCol('expose')">좋아요율 ↕</th>
             <th onclick="sortCol('totalVids')">총영상수 ↕</th>
             <th onclick="sortCol('date')">게시일 ↕</th>
           </tr>
@@ -1002,9 +932,6 @@ a{color:var(--ac);}
       </div>
       <div class="chips" style="margin-left:8px">
         <div class="chip on" onclick="setCollChip(this,'all')">전체</div>
-        <div class="chip" onclick="setCollChip(this,'great')">⭐ Great</div>
-        <div class="chip" onclick="setCollChip(this,'good')">✅ Good</div>
-        <div class="chip" onclick="setCollChip(this,'bad')">📉 Bad</div>
       </div>
       <div class="sp"></div>
       <button class="tbtn danger" onclick="deleteCollSel()">🗑️ 선택 삭제</button>
@@ -1033,7 +960,6 @@ a{color:var(--ac);}
     <div class="hot-stats-row" id="hotStatsRow" style="display:none">
       <div class="hot-stat"><div class="hot-stat-n" id="hs1">0</div><div class="hot-stat-l">발견 영상</div></div>
       <div class="hot-stat"><div class="hot-stat-n" id="hs2">0</div><div class="hot-stat-l">탐색 카테고리</div></div>
-      <div class="hot-stat"><div class="hot-stat-n" id="hs3">0</div><div class="hot-stat-l">평균 조회수</div></div>
       <div class="hot-stat"><div class="hot-stat-n" id="hs4">0</div><div class="hot-stat-l">최고 조회수</div></div>
     </div>
 
@@ -1050,7 +976,6 @@ a{color:var(--ac);}
       <select class="hot-sort" id="hotSort" onchange="renderHot()">
         <option value="views">조회수 높은순</option>
         <option value="date">최신순</option>
-        <option value="perf">구독자 대비 조회수순</option>
       </select>
       <button class="tbtn" onclick="collectAllHot()">📦 전체 수집</button>
       <div class="rcnt" id="hotRcnt">0개</div>
@@ -1082,21 +1007,6 @@ a{color:var(--ac);}
 </div>
 
 <!-- 🤖 통계 인사이트 모달 -->
-<div class="ov" id="insightOv" onclick="if(event.target===this)closeInsights()">
-  <div class="insight-modal">
-    <div class="insight-hdr">
-      <div class="insight-hdr-l">
-        <div class="insight-icon">🤖</div>
-        <div>
-          <div class="insight-title">통계 인사이트</div>
-          <div class="insight-sub" id="insightSub">검색 결과를 분석하고 있습니다...</div>
-        </div>
-      </div>
-      <span class="mx" onclick="closeInsights()">✕</span>
-    </div>
-    <div class="insight-body" id="insightBody"></div>
-  </div>
-</div>
 
 
 <!-- 🌐 키워드 번역기 -->
@@ -1340,7 +1250,6 @@ function loadDemo(){
   all=D.map(([t,ch,cid,v,s,l,co,dur,dt,tv],i)=>({
     id:'d'+i,title:t,channel:ch,channelId:cid,thumb:'',views:v,subs:s,likes:l,comments:co,
     totalVids:tv,dur,durSec:durToSec(dur),date:dt,
-    perf:calcP(v,s),expose:calcE(v,l),effort:calcF(v,s,l),
     url:'https://youtube.com',desc:'데모 영상입니다.',cc:false
   }));
   document.getElementById('kwInp').value='뷰티';
@@ -1369,9 +1278,6 @@ let advF = {
   subsMin:'',  subsMax:'',
   likesMin:'', likesMax:'',
   dateFrom:'', dateTo:'',
-  effort:  new Set(['미확인','Bad','Normal','Good','Great']),
-  perf:    new Set(['미확인','Bad','Normal','Good','Great']),
-  expose:  new Set(['미확인','Bad','Normal','Good','Great']),
   shorts: 'all',   // 'all'|'only'|'excl'
   cc:     'all',   // 'all'|'only'
   innerKw: '',
@@ -1385,9 +1291,7 @@ function openAdvFilter(){
     const vs = all.map(v=>v.views), ss=all.map(v=>v.subs), ls=all.map(v=>v.likes);
     const stat = (raw)=>{
       const arr=raw.filter(n=>n!=null); if(!arr.length) return '확인된 값 없음';
-      const sum=arr.reduce((a,b)=>a+b,0), avg=Math.round(sum/arr.length);
-      const sorted=[...arr].sort((a,b)=>a-b), med=sorted[Math.floor(sorted.length/2)];
-      return `합계: ${fmt(sum)} &nbsp;평균: ${fmt(avg)} &nbsp;중앙값: ${fmt(med)}`;
+      return `${fmt(Math.min(...arr))} ~ ${fmt(Math.max(...arr))}`;
     };
     document.getElementById('viewsStat').innerHTML = stat(vs);
     document.getElementById('subsStat').innerHTML  = stat(ss);
@@ -1405,13 +1309,6 @@ function resetAdvFilter(){
     const el=document.getElementById(id); if(el) el.value='';
   });
   document.getElementById('innerSearchKw').value='';
-  // 등급 전체 ON
-  ['effortGrades','perfGrades','exposeGrades'].forEach(gid=>{
-    document.querySelectorAll(`#${gid} .adv-grade`).forEach(b=>b.classList.add('on'));
-  });
-  advF.effort  = new Set(['미확인','Bad','Normal','Good','Great']);
-  advF.perf    = new Set(['미확인','Bad','Normal','Good','Great']);
-  advF.expose  = new Set(['미확인','Bad','Normal','Good','Great']);
   setShortsFilter('all');
   setCCFilter('all');
   advF.active = false;
@@ -1419,14 +1316,6 @@ function resetAdvFilter(){
   document.getElementById('advFilterBtn').classList.remove('active');
   pg=1;
   filt();
-  previewAdvFilter();
-}
-
-function toggleGrade(btn, field){
-  const g = btn.dataset.g;
-  btn.classList.toggle('on');
-  if(btn.classList.contains('on')) advF[field].add(g);
-  else advF[field].delete(g);
   previewAdvFilter();
 }
 
@@ -1483,9 +1372,6 @@ function countAdvActive(){
   if(advF.subsMin||advF.subsMax) n++;
   if(advF.likesMin||advF.likesMax) n++;
   if(advF.dateFrom||advF.dateTo) n++;
-  if(advF.effort.size<5) n++;
-  if(advF.perf.size<5) n++;
-  if(advF.expose.size<5) n++;
   if(advF.shorts!=='all') n++;
   if(advF.cc!=='all') n++;
   if(advF.innerKw) n++;
@@ -1502,9 +1388,6 @@ function applyAdvFiltToList(list){
     if(advF.likesMax!==''&&(v.likes==null||v.likes>+advF.likesMax)) return false;
     if(advF.dateFrom&&v.date<advF.dateFrom) return false;
     if(advF.dateTo&&v.date>advF.dateTo) return false;
-    if(advF.effort.size<5&&!advF.effort.has(v.effort||'미확인')) return false;
-    if(advF.perf.size<5&&!advF.perf.has(v.perf||'미확인')) return false;
-    if(advF.expose.size<5&&!advF.expose.has(v.expose||'미확인')) return false;
     if(advF.shorts==='only'&&isShortsVideo(v)!==true) return false;
     if(advF.shorts==='excl'&&isShortsVideo(v)!==false) return false;
     if(advF.cc==='only'&&!v.cc) return false;
@@ -1556,9 +1439,6 @@ function clearAdvFilter(){
     subsMin:'',  subsMax:'',
     likesMin:'', likesMax:'',
     dateFrom:'', dateTo:'',
-    effort:  new Set(['미확인','Bad','Normal','Good','Great']),
-    perf:    new Set(['미확인','Bad','Normal','Good','Great']),
-    expose:  new Set(['미확인','Bad','Normal','Good','Great']),
     shorts: 'all',
     cc:     'all',
     innerKw: '',
@@ -1568,9 +1448,6 @@ function clearAdvFilter(){
   // 모달 입력값도 초기화
   ['viewsMin','viewsMax','subsMin','subsMax','likesMin','likesMax','dateFrom','dateTo','innerSearchKw'].forEach(id=>{
     const el=document.getElementById(id); if(el) el.value='';
-  });
-  ['effortGrades','perfGrades','exposeGrades'].forEach(gid=>{
-    document.querySelectorAll(`#${gid} .adv-grade`).forEach(b=>b.classList.add('on'));
   });
   setShortsFilter('all');
   setCCFilter('all');
@@ -1607,9 +1484,6 @@ function updateActiveFilterBar(){
   if(advF.dateFrom||advF.dateTo){
     items.push(`📅 ${advF.dateFrom||'시작'}~${advF.dateTo||'현재'}`);
   }
-  if(advF.effort.size<5)  items.push(`🏅 규모 점수: ${[...advF.effort].join('·')}`);
-  if(advF.perf.size<5)    items.push(`📊 구독자 대비 조회수: ${[...advF.perf].join('·')}`);
-  if(advF.expose.size<5)  items.push(`📢 노출: ${[...advF.expose].join('·')}`);
   if(advF.shorts==='only') items.push('⚡ 쇼츠만');
   if(advF.shorts==='excl') items.push('🎬 롱폼만');
   if(advF.cc==='only')     items.push('© CC만');
@@ -1766,7 +1640,6 @@ function sortCol(k){if(sk===k)sa=!sa;else{sk=k;sa=false;}sort(true);}
 function sort(kp){
   fil.sort((a,b)=>{
     let va=a[sk],vb=b[sk];
-    if(['perf','expose','effort'].includes(sk)){const o={Great:4,Good:3,Normal:2,Bad:1};va=o[va]||0;vb=o[vb]||0;}
     if(typeof va==='string')return sa?va.localeCompare(vb):vb.localeCompare(va);
     return sa?va-vb:vb-va;
   });
@@ -1803,7 +1676,7 @@ function renderTable(){
   document.getElementById('cardGrid').style.display='none';
 
   if(!fil.length){
-    tb.innerHTML=`<tr><td colspan="11"><div class="stbox"><div style="font-size:40px;margin-bottom:12px">${all.length?'🔍':'▶️'}</div><div>${all.length?'조건에 맞는 영상이 없습니다.':'검색어를 입력하고 검색 버튼을 눌러주세요.<br><small style="color:var(--lt)">예: 뷰티, 먹방, 여행, 코딩, 운동...</small>'}</div></div></td></tr>`;
+    tb.innerHTML=`<tr><td colspan="8"><div class="stbox"><div style="font-size:40px;margin-bottom:12px">${all.length?'🔍':'▶️'}</div><div>${all.length?'조건에 맞는 영상이 없습니다.':'검색어를 입력하고 검색 버튼을 눌러주세요.<br><small style="color:var(--lt)">예: 뷰티, 먹방, 여행, 코딩, 운동...</small>'}</div></div></td></tr>`;
     return;
   }
   const sl=fil.slice((pg-1)*PER,(pg)*PER);
@@ -1825,9 +1698,6 @@ function renderTable(){
       </td>
       <td><span class="num">${fmt(v.views)}</span></td>
       <td><span class="num">${fmt(v.subs)}</span></td>
-      <td><span class="bd ${bc(v.effort)}">${v.effort}</span></td>
-      <td><span class="bd ${bc(v.perf)}">${v.perf}</span></td>
-      <td><span class="bd ${bc(v.expose)}">${v.expose}</span></td>
       <td><span class="num">${fmt(v.totalVids)}</span></td>
       <td class="dc">${v.date}</td>
     </tr>`;
@@ -1873,8 +1743,6 @@ function renderCard(){
           <span class="cs">👍 <span>${fmt(v.likes)}</span></span>
         </div>
         <div class="card-badges">
-          <span class="bd ${bc(v.perf)}" style="font-size:10.5px;padding:2px 7px">${v.perf}</span>
-          <span class="bd ${bc(v.effort)}" style="font-size:10.5px;padding:2px 7px">${v.effort}</span>
           <span class="card-date">${v.date}</span>
         </div>
         <div style="display:flex;gap:5px;margin-top:9px">
@@ -1912,23 +1780,15 @@ function cardChkChange(id, checked){
 function updStats(){
   const kw = searchedKeyword;
   const data = DEMO ? fil : all;
-  const tv = data.reduce((s,v)=>s+v.views, 0);
-  const tl = data.reduce((s,v)=>s+v.likes, 0);
-  const av = data.length ? Math.round(tv/data.length) : 0;
   const mx = data.reduce((m,v)=>Math.max(m,v.views), 0);
   const mxV = data.find(v=>v.views===mx);
-  const gc = data.filter(v=>v.perf==='Great').length;
-  const greatPct = data.length ? Math.round(gc/data.length*100) : 0;
 
   // ── 키워드 배너 ──
   const banner = document.getElementById('kwStatBanner');
   if(kw && data.length){
     document.getElementById('kwStatKw').textContent   = '"' + kw + '"';
     document.getElementById('kwStatSub').textContent  = `영상 ${data.length}개 기준`;
-    document.getElementById('kwStatTotal').textContent = fmtShort(tv);
-    document.getElementById('kwStatAvg').textContent  = fmtShort(av);
     document.getElementById('kwStatMax').textContent  = fmtShort(mx);
-    document.getElementById('kwStatGreat').textContent = greatPct + '%';
     banner.style.display = 'flex';
   } else {
     banner.style.display = 'none';
@@ -1936,12 +1796,8 @@ function updStats(){
 
   // ── 기존 stat 카드 ──
   document.getElementById('s1').textContent = data.length;
-  document.getElementById('s2').textContent = fmtShort(tv);
-  document.getElementById('s3').textContent = fmtShort(av);
-  document.getElementById('s4').textContent = greatPct + '%';
   document.getElementById('s5').textContent = fmtShort(mx);
   document.getElementById('s5sub').textContent = mxV ? (mxV.title.length>18 ? mxV.title.slice(0,18)+'…' : mxV.title) : '-';
-  document.getElementById('s6').textContent = fmtShort(tl);
 }
 
 /* ════════════════════════════════
@@ -2180,11 +2036,9 @@ function setHotProgress(done, total, label){
 
 function updateHotStats(){
   const n = hotAll.length;
-  const tv = hotAll.reduce((s, v) => s + v.views, 0);
   const mx = hotAll.reduce((m, v) => Math.max(m, v.views), 0);
   document.getElementById('hs1').textContent = n.toLocaleString();
   document.getElementById('hs2').textContent = HOT_CATS.length;
-  document.getElementById('hs3').textContent = fmt(n ? Math.round(tv / n) : 0);
   document.getElementById('hs4').textContent = fmt(mx);
 }
 
@@ -2227,7 +2081,6 @@ function renderHot(){
   list.sort((a, b) => {
     if(sortBy === 'views') return b.views - a.views;
     if(sortBy === 'date')  return b.date.localeCompare(a.date);
-    if(sortBy === 'perf')  return ['Great','Good','Normal','Bad'].indexOf(a.perf) - ['Great','Good','Normal','Bad'].indexOf(b.perf);
     return 0;
   });
 
@@ -2253,8 +2106,6 @@ function renderHot(){
         <div class="hc-ch">📺 ${esc(v.channel)}</div>
         <div class="hc-views">👁 ${fmt(v.views)}</div>
         <div class="hc-meta">
-          <span class="hc-badge bd ${bc(v.perf)}">${v.perf}</span>
-          <span class="hc-badge bd ${bc(v.expose)}">${v.expose}</span>
           <span class="hc-date">${v.date}</span>
         </div>
         <div class="hc-btns">
@@ -2339,7 +2190,6 @@ function openHotM(id){
     <div class="mgc"><div class="mgl">👁️ 조회수</div><div class="mgv">${fmt(v.views)}</div></div>
     <div class="mgc"><div class="mgl">📡 구독자</div><div class="mgv">${fmt(v.subs)}</div></div>
     <div class="mgc"><div class="mgl">👍 좋아요</div><div class="mgv">${fmt(v.likes)}</div></div>
-    <div class="mgc"><div class="mgl">📊 구독자 대비 조회수</div><div class="mgv"><span class="bd ${bc(v.perf)}">${v.perf}</span></div></div>
     <div class="mgc"><div class="mgl">📅 게시일</div><div class="mgv" style="font-size:12px">${v.date}</div></div>`;
   document.getElementById('mdesc').textContent = v.desc || '설명 없음';
   const cb = document.getElementById('mCollBtn');
@@ -2420,16 +2270,11 @@ function renderDemoAnalysis(){
   const sn={title:'뷰티인사이드 (데모)',description:'국내 최고 뷰티 드라마 채널입니다.',thumbnails:{default:{url:''}}};
   const st={subscriberCount:'1210000',videoCount:'594',viewCount:'420000000'};
   const subs=1210000,vids=594,totalViews=420000000;
-  const recentVids=all.slice(0,10).map(v=>({...v,perf:v.perf,url:v.url}));
+  const recentVids=all.slice(0,10).map(v=>({...v}));
   buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids);
 }
 
 function buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids){
-  const avgPerVid=vids?Math.round(totalViews/vids):0;
-  const greatCnt=recentVids.filter(v=>v.perf==='Great').length;
-  const goodCnt=recentVids.filter(v=>v.perf==='Good').length;
-  const badCnt=recentVids.filter(v=>v.perf==='Bad').length;
-  const normalCnt=recentVids.length-greatCnt-goodCnt-badCnt;
   const maxV=recentVids.length?Math.max(...recentVids.map(v=>v.views)):1;
 
   const html=`
@@ -2447,7 +2292,6 @@ function buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids){
       <div class="ana-card"><div class="al">📡 구독자</div><div class="av">${fmt(subs)}</div><div class="as">명</div></div>
       <div class="ana-card"><div class="al">🎬 총 영상</div><div class="av">${fmt(vids)}</div><div class="as">개</div></div>
       <div class="ana-card"><div class="al">👁️ 총 조회수</div><div class="av">${fmt(totalViews)}</div><div class="as">회</div></div>
-      <div class="ana-card"><div class="al">📈 평균 조회수</div><div class="av">${fmt(avgPerVid)}</div><div class="as">영상당</div></div>
     </div>
     ${recentVids.length?`
     <div class="chart-wrap">
@@ -2464,15 +2308,6 @@ function buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids){
         </div>`).join('')}
     </div>
     <div class="chart-wrap">
-      <div class="chart-title">🏅 구독자 대비 조회수 분포</div>
-      <div class="perf-dist">
-        <div class="pd-item"><div class="pd-val" style="color:#1e40af">${greatCnt}</div><div class="pd-label">⭐ Great</div></div>
-        <div class="pd-item"><div class="pd-val" style="color:#065f46">${goodCnt}</div><div class="pd-label">✅ Good</div></div>
-        <div class="pd-item"><div class="pd-val" style="color:#374151">${normalCnt}</div><div class="pd-label">➖ Normal</div></div>
-        <div class="pd-item"><div class="pd-val" style="color:#991b1b">${badCnt}</div><div class="pd-label">📉 Bad</div></div>
-      </div>
-    </div>
-    <div class="chart-wrap">
       <div class="chart-title">🎬 최근 영상 목록</div>
       ${recentVids.slice(0,8).map(v=>`
         <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f2f5">
@@ -2485,7 +2320,6 @@ function buildAnalysisUI(sn,st,subs,vids,totalViews,recentVids){
             <div style="font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.title)}</div>
             <div style="font-size:11px;color:var(--mu);margin-top:3px">👁️ ${fmt(v.views)} · 👍 ${fmt(v.likes)} · 💬 ${fmt(v.comments)} · ${v.date}</div>
           </div>
-          <span class="bd ${bc(v.perf)}">${v.perf}</span>
           <button data-collect-video="${esc(JSON.stringify(v))}" style="padding:4px 10px;border:1.5px solid var(--bdr);border-radius:6px;background:#fff;cursor:pointer;font-size:11.5px;color:var(--mu);font-family:inherit;white-space:nowrap" title="수집하기">📥</button>
         </div>`).join('')}
     </div>`:''}
@@ -2512,9 +2346,6 @@ function renderColl(){
   let data=collected.filter(v=>{
     const mk=!kw||v.title.toLowerCase().includes(kw)||v.channel.toLowerCase().includes(kw);
     let mc=true;
-    if(collChip==='great') mc=v.perf==='Great'||v.effort==='Great';
-    else if(collChip==='good') mc=v.perf==='Good';
-    else if(collChip==='bad') mc=v.perf==='Bad';
     return mk&&mc;
   });
   document.getElementById('collRcnt').textContent=data.length+'개';
@@ -2533,9 +2364,6 @@ function renderColl(){
         <th>썸네일 · 제목</th>
         <th onclick="sortColl('views')">조회수 ↕</th>
         <th onclick="sortColl('subs')">구독자 ↕</th>
-        <th onclick="sortColl('effort')">규모 점수 ↕</th>
-        <th onclick="sortColl('perf')">구독자 대비 조회수 ↕</th>
-        <th onclick="sortColl('expose')">노출 ↕</th>
         <th>수집일</th>
         <th onclick="sortColl('date')">게시일 ↕</th>
         <th>관리</th>
@@ -2554,9 +2382,6 @@ function renderColl(){
           </td>
           <td><span class="num">${fmt(v.views)}</span></td>
           <td><span class="num">${fmt(v.subs)}</span></td>
-          <td><span class="bd ${bc(v.effort)}">${v.effort||'-'}</span></td>
-          <td><span class="bd ${bc(v.perf)}">${v.perf||'-'}</span></td>
-          <td><span class="bd ${bc(v.expose)}">${v.expose||'-'}</span></td>
           <td class="dc">${(v.collectedAt||'').slice(0,10)}</td>
           <td class="dc">${v.date||'-'}</td>
           <td>
@@ -2572,10 +2397,8 @@ function renderColl(){
 let collSortKey='views', collSortAsc=false;
 function sortColl(k){
   if(collSortKey===k)collSortAsc=!collSortAsc;else{collSortKey=k;collSortAsc=false;}
-  const o={Great:4,Good:3,Normal:2,Bad:1};
   collected.sort((a,b)=>{
     let va=a[k],vb=b[k];
-    if(['perf','expose','effort'].includes(k)){va=o[va]||0;vb=o[vb]||0;}
     if(typeof va==='string')return collSortAsc?va.localeCompare(vb):vb.localeCompare(va);
     return collSortAsc?va-vb:vb-va;
   });
@@ -2616,7 +2439,6 @@ function openM(id,src,e){
     <div class="mgc"><div class="mgl">👍 좋아요</div><div class="mgv">${fmt(v.likes)}</div></div>
     <div class="mgc"><div class="mgl">💬 댓글</div><div class="mgv">${fmt(v.comments)}</div></div>
     <div class="mgc"><div class="mgl">📡 구독자</div><div class="mgv">${fmt(v.subs)}</div></div>
-    <div class="mgc"><div class="mgl">📊 구독자 대비 조회수</div><div class="mgv"><span class="bd ${bc(v.perf)}">${v.perf}</span></div></div>
     <div class="mgc"><div class="mgl">📅 게시일</div><div class="mgv" style="font-size:12px">${v.date}</div></div>`;
   const already=collected.find(c=>c.id===id);
   const cb=document.getElementById('mCollBtn');
@@ -2631,179 +2453,8 @@ function closeM(){document.getElementById('ov').classList.remove('open');}
 /* ════════════════════════════════
    CSV EXPORT
 ════════════════════════════════ */
-/* ════════════════════════════════
-   🤖 AI 트렌드 인사이트 분석 엔진
-════════════════════════════════ */
-function openInsights(){
-  document.getElementById('insightOv').classList.add('open');
-  document.getElementById('insightBody').innerHTML = `
-    <div class="insight-loading">
-      <div class="spinner"></div>
-      <div style="font-size:13px;color:var(--mu)">검색 결과 ${fil.length}개를 분석하고 있습니다...</div>
-    </div>`;
-  document.getElementById('insightSub').textContent = '분석 중...';
-  // 약간의 지연으로 로딩 연출 (실제로는 즉시 계산 가능한 수준의 연산량)
-  setTimeout(()=>renderInsights(), 700);
-}
-function closeInsights(){ document.getElementById('insightOv').classList.remove('open'); }
-
-function renderInsights(){
-  const data = fil;
-  if(!data.length){
-    document.getElementById('insightBody').innerHTML = `<div style="text-align:center;padding:50px;color:var(--mu)">분석할 검색 결과가 없습니다.<br>먼저 검색을 실행해주세요.</div>`;
-    return;
-  }
-  const kw = searchedKeyword || document.getElementById('kwInp')?.value.trim() || '전체';
-  document.getElementById('insightSub').textContent = `"${kw}" · 영상 ${data.length}개 분석 완료`;
-
-  // ── 1. 기본 통계 ──
-  const totalViews = data.reduce((s,v)=>s+v.views,0);
-  const avgViews = Math.round(totalViews/data.length);
-  const greatCnt = data.filter(v=>v.perf==='Great').length;
-  const greatPct = Math.round(greatCnt/data.length*100);
-
-  // ── 2. 쇼츠 vs 롱폼 ──
-  const shorts = data.filter(v=>isShortsVideo(v)===true);
-  const longform = data.filter(v=>isShortsVideo(v)===false);
-  const shortsAvgViews = shorts.length ? Math.round(shorts.reduce((s,v)=>s+v.views,0)/shorts.length) : 0;
-  const longAvgViews = longform.length ? Math.round(longform.reduce((s,v)=>s+v.views,0)/longform.length) : 0;
-  const winner = shortsAvgViews > longAvgViews ? '쇼츠' : '롱폼';
-
-  // ── 3. 채널 규모별 성과 (구독자 대비 조회수 효율) ──
-  const smallCh = data.filter(v=>v.subs>0 && v.subs<100000);
-  const bigCh = data.filter(v=>v.subs>=100000);
-  const smallAvgRatio = smallCh.length ? (smallCh.reduce((s,v)=>s+(v.views/(v.subs||1)),0)/smallCh.length) : 0;
-  const bigAvgRatio = bigCh.length ? (bigCh.reduce((s,v)=>s+(v.views/(v.subs||1)),0)/bigCh.length) : 0;
-
-  // ── 4. 제목 키워드 빈도 분석 ──
-  const stopWords = new Set(['이','그','저','것','수','등','및','를','을','에','의','가','은','는','과','와','로','으로','하는','한','합니다','있는','대한','이런','저런','더','만','도','까지','부터']);
-  const wordFreq = {};
-  data.forEach(v=>{
-    const qTokens = new Set(keywordTokens(kw)); const words = [...new Set(keywordTokens(v.title))].filter(w=>w.length>=2 && !/^\d/.test(w) && !stopWords.has(w) && !keywordStop.has(w) && !qTokens.has(w));
-    words.forEach(w=>{ wordFreq[w] = (wordFreq[w]||0)+1; });
-  });
-  const topWords = Object.entries(wordFreq).sort((a,b)=>b[1]-a[1]).slice(0,12);
-
-  // ── 5. 게시 요일 분석 ──
-  const dayNames = ['일','월','화','수','목','금','토'];
-  const dayCount = [0,0,0,0,0,0,0];
-  const dayViews = [0,0,0,0,0,0,0];
-  data.forEach(v=>{
-    if(v.date && v.date!=='-'){
-      const d = new Date(v.date).getDay();
-      dayCount[d]++; dayViews[d]+=v.views;
-    }
-  });
-  const dayAvg = dayCount.map((c,i)=>c?Math.round(dayViews[i]/c):0);
-  const bestDayIdx = dayAvg.indexOf(Math.max(...dayAvg));
-
-  // ── 6. TOP 5 고효율 영상 (조회수/구독자 비율 = 바이럴 지수) ──
-  const viral = [...data].filter(v=>v.subs>0).sort((a,b)=>(b.views/b.subs)-(a.views/a.subs)).slice(0,5);
-
-  // ── HTML 렌더링 ──
-  let html = '';
-
-  // 핵심 요약 카드
-  html += `
-  <div class="insight-section">
-    <div class="insight-sec-title">📊 핵심 요약</div>
-    <div class="insight-card-grid">
-      <div class="insight-stat-card">
-        <div class="isc-label">평균 조회수</div>
-        <div class="isc-val">${fmtShort(avgViews)}</div>
-      </div>
-      <div class="insight-stat-card">
-        <div class="isc-label">Great 등급 비율</div>
-        <div class="isc-val">${greatPct}%</div>
-      </div>
-      <div class="insight-stat-card">
-        <div class="isc-label">분석 영상 수</div>
-        <div class="isc-val">${data.length}개</div>
-      </div>
-    </div>
-  </div>`;
-
-  // 쇼츠 vs 롱폼
-  html += `
-  <div class="insight-section">
-    <div class="insight-sec-title">🎬 쇼츠 vs 롱폼 성과 비교</div>
-    <div class="insight-msg-box tip">
-      <strong>"${esc(kw)}"</strong> 검색 표본의 평균 비교입니다. 영상 수와 게시 시점이 달라 형식의 우열을 판단할 수 없습니다.<br>
-      · 쇼츠(${shorts.length}개): 평균 ${fmtShort(shortsAvgViews)}회<br>
-      · 롱폼(${longform.length}개): 평균 ${fmtShort(longAvgViews)}회
-    </div>
-  </div>`;
-
-  // 채널 규모 인사이트
-  if(smallCh.length && bigCh.length){
-    const smallBetter = smallAvgRatio > bigAvgRatio;
-    html += `
-    <div class="insight-section">
-      <div class="insight-sec-title">📡 채널 규모별 효율</div>
-      <div class="insight-msg-box">
-        구독자 <strong>10만 미만</strong> 채널의 영상당 평균 조회/구독 비율은 <strong>${smallAvgRatio.toFixed(1)}배</strong>,
-        <strong>10만 이상</strong> 채널은 <strong>${bigAvgRatio.toFixed(1)}배</strong>입니다.<br>
-        표본의 구독자 대비 조회수 비교입니다. 비공개 구독자는 제외하며, 실제 노출 효율이나 성공 가능성을 뜻하지 않습니다.
-      </div>
-    </div>`;
-  }
-
-  // 고효율 키워드
-  if(topWords.length){
-    html += `
-    <div class="insight-section">
-      <div class="insight-sec-title">🔥 제목 속 인기 키워드 TOP 12</div>
-      <div class="insight-tag-list">
-        ${topWords.map(([w,c],i)=>`<span class="insight-tag ${i<3?'hot':''}">${esc(w)} <b>${c}</b></span>`).join('')}
-      </div>
-    </div>`;
-  }
-
-  // 게시 요일
-  if(dayCount.some(c=>c>0)){
-    html += `
-    <div class="insight-section">
-      <div class="insight-sec-title">📅 요일별 평균 조회수</div>
-      <div class="mini-bar-wrap-insight">
-        ${dayNames.map((d,i)=>{
-          const maxA = Math.max(...dayAvg,1);
-          const pct = dayAvg[i]/maxA*100;
-          return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px">
-            <span style="width:20px;color:${i===bestDayIdx?'var(--ac)':'var(--mu)'};font-weight:${i===bestDayIdx?800:400}">${d}</span>
-            <div style="flex:1;background:var(--bg);border-radius:4px;height:8px;overflow:hidden">
-              <div style="height:100%;border-radius:4px;background:${i===bestDayIdx?'var(--ac)':'#cbd5e1'};width:${pct}%"></div>
-            </div>
-            <span style="width:56px;text-align:right;color:var(--mu);font-family:'DM Mono',monospace;font-size:11px">${fmtShort(dayAvg[i])}</span>
-          </div>`;
-        }).join('')}
-      </div>
-      <div class="insight-msg-box tip" style="margin-top:10px">
-        💡 <strong>${dayNames[bestDayIdx]}요일</strong>에 게시된 영상의 평균 조회수가 가장 높았습니다. 표본 평균이라 요일이 원인이라고 단정할 수는 없으니 참고용으로만 보세요.
-      </div>
-    </div>`;
-  }
-
-  // 바이럴 TOP 5
-  if(viral.length){
-    html += `
-    <div class="insight-section">
-      <div class="insight-sec-title">🚀 바이럴 지수 TOP 5 (구독자 대비 조회수)</div>
-      ${viral.map((v,i)=>`
-        <div class="insight-video-row">
-          <div class="insight-rank">${i+1}</div>
-          <img class="insight-video-thumb" src="${esc(v.thumb)}" onerror="this.style.display='none'">
-          <div class="insight-video-info">
-            <div class="insight-video-title">${esc(v.title)}</div>
-            <div class="insight-video-meta">${esc(v.channel)} · 조회 ${fmtShort(v.views)} · 구독 ${fmtShort(v.subs)} · <strong style="color:var(--ac)">${(v.views/(v.subs||1)).toFixed(1)}배</strong></div>
-          </div>
-        </div>`).join('')}
-    </div>`;
-  }
-
-  document.getElementById('insightBody').innerHTML = html;
-}
-
-
+// 유튜브가 준 숫자(구독자 수, 조회수)만으로 거른다
+function quickSmall(){ if(!all.length){toast('먼저 검색해 주세요.');return;} setSubsPreset('',10000); setViewsPreset(100000,''); applyAdvFilter(); }
 
 /* ════════════════════════════════
    📊 엑셀(.xlsx) 내보내기 — SheetJS
@@ -2814,11 +2465,11 @@ function exportExcel(src){
   if(!data.length){toast('내보낼 데이터가 없습니다.');return;}
 
   // ── 헤더 + 데이터 배열 구성 ──
-  const header = ['⭐','채널','제목','조회수','구독자','좋아요','댓글수','규모 점수','구독자 대비 조회수','좋아요율','영상길이','총영상수','게시일','URL'];
+  const header = ['⭐','채널','제목','조회수','구독자','좋아요','댓글수','영상길이','총영상수','게시일','URL'];
   const rows = data.map(v=>[
     isFav(v.id)?'★':'',
     v.channel, v.title, v.views, v.subs, v.likes, v.comments,
-    v.effort, v.perf, v.expose, v.dur, v.totalVids||'', v.date, v.url
+    v.dur, v.totalVids||'', v.date, v.url
   ]);
 
   const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
@@ -2826,7 +2477,7 @@ function exportExcel(src){
   // ── 열 너비 설정 ──
   ws['!cols'] = [
     {wch:4},{wch:20},{wch:50},{wch:12},{wch:12},{wch:10},{wch:9},
-    {wch:9},{wch:9},{wch:10},{wch:10},{wch:10},{wch:12},{wch:44}
+    {wch:10},{wch:10},{wch:12},{wch:44}
   ];
 
   // ── 헤더 스타일 (배경색+굵게) ──
@@ -2841,15 +2492,9 @@ function exportExcel(src){
     };
   }
 
-  // ── 데이터 행: 구독자 대비 조회수별 색상 강조 + URL 하이퍼링크 ──
+  // ── 데이터 행: URL 하이퍼링크 ──
   for(let r=1; r<=range.e.r; r++){
-    const perfAddr = XLSX.utils.encode_cell({r,c:8}); // 구독자 대비 조회수 컬럼
-    if(ws[perfAddr]){
-      const val = ws[perfAddr].v;
-      const colorMap = {Great:'2563EB',Good:'059669',Normal:'6B7280',Bad:'DC2626'};
-      ws[perfAddr].s = { font:{bold:true,color:{rgb:colorMap[val]||'6B7280'}} };
-    }
-    const urlAddr = XLSX.utils.encode_cell({r,c:13});
+    const urlAddr = XLSX.utils.encode_cell({r,c:10});
     if(ws[urlAddr] && ws[urlAddr].v){
       ws[urlAddr].l = { Target: ws[urlAddr].v, Tooltip:'유튜브에서 열기' };
       ws[urlAddr].s = { font:{color:{rgb:'2563EB'},underline:true} };
@@ -2865,20 +2510,14 @@ function exportExcel(src){
   XLSX.utils.book_append_sheet(wb, ws, '검색결과');
 
   // ── 요약 시트 추가 ──
-  const totalViews = data.reduce((s,v)=>s+v.views,0);
-  const avgViews = Math.round(totalViews/data.length);
   const maxViews = Math.max(...data.map(v=>v.views));
-  const greatCnt = data.filter(v=>v.perf==='Great').length;
   const summary = [
     ['유튜브 검색 결과 요약'],
     [],
     ['생성일시', new Date().toLocaleString('ko-KR')],
     ['검색 키워드', document.getElementById('kwInp')?.value || '-'],
     ['총 영상 수', data.length],
-    ['총 조회수', totalViews],
-    ['평균 조회수', avgViews],
     ['최고 조회수', maxViews],
-    ['Great 등급 영상 수', greatCnt],
     ['즐겨찾기 영상 수', data.filter(v=>isFav(v.id)).length],
   ];
   const ws2 = XLSX.utils.aoa_to_sheet(summary);
@@ -2920,7 +2559,6 @@ function fmtShort(n){
   if(n>=1e3)return(n/1e3).toFixed(1)+'K';
   return n.toLocaleString('ko-KR');
 }
-function bc(s){return s==='Great'?'great':s==='Good'?'good':s==='Bad'?'bad':'normal';}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
 function renderPag(id,cur,total,onPage,onMore,hasMore){
@@ -3026,7 +2664,7 @@ function buildBannerDiv() {
   if(!report) return '';
   return `<div class="kw-banner"><div class="kw-banner-left"><div class="kw-banner-title">💡 ${esc(kw)} · 근거 기반 연관 키워드</div><div class="kw-banner-sub">${DEMO?'데모 자료 · ':''}검색어가 제목에 포함된 ${report.matched}개 영상 분석 · 2개 이상 채널에서 반복된 표현만 추천</div><div class="kw-banner-tags">${report.items.length?report.items.slice(0,5).map(c=>recommendationTag(c,kw)).join(''):'아직 반복 근거가 충분하지 않습니다. 더 불러오기로 표본을 늘려 주세요.'}</div></div>${report.items.length?`<button class="kw-banner-btn" data-show-recommend="${esc(kw)}">추천 근거 보기 (${report.items.length}개) →</button>`:''}</div>`;
 }
-function buildBannerRow() { const banner=buildBannerDiv();return banner?`<tr><td colspan="11" style="padding:0">${banner}</td></tr>`:''; }
+function buildBannerRow() { const banner=buildBannerDiv();return banner?`<tr><td colspan="8" style="padding:0">${banner}</td></tr>`:''; }
 function openRecModal(kw,count=24) {
   const report=recommendationEvidence.get(normKeyword(kw));
   document.getElementById('mCollBtn').style.display='none';
@@ -3082,7 +2720,7 @@ function makeVideo(it,vs,cs) {
   if(!v || v.viewCount===undefined)return null;
   const views=Number(v.viewCount),likes=v.likeCount===undefined?null:Number(v.likeCount),subs=!c || c.hiddenSubscriberCount || c.subscriberCount===undefined?null:Number(c.subscriberCount);
   const duration=parseDur(v.duration);
-  return {id,title:decodeTitle(sn.title),channel:decodeTitle(sn.channelTitle),channelId:sn.channelId,thumb:sn.thumbnails?.medium?.url||'',views,likes,comments:v.commentCount===undefined?null:Number(v.commentCount),subs,totalVids:c?.videoCount===undefined?null:Number(c.videoCount),dur:duration,durSec:v.duration?durToSec(duration):null,date:(sn.publishedAt||'').slice(0,10),perf:calcP(views,subs),expose:calcE(views,likes),effort:calcF(views,subs,likes),url:`https://www.youtube.com/watch?v=${id}`,desc:sn.description||'',cc:v.license==='creativeCommon',license:v.license||'unknown',vertical:v.embedW&&v.embedH?v.embedH>v.embedW:null};
+  return {id,title:decodeTitle(sn.title),channel:decodeTitle(sn.channelTitle),channelId:sn.channelId,thumb:sn.thumbnails?.medium?.url||'',views,likes,comments:v.commentCount===undefined?null:Number(v.commentCount),subs,totalVids:c?.videoCount===undefined?null:Number(c.videoCount),dur:duration,durSec:v.duration?durToSec(duration):null,date:(sn.publishedAt||'').slice(0,10),url:`https://www.youtube.com/watch?v=${id}`,desc:sn.description||'',cc:v.license==='creativeCommon',license:v.license||'unknown',vertical:v.embedW&&v.embedH?v.embedH>v.embedW:null};
 }
 async function doSearch(more=false) {
   if(searchBusy)return;
@@ -3140,16 +2778,13 @@ function isShortsVideo(v){
 }
 function filt(){let list=favOnlyMode?favoriteVideos():DEMO&&searchedKeyword?all.filter(v=>keywordMatches(v.title,searchedKeyword)):all.slice();if(advF.active)list=applyAdvFiltToList(list);fil=list;sort(true);updateActiveFilterBar();}
 function hl(t){return esc(t);}
-function calcP(v,s){if(s===null||s===undefined||!s)return '미확인';const r=v/s;return r>=2?'Great':r>=.3?'Good':r>=.05?'Normal':'Bad';}
-function calcE(v,l){if(l===null||l===undefined||!v)return '미확인';const r=l/v;return r>=.04?'Great':r>=.015?'Good':r>=.004?'Normal':'Bad';}
-function calcF(v,s,l){if(s===null||s===undefined||l===null||l===undefined)return '미확인';const sc=(v/1e6)*.5+(s/1e6)*.3+(l/1e4)*.2;return sc>=3?'Great':sc>=1?'Good':sc>=.2?'Normal':'Bad';}
 const oldFmt=fmt,oldFmtShort=fmtShort;
 fmt=function(n){return n===null||n===undefined?'미확인':oldFmt(n);};
 fmtShort=function(n){return n===null||n===undefined?'미확인':oldFmtShort(n);};
 function csvCell(value){let t=String(value??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
 function exportCSV(src){
   const data=src==='coll'?collected:fil;if(!data.length){toast('내보낼 데이터가 없습니다.');return;}
-  const rows=[['채널','제목','조회수','구독자','좋아요','댓글','규모 점수','구독자 대비 조회수','좋아요율 등급','길이','게시일','URL'],...data.map(v=>[v.channel,v.title,v.views,v.subs,v.likes,v.comments,v.effort,v.perf,v.expose,v.dur,v.date,v.url])];
+  const rows=[['채널','제목','조회수','구독자','좋아요','댓글','길이','게시일','URL'],...data.map(v=>[v.channel,v.title,v.views,v.subs,v.likes,v.comments,v.dur,v.date,v.url])];
   const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=`youtube_${src}_${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('📥 CSV 다운로드 완료');
 }
@@ -3180,13 +2815,12 @@ loadDemo=function(){
   const samples=['토마토 파스타 소스 레시피','토마토 파스타 소스 만들기','토마토 파스타 소스 비율','토마토 파스타 레시피 기본','토마토 파스타 레시피 간단','토마토 파스타 올리브오일 활용','토마토 파스타 올리브오일 풍미','항암 음식과 건강 정보','라면 맛있게 끓이기'];
   all=samples.map((title,i)=>({...all[i%all.length],views:(i+1)*12345,likes:(i+1)*321,subs:(i+1)*5000,date:'2026-09-'+String(i+1).padStart(2,'0'),id:'demo'+i,title,channel:'예시 요리 채널 '+(i%4+1),channelId:'example'+(i%4),cc:false,license:'unknown',url:'https://www.youtube.com',thumb:''}));
   all=all.filter(v=>keywordMatches(v.title,'토마토 파스타'));
-  all.forEach(v=>{v.perf=calcP(v.views,v.subs);v.expose=calcE(v.views,v.likes);v.effort=calcF(v.views,v.subs,v.likes);});
   document.getElementById('kwInp').value='토마토 파스타';searchedKeyword='토마토 파스타';filt();updStats();triggerRecKeywords(searchedKeyword);
 };
 document.addEventListener('DOMContentLoaded',()=>{
   const btn=document.getElementById('sbtn');
   btn.insertAdjacentHTML('afterend','<button class="lbtn" id="stopSearch" hidden onclick="stopSearch()">중단</button><select id="searchSize" class="srt" aria-label="검색 수량"><option value="50">빠른 검색 · 50개</option><option value="100" selected>기본 검색 · 100개</option><option value="200">넓게 검색 · 200개</option></select><select id="searchOrder" class="srt" aria-label="검색 기준" onchange="syncSortWithOrder(this.value)"><option value="relevance">관련성 기준</option><option value="date">최신 영상 기준</option><option value="viewCount">조회수 기준</option></select>');
-  document.querySelector('.sbar').insertAdjacentHTML('afterend','<div class="metric-note">구독자 대비 조회수·좋아요율·규모 점수는 공개 통계로 계산한 참고 등급입니다. 실제 노출확률이나 미래 성장을 의미하지 않습니다. CC는 확인된 라이선스만 표시합니다.</div>');
+  document.querySelector('.sbar').insertAdjacentHTML('afterend','<div class="metric-note">조회수·구독자·좋아요는 YouTube가 공개한 숫자 그대로입니다. CC는 확인된 라이선스만 표시합니다.</div>');
 });
 
 
@@ -3294,7 +2928,6 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Escape'){
     document.getElementById('ov')?.classList.remove('open');
-    document.getElementById('insightOv')?.classList.remove('open');
     document.getElementById('advOv')?.classList.remove('open');
     const ap=document.getElementById('alertPanel'); if(ap) ap.style.display='none';
     if(typeof closeLangMenu==='function' && document.getElementById('langMenu')?.style.display!=='none') closeLangMenu();
