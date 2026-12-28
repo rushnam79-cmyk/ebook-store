@@ -28,7 +28,7 @@ const err=m=>{const p=$('.mb-err',box||document);if(p)p.textContent=m};
 const boot=(async()=>{
   [A,F]=await Promise.all([import(V+'firebase-auth.js'),import(V+'firebase-firestore-lite.js')]);
   const app=(await import(V+'firebase-app.js')).initializeApp(CFG);auth=A.getAuth(app);auth.languageCode='ko';db=F.getFirestore(app);
-  A.onAuthStateChanged(auth,async u=>{if(busy)return;user=u;member=null;if(u){try{await load()}catch(e){console.warn(e.code)}}paint();readyR()});
+  A.onAuthStateChanged(auth,async u=>{if(busy)return;user=u;member=null;if(isOwner())try{localStorage.setItem('fl_novisit','1')}catch(e){}if(u){try{await load()}catch(e){console.warn(e.code)}}paint();readyR()});
 })().catch(e=>{console.warn(e);readyR()});
 
 // 회원가입·로그인 → 원래 하려던 일
@@ -40,7 +40,7 @@ const CHECKS=`<label><input type="checkbox" id="mb1"><span>[필수] <a href="/te
 const MSG={'auth/email-already-in-use':'이미 가입된 이메일입니다. 아래 [로그인]을 눌러 주세요.','auth/invalid-email':'이메일 주소를 다시 확인해 주세요.','auth/weak-password':'비밀번호를 더 길게 적어 주세요.','auth/invalid-credential':'이메일이나 비밀번호가 맞지 않습니다.','auth/wrong-password':'이메일이나 비밀번호가 맞지 않습니다.','auth/user-not-found':'이메일이나 비밀번호가 맞지 않습니다.','auth/too-many-requests':'여러 번 틀려 잠시 막혔습니다. 조금 뒤 다시 해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.','auth/popup-closed-by-user':'창이 닫혔습니다. 다시 눌러 주세요.','auth/cancelled-popup-request':'창이 닫혔습니다. 다시 눌러 주세요.','auth/popup-blocked':'팝업이 막혔습니다. 팝업을 허용하고 다시 눌러 주세요.'};
 const say=e=>MSG[e.code]||'처리하지 못했습니다. 잠시 뒤 다시 해 주세요. ('+(e.code||e.message)+')';
 async function save(name,marketing){const m={name:name.trim().slice(0,40),email:user.email,terms:true,age14:true,marketing,verified:user.emailVerified};
-  await user.getIdToken(true);await F.setDoc(F.doc(db,'members',user.uid),{...m,createdAt:F.serverTimestamp()});member=m}
+  await user.getIdToken(true);await F.setDoc(F.doc(db,'members',user.uid),{...m,createdAt:F.serverTimestamp()});member=m;window.flv&&flv('sign_up')}
 async function load(){const d=await F.getDoc(F.doc(db,'members',user.uid));member=d.exists()?d.data():null;
   if(member&&!member.verified&&user.emailVerified){try{await user.getIdToken(true);await F.updateDoc(F.doc(db,'members',user.uid),{verified:true});member.verified=true}catch(e){}}}
 
@@ -95,7 +95,7 @@ function account(){
 async function download(a){
   if(!await need('가입하면 자료를 모두 무료로 받을 수 있습니다'))return;const old=a.textContent;a.textContent='받는 중…';
   try{const id=a.dataset.file,d=await F.getDoc(F.doc(db,'files',id));if(!d.exists())throw{code:'파일 준비 중'};const n=d.data().parts,ps=await Promise.all(Array.from({length:n},(_,i)=>F.getDoc(F.doc(db,'files',id,'parts',String(i)))));
-    const u=URL.createObjectURL(new Blob(ps.map(p=>p.data().b.toUint8Array()),{type:'application/pdf'})),x=Object.assign(document.createElement('a'),{href:u,download:a.dataset.name||id+'.pdf'});document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);a.textContent='✓ 받았습니다';setTimeout(()=>a.textContent=old,4000)}
+    const u=URL.createObjectURL(new Blob(ps.map(p=>p.data().b.toUint8Array()),{type:'application/pdf'})),x=Object.assign(document.createElement('a'),{href:u,download:a.dataset.name||id+'.pdf'});document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);a.textContent='✓ 받았습니다';window.flv&&flv('pdf_download',{pdf_id:id});setTimeout(()=>a.textContent=old,4000)}
   catch(e){a.textContent=old;show(`<h2>자료를 받지 못했습니다</h2><p>잠시 뒤 다시 눌러 주세요. (${esc(e.code||e.message)})</p><button class="mb-x" id="mbno">닫기</button>`);$('#mbno').onclick=close}
 }
 
