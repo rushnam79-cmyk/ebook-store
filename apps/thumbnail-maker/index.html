@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="ko"><head><script type="module" src="/member/gate.js"></script><style id="mb-hide">body>*:not(.mb-back){visibility:hidden!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://funlifebooks.com/tools/thumbnail-maker.html"><title>유튜브 썸네일 만들기 | 펀라이프</title><style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}:root{--bdr:#DDE2EE;--tx:#0B1128;--mu:#4A5472;--lt:#6B7490;--ac:#2347F5;--acl:#EAEFFF;--acd:#1F3FC8;--orange:#ea580c}body{font-family:Pretendard,'Malgun Gothic',sans-serif;background:#F1F4FA;color:var(--tx);font-size:15px;line-height:1.5;word-break:keep-all}.bar{background:#0B1128}.bar>div{max-width:1240px;margin:auto;padding:12px 22px;display:flex;justify-content:space-between;gap:10px;font-size:15px}.bar a{color:#C6F24E;font-weight:700;text-decoration:none}.hd{max-width:1240px;margin:auto;padding:18px 22px 0}.hd h1{font-size:25px;font-weight:900;letter-spacing:-.6px}.hd p{color:var(--mu);font-size:16px}#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#0B1128;color:#fff;border-radius:14px;padding:14px 20px;font-weight:700;transition:transform .2s;z-index:50;max-width:92vw;visibility:hidden}#toast.show{transform:translate(-50%,0);visibility:visible}@media(max-width:900px){.mk>:nth-child(2){order:-1}}.nx{max-width:1240px;margin:26px auto 40px;padding:0 22px}.nx p{background:#0B1128;color:#fff;border-radius:16px;padding:20px 22px;font-size:16px;line-height:1.8}.nx a{color:#C6F24E;font-weight:800}.mk{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(330px,400px) minmax(0,1fr);gap:18px;padding:18px 22px;align-items:start}.mk-box{background:#fff;border:1.5px solid var(--bdr);border-radius:14px;padding:16px 18px;margin-bottom:14px}.mk-box h3{font-size:15px;font-weight:800;margin-bottom:10px}.mk label.l{display:block;font-size:14px;font-weight:700;margin:11px 0 5px}.mk input[type=text],.mk textarea,.mk select{width:100%;border:1.5px solid var(--bdr);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;background:#fff;color:var(--tx)}.mk textarea{resize:vertical;line-height:1.5}.mk input[type=range]{width:100%;accent-color:var(--ac)}.mk input[type=color]{width:44px;height:36px;border:1.5px solid var(--bdr);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.mk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mk-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.mk-hint{font-size:14px;color:var(--mu);line-height:1.6;margin-top:6px}.mk-tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mk-tpl button{border:2.5px solid transparent;border-radius:10px;height:46px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.mk-tpl button.on{border-color:var(--ac);outline:2px solid #fff;outline-offset:-5px}
+.mk-chip{border:1.5px solid var(--bdr);background:#fff;border-radius:9px;padding:8px 11px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:left;color:var(--tx)}.mk-chip:hover,.mk-chip.on{border-color:var(--ac);background:var(--acl);color:var(--acd)}
+.mk-btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:var(--acd);color:#fff}.mk-btn.s{background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--bdr)}.mk-cv{background:#e9ecf1;border-radius:12px;padding:12px;text-align:center}.mk-cv canvas{max-width:100%;max-height:62vh;border-radius:8px;touch-action:none;cursor:grab;display:inline-block;vertical-align:top;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.mk-drop{display:block;border:2px dashed var(--ac);background:var(--acl);border-radius:12px;padding:20px 14px;text-align:center;cursor:pointer}.mk-drop b{display:block;font-size:16px;color:#1F3FC8;margin-bottom:5px}.mk-drop span{font-size:14px;color:var(--mu);line-height:1.6}.mk-drop.on,.mk-cv.on{outline:3px solid var(--ac);outline-offset:2px}
+.mk-small{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.mk-ph{position:relative;width:168px;flex:none}.mk-ph.v{width:96px}.mk-ph img{width:100%;border-radius:8px;display:block}.mk-ph i{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.82);color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px}.mk-chk{list-style:none;font-size:15px;line-height:1.9;flex:1;min-width:200px}.mk-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mk-three button{border:0;padding:0;background:none;cursor:pointer}.mk-three img{width:100%;border-radius:9px;display:block;box-shadow:0 0 0 1.5px var(--bdr)}.mk-ref{display:grid;grid-template-columns:200px 1fr;gap:14px}.mk-ref img{width:100%;border-radius:9px;display:block}.mk-t{display:flex;gap:6px;align-items:center;border-top:1px solid var(--bdr);padding:9px 0}.mk-t span{flex:1;font-size:13.5px;font-weight:600;line-height:1.45}.mk-t button{padding:6px 9px;font-size:14px;white-space:nowrap}
+@media(max-width:640px){.ana-stats{grid-template-columns:1fr 1fr}.ana-head{flex-wrap:wrap}.ana-card{min-width:0}.ana-card .av{font-size:19px;overflow-wrap:anywhere}.xr-2{gap:0}.perf-dist{flex-wrap:wrap}}
+@media(max-width:900px){.mk{grid-template-columns:minmax(0,1fr);padding:12px}.mk-ref,.xr-2{grid-template-columns:1fr}.vt-gal,.hot-grid{padding:12px}.fav-ch,.vt-tw{margin:12px}.hot-stats-row{flex-wrap:wrap}.vt-views{padding:10px 12px}}
+</style><script defer src="/visit.js"></script></head><body>
+<div class="bar"><div><a href="/tools/">← 펀라이프 무료 프로그램</a><a href="/tools/thumbnail-maker.html">사용법 보기</a></div></div>
+<div class="hd"><h1>유튜브 썸네일 만들기</h1><p>내 사진을 넣으면 그 위에 글씨가 올라갑니다. 저장한 그림에 광고 글자가 없습니다.</p></div>
+<div class="mk">
+      <div>
+        <div class="mk-box"><h3>1. 내 사진 넣기</h3>
+          <label class="mk-drop" id="mkDrop"><b>📷 내 사진 고르기</b><span>누르거나, 사진을 여기로 끌어다 놓으세요.<br>복사한 사진은 Ctrl+V로도 들어갑니다.</span><input type="file" id="mkBgF" accept="image/*" hidden></label>
+          <div id="mkBgO" hidden>
+            <label class="l" for="mkBz">사진 크기 (그림에서 끌면 자리도 옮겨집니다)</label><input type="range" id="mkBz" min="100" max="300">
+            <label class="l" for="mkShade">글씨가 잘 보이게</label><div class="mk-2"><select id="mkShade"><option value="side">글씨 쪽만 어둡게</option><option value="all">사진 전체 어둡게</option></select><input type="range" id="mkDark" min="0" max="90" aria-label="어두운 정도"></div>
+            <button class="mk-chip" style="margin-top:9px" onclick="mkClear('bg')">사진 빼기</button>
+          </div>
+          <details style="margin-top:12px"><summary style="cursor:pointer;font-size:15px;font-weight:700">인물이나 물건 사진을 하나 더 얹기</summary>
+            <div class="mk-row" style="margin-top:9px"><label class="mk-chip">사진 고르기<input type="file" id="mkPerF" accept="image/*" hidden></label><button class="mk-chip" onclick="mkClear('per')">빼기</button><select id="mkShape" style="width:auto" aria-label="사진 모양"><option value="full">원래 모양</option><option value="round">둥글게</option></select></div>
+            <label class="l" for="mkPs">얹은 사진 크기</label><input type="range" id="mkPs" min="20" max="140">
+            <p class="mk-hint">배경을 지운 PNG 사진이 가장 깔끔합니다.</p></details>
+          <p class="mk-hint">사진은 이 컴퓨터 밖으로 나가지 않습니다.</p>
+        </div>
+        <div class="mk-box"><h3>2. 문구 고르기</h3>
+          <input type="text" id="mkTopic" maxlength="30" placeholder="예: 무릎 운동" aria-label="주제" onkeydown="if(event.key==='Enter')mkIdeas()">
+          <div class="mk-2" style="margin-top:8px"><input type="text" id="mkWho" maxlength="15" placeholder="보는 사람 (예: 60대)" aria-label="보는 사람" onkeydown="if(event.key==='Enter')mkIdeas()"><select id="mkStyle" aria-label="영상 방식"><option>정보형</option><option>문제해결형</option><option>비교형</option><option>도전형</option></select></div>
+          <button class="mk-btn" style="width:100%;margin-top:9px" onclick="mkIdeas()">문구와 제목 만들기</button>
+          <div id="mkIdeas"></div>
+        </div>
+        <div class="mk-box"><h3>3. 글자 다듬기</h3>
+          <label class="l" for="mkBig" style="margin-top:0">큰 글자 (엔터로 줄 나누기, *별표* 안은 강조색)</label><textarea id="mkBig" rows="3" maxlength="60"></textarea>
+          <label class="l" for="mkSm">윗줄 작은 글자</label><input type="text" id="mkSm" maxlength="24" placeholder="예: 60대라면 꼭 보세요">
+          <label class="l" for="mkBadge">스티커</label><input type="text" id="mkBadge" maxlength="10" placeholder="예: 3가지">
+          <div class="mk-2"><div><label class="l" for="mkFont">글꼴</label><select id="mkFont"></select></div><div><label class="l" for="mkHl">강조 방법</label><select id="mkHl"><option value="color">글자색 바꾸기</option><option value="box">형광펜 칠하기</option></select></div></div>
+          <label class="l" for="mkSize">글자 크기</label><input type="range" id="mkSize" min="8" max="30" step="0.5">
+          <div class="mk-2"><div><label class="l" for="mkAl">가로 자리</label><select id="mkAl"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div><div><label class="l" for="mkVa">세로 자리</label><select id="mkVa"><option value="top">위</option><option value="mid">가운데</option><option value="bot">아래</option></select></div></div>
+          <label class="mk-row" style="margin-top:11px;font-size:15px"><input type="checkbox" id="mkStroke"> 글자에 테두리 (사진 위에서 잘 보임)</label>
+        </div>
+        <div class="mk-box"><h3>4. 색</h3>
+          <div class="mk-tpl" id="mkTpl"></div>
+          <div class="mk-row" style="margin-top:11px"><input type="color" id="mkC1" aria-label="배경색"><span style="font-size:14px">배경</span><input type="color" id="mkC2" aria-label="글자색"><span style="font-size:14px">글자</span><input type="color" id="mkC3" aria-label="강조색"><span style="font-size:14px">강조</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="mk-box">
+          <div class="mk-row" style="margin-bottom:11px"><label class="mk-btn" style="cursor:pointer" for="mkBgF" id="mkTopPic">📷 내 사진 넣기</label><button class="mk-chip on" id="mkW" onclick="mkRatio('wide')">유튜브 가로 1280×720</button><button class="mk-chip" id="mkV" onclick="mkRatio('tall')">쇼츠 세로 1080×1920</button><button class="mk-chip" onclick="mkReset()">처음으로</button></div>
+          <div class="mk-cv"><canvas id="mkCv" width="1280" height="720" aria-label="썸네일 미리보기"></canvas></div>
+          <p class="mk-hint">글씨와 사진을 끌어서 옮길 수 있습니다. 사진을 이 그림 위로 바로 끌어다 놓아도 됩니다.</p>
+          <div class="mk-row" style="margin-top:12px"><button class="mk-btn" onclick="mkSave()">썸네일 저장</button><button class="mk-btn s" onclick="mkThree()">시안 3장 만들기</button></div>
+        </div>
+        <div class="mk-box" id="mk3Box" hidden><h3>시안 3장 <button class="mk-btn s" style="float:right;padding:7px 12px;font-size:14px" onclick="mkSave3()">3장 모두 저장</button></h3><div class="mk-three" id="mk3"></div><p class="mk-hint">마음에 드는 것을 누르면 위에서 이어서 고칠 수 있습니다.</p></div>
+        <div class="mk-box"><h3>휴대폰에서는 이렇게 보입니다</h3><div class="mk-small"><div class="mk-ph" id="mkPh"><img id="mkPhI" alt="작게 본 썸네일"><i>12:34</i></div><ul class="mk-chk" id="mkChk"></ul></div></div>
+      </div>
+    </div>
+  
+<div class="nx"><p><b>다음에 할 일</b><br><a href="/tools/youtube-title.html">제목 10개 뽑기</a> · <a href="/tools/youtube-search.html">조회수 높은 영상 찾기</a> · <a href="/books/youtube-start.html">전자책 「퇴근후 20분 유튜브 부업 첫걸음」 미리보기</a></p></div>
+<div id="toast" role="status"></div>
+<script>
+const gid=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=gid('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);}
+function safeRead(k,f){try{return JSON.parse(localStorage.getItem(k))||f;}catch{return f;}}
+function safeWrite(k,v){try{localStorage.setItem(k,v);return true;}catch{return false;}}
+function vtDown(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3e4);}
+/* ── 추가 ④ 썸네일 · 제목 만들기 ── */
+const MK_T={navy:['네이비','#0B1128','#FFFFFF','#C6F24E'],yellow:['노랑','#FFD83D','#111111','#D3121F'],white:['흰 바탕','#FFFFFF','#111111','#E4002B'],black:['검정','#111111','#FFFFFF','#FFE100'],red:['빨강','#C9141B','#FFFFFF','#FFE45C'],green:['초록','#0E5A3C','#FFFFFF','#FFE45C']};
+const MK_F=[['Pretendard','프리텐다드'],['Black Han Sans','검은고딕'],['Do Hyeon','도현'],['Jua','주아 (둥근 글씨)'],['Noto Sans KR','본고딕'],['가나초콜릿','가나초콜릿 (내 컴퓨터 글꼴)']];
+const MK0={ratio:'wide',big:'무릎 아플 때\n*이것*부터',sm:'60대라면 꼭 보세요',badge:'3가지',font:'Pretendard',hl:'color',size:22,al:'left',va:'mid',stroke:false,tpl:'navy',c1:'#0B1128',c2:'#FFFFFF',c3:'#C6F24E',dark:60,shade:'side',bz:100,bx:0,by:0,ps:85,shape:'full',tx:0,ty:0,px:0,py:0};
+let mk=null,mkImg={bg:null,per:null},mkBox={},mk3=[],mkOn=false;
+function mkInit(){
+  if(mkOn)return;mkOn=true;const o=safeRead('vt_thumb',{});mk={...MK0};for(const k in MK0)if(typeof o[k]===typeof MK0[k])mk[k]=o[k];
+  if(!gid('mkFonts')){const l=document.createElement('link');l.id='mkFonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@900&display=swap';l.onload=()=>mkFontLoad();document.head.append(l);const p=document.createElement('link');p.rel='stylesheet';p.href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';p.onload=()=>mkFontLoad();document.head.append(p);}
+  gid('mkFont').innerHTML=MK_F.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
+  gid('mkTpl').innerHTML=Object.entries(MK_T).map(([k,t])=>`<button data-t="${k}" style="background:${t[1]};color:${t[2]}">${t[0]} <span style="color:${t[3]}">강조</span></button>`).join('');
+  gid('mkTpl').onclick=e=>{const b=e.target.closest('[data-t]');if(b){mkTplSet(mk,b.dataset.t);mkSync();}};
+  const M={mkBig:'big',mkSm:'sm',mkBadge:'badge',mkFont:'font',mkHl:'hl',mkSize:'size',mkAl:'al',mkVa:'va',mkStroke:'stroke',mkC1:'c1',mkC2:'c2',mkC3:'c3',mkDark:'dark',mkPs:'ps',mkShape:'shape',mkBz:'bz',mkShade:'shade'};
+  for(const id in M)gid(id).addEventListener('input',e=>{const t=e.target;mk[M[id]]=t.type==='checkbox'?t.checked:t.type==='range'?Number(t.value):t.value;if(id==='mkAl')mk.tx=0;if(id==='mkVa')mk.ty=0;if(id==='mkFont')mkFontLoad();mkDraw();});
+  for(const [id,k] of [['mkBgF','bg'],['mkPerF','per']])gid(id).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';mkPut(f,k);});
+  for(const el of [gid('mkDrop'),document.querySelector('.mk-cv')]){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('on');});el.addEventListener('dragleave',()=>el.classList.remove('on'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('on');mkPut([...e.dataTransfer.files].find(f=>f.type.startsWith('image/'))||e.dataTransfer.files[0],'bg');});}
+  document.addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();mkPut(f,'bg');}});
+  const cv=gid('mkCv');let d=null;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];},hit=(b,x,y)=>b&&x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3];
+  cv.onpointerdown=e=>{const [x,y]=pt(e),k=hit(mkBox.t,x,y)?'t':hit(mkBox.p,x,y)?'p':mkImg.bg?'b':null;if(!k)return;d={k,x,y,ox:mk[k+'x'],oy:mk[k+'y']};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';};
+  cv.onpointermove=e=>{if(!d)return;const [x,y]=pt(e);mk[d.k+'x']=d.ox+(x-d.x)/cv.width;mk[d.k+'y']=d.oy+(y-d.y)/cv.height;mkDraw();};cv.onpointerup=cv.onpointercancel=()=>{d=null;cv.style.cursor='';};
+  mkSync();mkFontLoad();
+}
+const mkTplSet=(o,k)=>{const t=MK_T[k];Object.assign(o,{tpl:k,c1:t[1],c2:t[2],c3:t[3]});};
+async function mkFontLoad(){try{await document.fonts.load(`900 60px "${mk.font}"`,mk.big+mk.sm+mk.badge);}catch{}mkDraw();}
+function mkSync(){const M={mkBig:'big',mkSm:'sm',mkBadge:'badge',mkFont:'font',mkHl:'hl',mkSize:'size',mkAl:'al',mkVa:'va',mkC1:'c1',mkC2:'c2',mkC3:'c3',mkDark:'dark',mkPs:'ps',mkShape:'shape',mkBz:'bz',mkShade:'shade'};for(const id in M)gid(id).value=mk[M[id]];gid('mkStroke').checked=mk.stroke;gid('mkBgO').hidden=!mkImg.bg;gid('mkTopPic').textContent=mkImg.bg?'📷 다른 사진으로':'📷 내 사진 넣기';gid('mkW').classList.toggle('on',mk.ratio==='wide');gid('mkV').classList.toggle('on',mk.ratio==='tall');mkDraw();}
+function mkRatio(r){mk.ratio=r;mk.tx=mk.ty=mk.px=mk.py=0;mkSync();}
+function mkReset(){mk={...MK0};mkImg={bg:null,per:null};gid('mk3Box').hidden=true;mkSync();}
+function mkClear(k){mkImg[k]=null;if(k==='bg')mk.stroke=false;mkSync();}
+async function mkPut(f,k){if(!f)return;const i=new Image;i.src=URL.createObjectURL(f);try{await i.decode();}catch{toast('열 수 없는 사진입니다. JPG나 PNG로 바꿔서 넣어 주세요. (아이폰 HEIC 사진은 안 열릴 수 있습니다)');return;}mkImg[k]=i;if(k==='bg'){Object.assign(mk,{bz:100,bx:0,by:0,stroke:true,c2:'#FFFFFF'});if(mkLum(mk.c3)<.3)mk.c3='#FFE100';}else if(mk.al==='right')mk.al='left';mkSync();toast(k==='bg'?'사진을 넣었습니다. 글씨가 사진 위에 올라갑니다.':'사진을 얹었습니다.');}
+// "*강조*"를 풀고 줄을 나눈다. 엔터가 없으면 9자 안팎에서 낱말 단위로 나눈다
+function mkLines(t){let on=false;const C=[];for(const ch of String(t))if(ch==='*')on=!on;else C.push([ch,on]);let L=[[]];for(const c of C)c[0]==='\n'?L.push([]):L.at(-1).push(c);
+  if(L.length===1&&L[0].length>10){const W=[[]];for(const c of L[0])c[0]===' '?W.push([]):W.at(-1).push(c);L=[[]];for(const w of W){const l=L.at(-1);if(l.length&&l.length+w.length+1>9)L.push([...w]);else{if(l.length)l.push([' ',l.at(-1)[1]&&!!w[0]?.[1]]);l.push(...w);}}}
+  return L.map(l=>{const R=[];for(const [ch,h] of l){const r=R.at(-1);r&&r.h===h?r.t+=ch:R.push({t:ch,h});}return R;}).filter(r=>r.some(x=>x.t.trim()));}
+const mkLum=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;});return .2126*c[0]+.7152*c[1]+.0722*c[2];},mkCon=(a,b)=>{const x=mkLum(a),y=mkLum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);},mkInk=h=>mkLum(h)>.35?'#111111':'#FFFFFF';
+function mkPerDraw(g,i,[x,y,w,h],o){g.save();if(o.shape==='round'){g.beginPath();g.roundRect(x,y,w,h,Math.min(w,h)*.12);g.clip();}g.drawImage(i,x,y,w,h);g.restore();}
+function mkPaint(cv,o,img){
+  const tall=o.ratio==='tall',W=tall?1080:1280,H=tall?1920:720,g=cv.getContext('2d'),B={};cv.width=W;cv.height=H;g.fillStyle=o.c1;g.fillRect(0,0,W,H);
+  if(img.bg){const i=img.bg,s=Math.max(W/i.naturalWidth,H/i.naturalHeight)*o.bz/100,w=i.naturalWidth*s,h=i.naturalHeight*s,cl=(v,m)=>Math.max(-m,Math.min(m,v));o.bx=cl(o.bx*W,(w-W)/2)/W;o.by=cl(o.by*H,(h-H)/2)/H;g.drawImage(i,(W-w)/2+o.bx*W,(H-h)/2+o.by*H,w,h);}
+  const pad=W*.05,ff=`"${o.font}",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif`;let area=W-pad*2;
+  if(img.per){const i=img.per,box=tall?H*.5:H,s=Math.min(box/i.naturalHeight,(tall?W:W*.55)/i.naturalWidth)*o.ps/85,w=i.naturalWidth*s,h=i.naturalHeight*s,x=(tall?(W-w)/2:o.al==='right'?0:W-w-(o.shape==='round'?pad*.6:0))+o.px*W,y=(o.shape==='round'&&!tall?(H-h)/2:H-h)+o.py*H;B.p=[x,y,w,h];mkPerDraw(g,i,B.p,o);if(!tall&&o.al!=='center')area=Math.max(W*.42,Math.min(area,W-w-pad*1.6));}
+  const L=mkLines(o.big);let fs=H*(tall?.5:1)*o.size/100;const font=s=>g.font=`900 ${s}px ${ff}`,wid=l=>l.reduce((s,r)=>s+g.measureText(r.t).width,0),maxH=(tall&&img.per?H*.4:H*.9)-(o.badge||o.sm?H*(tall?.06:.17):0);
+  for(;fs>18;fs*=.96){font(fs);if(Math.max(0,...L.map(wid))<=area&&L.length*fs*1.2<=maxH)break;}
+  const sf=Math.max(H*(tall?.026:.055),fs*.36),lh=fs*1.2,head=(o.sm||o.badge)?sf*1.75:0,th=head+L.length*lh;font(fs);let tw=Math.max(0,...L.map(wid));
+  const bw=()=>{g.font=`900 ${sf}px ${ff}`;return[o.badge?g.measureText(o.badge).width+sf*1.1:0,o.sm?g.measureText(o.sm).width:0];};let [b1,b2]=bw(),gap=b1&&b2?sf*.5:0,hs=1;if(b1+b2+gap>W-pad*2)hs=(W-pad*2)/(b1+b2+gap);tw=Math.max(tw,(b1+b2+gap)*hs);
+  let x0=o.al==='left'?pad:o.al==='right'?W-pad-tw:(W-tw)/2,y0=o.va==='top'||(tall&&img.per&&o.va==='mid')?pad*(tall?2.4:1):o.va==='bot'?H-th-pad*(tall?3:1):(H-th)/2;x0+=o.tx*W;y0+=o.ty*H;B.t=[x0,y0,tw,th];
+  if(img.bg){const k=mkLum(o.c2)>.4?'0,0,0':'255,255,255',a=o.dark/100;if(o.shade==='all')g.fillStyle=`rgba(${k},${a})`;else{const cx=x0+tw/2,cy=y0+th/2,q=tall||o.al==='center'?g.createLinearGradient(0,cy-th*1.1,0,cy+th*1.1):cx<W/2?g.createLinearGradient(0,0,Math.min(W,x0+tw*1.45),0):g.createLinearGradient(W,0,Math.max(0,x0-tw*.45),0),c=x=>`rgba(${k},${x})`;if(tall||o.al==='center'){q.addColorStop(0,c(0));q.addColorStop(.3,c(a));q.addColorStop(.7,c(a));q.addColorStop(1,c(0));}else{q.addColorStop(0,c(a));q.addColorStop(.55,c(a*.85));q.addColorStop(1,c(0));}g.fillStyle=q;}g.fillRect(0,0,W,H);if(img.per&&B.p)mkPerDraw(g,img.per,B.p,o);}
+  const at=w=>o.al==='left'?x0:o.al==='right'?x0+tw-w:x0+(tw-w)/2,edge=mkLum(o.c2)>.4?'#000000':'#FFFFFF';g.textBaseline='middle';g.lineJoin='round';
+  if(head){const s=sf*hs;let x=at((b1+b2+gap)*hs),y=y0+s*.72;g.font=`900 ${s}px ${ff}`;if(o.badge){g.fillStyle=o.c3;g.beginPath();g.roundRect(x,y-s*.75,b1*hs,s*1.5,s*.35);g.fill();g.fillStyle=mkInk(o.c3);g.fillText(o.badge,x+s*.55,y+s*.05);x+=(b1+gap)*hs;}if(o.sm){if(o.stroke){g.strokeStyle=edge;g.lineWidth=s*.2;g.strokeText(o.sm,x,y+s*.05);}g.fillStyle=o.c2;g.fillText(o.sm,x,y+s*.05);}}
+  font(fs);L.forEach((l,n)=>{let x=at(wid(l));const y=y0+head+lh*(n+.5);for(const r of l){const w=g.measureText(r.t).width,box=r.h&&o.hl==='box';if(box){g.fillStyle=o.c3;g.beginPath();g.roundRect(x-fs*.06,y-fs*.54,w+fs*.12,fs*1.08,fs*.12);g.fill();}else if(o.stroke){g.strokeStyle=edge;g.lineWidth=fs*.17;g.strokeText(r.t,x,y+fs*.04);}g.fillStyle=box?mkInk(o.c3):r.h?o.c3:o.c2;g.fillText(r.t,x,y+fs*.04);x+=w;}});
+  B.fs=fs;B.L=L;return B;}
+let mkTm;function mkDraw(){
+  if(!mk)return;const cv=gid('mkCv');mkBox=mkPaint(cv,mk,mkImg);document.querySelectorAll('#mkTpl button').forEach(b=>b.classList.toggle('on',b.dataset.t===mk.tpl&&mk.c1.toLowerCase()===MK_T[mk.tpl][1].toLowerCase()));
+  clearTimeout(mkTm);mkTm=setTimeout(()=>{safeWrite('vt_thumb',JSON.stringify(mk));gid('mkPhI').src=cv.toDataURL('image/jpeg',.8);gid('mkPh').classList.toggle('v',mk.ratio==='tall');const L=mkBox.L,n=L.flat().map(r=>r.t).join('').replace(/\s/g,'').length,tall=mk.ratio==='tall',px=mkBox.fs*(tall?96/1080:168/1280),t=mkBox.t,clock=!tall&&t[0]+t[2]>cv.width*.84&&t[1]+t[3]>cv.height*.86,out=t[0]<0||t[1]<0||t[0]+t[2]>cv.width||t[1]+t[3]>cv.height;
+    const R=[[n>0&&n<=14,n?`큰 글자 ${n}자 ${n<=14?'(한눈에 읽힘)':'(14자 안으로 줄이면 더 잘 읽힘)'}`:'큰 글자를 넣어 주세요'],[L.length<=3,`${L.length}줄 ${L.length<=3?'':'(3줄 안으로 줄여 보세요)'}`],[px>=11,px>=11?'작게 봐도 글자가 읽히는 크기':'작게 보면 글자가 너무 작음. 글자를 줄이거나 크기를 키우세요'],[mkImg.bg?mk.stroke||mk.dark>=45:mkCon(mk.c1,mk.c2)>=4.5,mkImg.bg?'사진 위 글자: 테두리나 어둡게를 쓰면 잘 보임':'배경과 글자 색 차이'],[!clock,clock?'오른쪽 아래 글자가 영상 시간에 가려짐':'영상 시간 표시에 가리지 않음']];if(out)R.push([false,'글자가 화면 밖으로 나감']);
+    gid('mkChk').innerHTML=R.map(([ok,s])=>`<li>${ok?'✅':'⚠️'} ${s}</li>`).join('');},120);}
+const mkBlob=async cv=>{let b=await new Promise(r=>cv.toBlob(r,'image/png'));let ext='png';for(let q=.94;b.size>2e6&&q>.4;q-=.08){b=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));ext='jpg';}return[b,ext];};
+const mkName=(o,ext,n='')=>`썸네일_${mkLines(o.big).flat().map(r=>r.t).join(' ').replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim().slice(0,24)||'새그림'}${n}_${o.ratio==='tall'?'1080x1920':'1280x720'}.${ext}`;
+async function mkSave(){const [b,e]=await mkBlob(gid('mkCv'));vtDown(b,mkName(mk,e));toast('썸네일을 저장했습니다. [다운로드] 폴더에 있습니다.');}
+function mkThree(){const ks=Object.keys(MK_T),i=ks.indexOf(mk.tpl),V=[{...mk}];for(const [k,x] of [[ks[(i+1)%6],{hl:'box',al:mk.al==='left'&&!mkImg.per?'center':mk.al,tx:0}],[ks[(i+3)%6],{size:Math.min(30,mk.size+4),hl:'color',tx:0,ty:0}]]){const o={...mk,...x};mkTplSet(o,k);if(mkImg.bg){o.c2='#FFFFFF';if(mkLum(o.c3)<.3)o.c3='#FFE100';}V.push(o);}
+  if(mkImg.bg){Object.assign(V[1],{c3:mk.c3.toUpperCase()==='#FFE100'?'#C6F24E':'#FFE100',va:mk.va==='bot'?'mid':'bot',al:mk.al,shade:'side'});Object.assign(V[2],{c3:'#FFFFFF',c2:'#FFFFFF',hl:'box',va:mk.va==='top'?'mid':'top'});}
+  mk3=V.map(o=>{const cv=document.createElement('canvas');mkPaint(cv,o,mkImg);return{o,cv};});gid('mk3Box').hidden=false;gid('mk3').innerHTML=mk3.map((x,n)=>`<button onclick="mkPick(${n})" aria-label="시안 ${n+1} 고르기"><img src="${x.cv.toDataURL('image/jpeg',.85)}" alt="시안 ${n+1}"></button>`).join('');}
+function mkPick(n){mk={...mk3[n].o};mkSync();gid('mkCv').scrollIntoView({behavior:'smooth',block:'center'});}
+async function mkSave3(){for(const [n,x] of mk3.entries()){const [b,e]=await mkBlob(x.cv);vtDown(b,mkName(x.o,e,'_시안'+(n+1)));await new Promise(r=>setTimeout(r,400));}toast('시안 3장을 저장했습니다. 브라우저가 물으면 여러 파일 저장을 허용해 주세요.');}
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xac00;return w+(c>=0&&c<11172?(c%28?a:b):b);};
+function mkTitles(k,who,st){const w=who||'초보자',K={정보형:[`${k}, 처음이라면 이것부터 보세요`,`${w}도 이해하는 ${k} 핵심 정리`,`${k} 할 때 가장 많이 틀리는 것`,`${k} 하기 전에 꼭 알아야 할 것`],문제해결형:[`${k} 때문에 막혔다면 이렇게 해 보세요`,`${josa(k,'이','가')} 잘 안 되는 이유와 해결 방법`,`${josa(w,'이','가')} ${k} 할 때 겪는 문제들`,`${k}, 이렇게 하지 마세요`],비교형:[`${k}, 두 가지를 직접 비교했습니다`,`비싼 ${k}, 저렴한 ${k}, 뭐가 다를까?`,`${w}에게 맞는 ${josa(k,'은','는')} 따로 있습니다`,`${k} 고르기 전에 보는 비교`],도전형:[`${josa(k,'을','를')} 7일 동안 해 봤습니다`,`${josa(w,'이','가')} ${josa(k,'을','를')} 직접 해 봤습니다`,`${k}, 처음부터 끝까지 보여 드립니다`,`${k} 한 달 도전, 결과를 보여 드립니다`]};return[...K[st],`${w}라면 ${k}, 이것 하나는 바꿔 두세요`,`${k} 시작하기 전 질문 3가지`];}
+function mkPhrases(k,st){return({정보형:[`${k}\n*이것*부터`,`${k}\n*딱 3가지*`,`아직도\n*모르세요?*`,`${k}\n*한 번에* 정리`],문제해결형:[`${k}\n*하지 마세요*`,`왜 나만\n*안 될까?*`,`${k}\n*이렇게* 해결`,`이것부터\n*바꾸세요*`],비교형:[`${k}\n*뭐가 다를까*`,`둘 중\n*이겁니다*`,`비싼 것 vs\n*싼 것*`,`${k}\n*직접* 비교`],도전형:[`${k}\n*7일* 해 보니`,`${k}\n*진짜 될까?*`,`한 달 뒤\n*이렇게* 됐다`,`${k}\n*직접* 해 봤다`]})[st];}
+function mkIdeas(){const k=gid('mkTopic').value.trim(),w=gid('mkWho').value.trim(),st=gid('mkStyle').value;if(!k){toast('주제를 넣어 주세요.');gid('mkTopic').focus();return;}
+  const P=mkPhrases(k,st),T=mkTitles(k,w,st);gid('mkIdeas').innerHTML=`<label class="l">썸네일 문구 (누르면 그림에 들어갑니다)</label><div class="mk-row">${P.map((p,i)=>`<button class="mk-chip" data-p="${i}">${esc(p.replace(/\*/g,'').replace('\n',' '))}</button>`).join('')}</div><label class="l">영상 제목</label>${T.map((t,i)=>`<div class="mk-t"><span>${esc(t)}</span><button class="mk-chip" data-c="${i}">복사</button></div>`).join('')}<p class="mk-hint">영상에 실제로 나오는 내용만 쓰세요. 썸네일과 제목은 같은 말을 되풀이하지 않는 것이 좋습니다.</p>`;
+  gid('mkIdeas').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){mk.big=P[b.dataset.p];mk.sm=w?`${w}라면 꼭 보세요`:'';mk.badge=st==='도전형'?'직접 해 봄':'';mk.tx=mk.ty=0;mkSync();mkFontLoad();}else if(b.dataset.c){try{await navigator.clipboard.writeText(T[b.dataset.c]);toast('제목을 복사했습니다.');}catch{prompt('아래 제목을 복사하세요.',T[b.dataset.c]);}}};}
+
+mkInit();{const k=new URLSearchParams(location.search).get('k');if(k){gid('mkTopic').value=k.slice(0,30);mkIdeas();}}
+</script></body></html>
