@@ -16,7 +16,7 @@ import{today,newId}from'/apps/lib/led-core.js';import{$,$$,esc,toast,store,tabs,
 const S=store('fl-radar-v1',()=>({ideas:[],chs:[]})),ST=['아이디어','대본 작성','촬영 예정','편집 중','발행 완료'],M={'발행 완료':'ok','촬영 예정':'mid','편집 중':'mid'},DAY=864e5,MAX=10;let iid=null,ref=null,key='';
 // 유튜브 자료는 30일 넘게 두지 않는다: 오래된 참고 영상은 주소만 남긴다
 S.db.ideas.forEach(i=>{if(i.ref?.title&&Date.now()-i.ref.at>30*DAY)i.ref={id:i.ref.id}});S.save();
-const REG={KR:['한국','ko'],JP:['일본','ja'],US:['미국','en']},REGS=Object.entries(REG).map(([k,v])=>[k,v[0]]),CAT=[['0','전체'],['26','생활·노하우'],['22','일상·인물'],['25','뉴스·정치'],['24','예능·오락'],['23','코미디'],['15','동물'],['17','스포츠'],['28','과학·기술'],['2','자동차'],['20','게임'],['1','영화·애니'],['10','음악']];
+const REG={KR:['한국','ko'],JP:['일본','ja'],US:['미국','en']},REGS=Object.entries(REG).map(([k,v])=>[k,v[0]]),CAT=[['26','생활·노하우'],['22','일상·인물'],['25','뉴스·정치'],['24','예능·오락'],['23','코미디'],['15','동물'],['17','스포츠'],['28','과학·기술'],['2','자동차'],['20','게임'],['1','영화·애니'],['10','음악'],['0','전체']];
 const Q=form($('#qf'),[['q','어떤 주제인가요?','text',{must:1,wide:1,ph:'예: 무릎 운동, 캠핑 요리'}],['days','언제 올라온 영상','select'],['len','영상 길이','select'],['reg','나라','select']]);
 Q.options('days',[['7','최근 1주일'],['1','최근 24시간'],['2','최근 48시간'],['30','최근 1개월'],['90','최근 3개월'],['365','최근 1년']]);Q.options('len',[['any','모든 길이'],['short','4분보다 짧은 영상'],['medium','4분~20분'],['long','20분보다 긴 영상']]);Q.options('reg',REGS);
 const H=form($('#hf'),[['hreg','나라','select'],['hcat','분야','select']]);H.options('hreg',REGS);H.options('hcat',CAT);
